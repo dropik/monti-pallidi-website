@@ -1,3 +1,3 @@
-# monti_pallidi_website
+# Monti Pallidi Web Site
 
-Web Site for Rifugio Monti Pallidi
+Web Site for Rifugio Monti Pallidi.
