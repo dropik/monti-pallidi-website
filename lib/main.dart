@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../models/data.dart' as data;
-import 'widgets/feed.dart';
+import 'package:monti_pallidi_website/models/data.dart' as data;
+import 'package:monti_pallidi_website/widgets/feed.dart';
 
 void main() {
   runApp(const MainApp());

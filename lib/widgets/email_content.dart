@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:monti_pallidi_website/widgets/star_button.dart';
 
-import '../models/models.dart';
-import 'email_reply_options.dart';
+import 'package:monti_pallidi_website/models/models.dart';
+import 'package:monti_pallidi_website/widgets/email_reply_options.dart';
+import 'package:monti_pallidi_website/widgets/star_button.dart';
 
 class EmailContent extends StatefulWidget {
   final Email email;

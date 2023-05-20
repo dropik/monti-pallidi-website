@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../models/models.dart';
+import 'package:monti_pallidi_website/models/models.dart';
 
 class SearchBar extends StatelessWidget {
   final User currentUser;
