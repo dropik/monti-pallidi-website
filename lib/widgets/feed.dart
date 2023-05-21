@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 import 'package:monti_pallidi_website/animations.dart';
 import 'package:monti_pallidi_website/models/models.dart';
+import 'package:monti_pallidi_website/transitions/list_detail_transition.dart';
 import 'package:monti_pallidi_website/widgets/animated_floating_action_button.dart';
 import 'package:monti_pallidi_website/widgets/disappearing_bottom_navigation_bar.dart';
 import 'package:monti_pallidi_website/widgets/disappearing_navigation_rail.dart';
 import 'package:monti_pallidi_website/widgets/email_list_view.dart';
+import 'package:monti_pallidi_website/widgets/reply_list_view.dart';
 
 class Feed extends StatefulWidget {
   final User currentUser;
@@ -89,15 +91,18 @@ class _FeedState extends State<Feed> with SingleTickerProviderStateMixin {
                 Expanded(
                   child: Container(
                     color: _backgroundColor,
-                    child: EmailListView(
-                      selectedIndex: selectedIndex,
-                      onSelected: (index) {
-                        setState(() {
-                          selectedIndex = index;
-                        });
-                      },
-                      currentUser: widget.currentUser,
-                    ),
+                    child: ListDetailTransition(
+                        animation: _railAnimation,
+                        one: EmailListView(
+                          selectedIndex: selectedIndex,
+                          onSelected: (index) {
+                            setState(() {
+                              selectedIndex = index;
+                            });
+                          },
+                          currentUser: widget.currentUser,
+                        ),
+                        two: const ReplyListView()),
                   ),
                 )
               ],
