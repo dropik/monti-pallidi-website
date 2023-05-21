@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:monti_pallidi_website/models/data.dart' as data;
-import 'package:monti_pallidi_website/widgets/feed.dart';
+import 'package:monti_pallidi_website/widgets/pages.dart';
 
 void main() {
   runApp(const MainApp());
@@ -14,7 +13,8 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData.light(useMaterial3: true),
-      home: Feed(currentUser: data.user_0),
+      color: const Color.fromARGB(255, 72, 45, 40),
+      home: const Pages(),
     );
   }
 }
