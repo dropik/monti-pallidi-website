@@ -12,8 +12,10 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData.light(useMaterial3: true),
-      color: const Color.fromARGB(255, 72, 45, 40),
+      theme: ThemeData.from(
+          colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color.fromARGB(255, 72, 45, 40)),
+          useMaterial3: true),
       home: const Pages(),
     );
   }
