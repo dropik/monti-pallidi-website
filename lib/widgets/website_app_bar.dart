@@ -25,18 +25,22 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
           onPressed: () {},
           child: const Text("Home"),
         ),
+        const SizedBox(width: 32),
         DarkTextButton(
           onPressed: () {},
           child: const Text("Rifugio"),
         ),
+        const SizedBox(width: 32),
         DarkTextButton(
           onPressed: () {},
           child: const Text("Attività"),
         ),
+        const SizedBox(width: 32),
         DarkTextButton(
           onPressed: () {},
           child: const Text("Contattaci"),
         ),
+        const SizedBox(width: 32),
         DarkIconButton(
           onPressed: () {},
           icon: Image.asset(
@@ -45,6 +49,7 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
             height: 24,
           ),
         ),
+        const SizedBox(width: 64),
       ],
     );
   }
