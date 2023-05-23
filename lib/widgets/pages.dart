@@ -38,14 +38,46 @@ class Pages extends StatelessWidget {
                     children: [
                       SizedBox(
                         width: 500,
-                        child: Text(
-                          "La tua casa fra le montagne",
-                          style: Theme.of(context)
-                              .textTheme
-                              .displayLarge
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Row(
+                              children: [
+                                Text(
+                                  "La tua casa fra le",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayLarge
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onPrimary,
+                                      ),
+                                ),
+                              ],
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  "montagne",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayLarge
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onPrimary,
+                                      ),
+                                ),
+                                const SizedBox(width: 16),
+                                Image.asset(
+                                  "icons/mountain.png",
+                                  width: 48,
+                                  height: 48,
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
                     ],
