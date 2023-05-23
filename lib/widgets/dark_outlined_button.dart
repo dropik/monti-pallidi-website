@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:monti_pallidi_website/widgets/dark_theme.dart';
 
 class DarkOutlinedButton extends StatelessWidget {
+  final Function()? onPressed;
+  final Widget child;
+
   const DarkOutlinedButton({
     super.key,
     required this.onPressed,
     required this.child,
   });
-
-  final Function()? onPressed;
-  final Widget child;
 
   @override
   Widget build(BuildContext context) {
