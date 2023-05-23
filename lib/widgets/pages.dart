@@ -19,7 +19,7 @@ class Pages extends StatelessWidget {
                     image: AssetImage("background_main_1.jpg"),
                     fit: BoxFit.cover,
                     colorFilter: ColorFilter.mode(
-                        Color.fromARGB(255, 80, 80, 80), BlendMode.hardLight))),
+                        Color.fromARGB(255, 71, 71, 71), BlendMode.hardLight))),
             height: MediaQuery.of(context).size.height,
           )
         ],

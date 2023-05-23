@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:monti_pallidi_website/widgets/dark_outlined_button.dart';
 import 'package:monti_pallidi_website/widgets/logo_group.dart';
 
 class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -16,6 +17,12 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: const LogoGroup(),
       leadingWidth: 500,
       toolbarHeight: 250,
+      actions: [
+        DarkOutlinedButton(
+          child: const Text("Home"),
+          onPressed: () {},
+        ),
+      ],
     );
   }
 }
