@@ -16,7 +16,7 @@ class Pages extends StatelessWidget {
           Container(
             decoration: const BoxDecoration(
                 image: DecorationImage(
-                    image: AssetImage("background_main_1.jpg"),
+                    image: AssetImage("background_main_1_fhd.png"),
                     fit: BoxFit.cover,
                     colorFilter: ColorFilter.mode(
                         Color.fromARGB(255, 71, 71, 71), BlendMode.hardLight))),
