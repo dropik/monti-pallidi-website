@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class LogoGroup extends StatelessWidget {
   const LogoGroup({super.key});
@@ -8,15 +9,22 @@ class LogoGroup extends StatelessWidget {
     return Column(
       children: [
         Image.asset(
-          "avatar_1.png",
+          "logo_white.webp",
+          width: 95,
+          height: 76,
         ),
         Text(
           "MONTI PALLIDI",
-          style: Theme.of(context).textTheme.displayLarge,
+          style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                color: Theme.of(context).colorScheme.onPrimary,
+                fontFamily: GoogleFonts.caveatBrush().fontFamily,
+              ),
         ),
         Text(
           "Rifugio nelle Alpi (1850m)",
-          style: Theme.of(context).textTheme.labelLarge,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                color: Theme.of(context).colorScheme.onPrimary,
+              ),
         )
       ],
     );

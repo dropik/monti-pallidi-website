@@ -9,6 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  google_fonts: ^4.0.5
 
 dev_dependencies:
   flutter_test:
@@ -28,3 +29,4 @@ assets:
   - assets/avatar_7.png
   - assets/thumbnail_1.png
   - assets/background_main_1.jpg
+  - assets/logo_white.webp
