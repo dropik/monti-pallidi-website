@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:monti_pallidi_website/widgets/dark_theme.dart';
+import 'package:monti_pallidi_website/widgets/website_app_bar.dart';
 
 class Pages extends StatelessWidget {
   const Pages({super.key});
@@ -7,9 +8,7 @@ class Pages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-      ),
+      appBar: const WebsiteAppBar(),
       extendBodyBehindAppBar: true,
       body: ListView(
         padding: const EdgeInsets.only(top: 0),
