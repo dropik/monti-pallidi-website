@@ -15,13 +15,45 @@ class Pages extends StatelessWidget {
         children: [
           Container(
             decoration: const BoxDecoration(
-                image: DecorationImage(
-                    image: AssetImage("background_main_1_fhd.png"),
-                    fit: BoxFit.cover,
-                    colorFilter: ColorFilter.mode(
-                        Color.fromARGB(255, 71, 71, 71), BlendMode.hardLight))),
+              image: DecorationImage(
+                image: AssetImage("background_main_1_fhd.png"),
+                fit: BoxFit.cover,
+                colorFilter: ColorFilter.mode(
+                  Color.fromARGB(255, 71, 71, 71),
+                  BlendMode.hardLight,
+                ),
+              ),
+            ),
             height: MediaQuery.of(context).size.height,
-          )
+            child: Row(
+              children: [
+                Flexible(
+                  flex: 1,
+                  child: Container(),
+                ),
+                Flexible(
+                  flex: 1,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 500,
+                        child: Text(
+                          "La tua casa fra le montagne",
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayLarge
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.onPrimary,
+                              ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
