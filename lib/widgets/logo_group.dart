@@ -7,24 +7,30 @@ class LogoGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Image.asset(
           "logo_white.webp",
           width: 95,
           height: 76,
         ),
-        Text(
-          "MONTI PALLIDI",
-          style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
-                fontFamily: GoogleFonts.caveatBrush().fontFamily,
-              ),
-        ),
-        Text(
-          "Rifugio nelle Alpi (1850m)",
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary,
-              ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "MONTI PALLIDI",
+              style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.onPrimary,
+                    fontFamily: GoogleFonts.caveatBrush().fontFamily,
+                  ),
+            ),
+            Text(
+              "Rifugio nelle Alpi (1850m)",
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onPrimary,
+                  ),
+            ),
+          ],
         )
       ],
     );

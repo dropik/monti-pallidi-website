@@ -7,7 +7,7 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   @override
-  Size get preferredSize => const Size.fromHeight(300);
+  Size get preferredSize => const Size.fromHeight(250);
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +15,7 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: Colors.transparent,
       leading: const LogoGroup(),
       leadingWidth: 500,
-      toolbarHeight: 300,
+      toolbarHeight: 250,
     );
   }
 }
