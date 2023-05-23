@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import 'package:monti_pallidi_website/widgets/dark_icon_button.dart';
 import 'package:monti_pallidi_website/widgets/dark_outlined_button.dart';
 import 'package:monti_pallidi_website/widgets/dark_text_button.dart';
 import 'package:monti_pallidi_website/widgets/logo_group.dart';
@@ -34,6 +36,14 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
         DarkTextButton(
           onPressed: () {},
           child: const Text("Contattaci"),
+        ),
+        DarkIconButton(
+          onPressed: () {},
+          icon: Image.asset(
+            "icons/flags/it.png",
+            width: 24,
+            height: 24,
+          ),
         ),
       ],
     );

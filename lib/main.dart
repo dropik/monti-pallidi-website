@@ -16,12 +16,14 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData.from(
-          colorScheme: ColorScheme.fromSeed(seedColor: _seedColor),
-          useMaterial3: true),
+        colorScheme: ColorScheme.fromSeed(seedColor: _seedColor),
+        useMaterial3: true,
+      ),
       home: DarkTheme(
           theme: ThemeData.from(
-              colorScheme: ColorScheme.fromSeed(
-                  seedColor: _seedColor, brightness: Brightness.dark)),
+            colorScheme: ColorScheme.fromSeed(
+                seedColor: _seedColor, brightness: Brightness.dark),
+          ),
           child: const Pages()),
     );
   }
