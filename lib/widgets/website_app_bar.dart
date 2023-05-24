@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:monti_pallidi_website/widgets/dark_outlined_button.dart';
 import 'package:monti_pallidi_website/widgets/dark_text_button.dart';
-import 'package:monti_pallidi_website/widgets/dark_theme.dart';
+import 'package:monti_pallidi_website/widgets/language_select.dart';
 import 'package:monti_pallidi_website/widgets/logo_group.dart';
 
 class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -41,23 +41,7 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
           child: const Text("Contattaci"),
         ),
         const SizedBox(width: 32),
-        DarkTextButton(
-          onPressed: () {},
-          child: Row(
-            children: [
-              Image.asset(
-                "icons/flags/it.png",
-                width: 24,
-                height: 24,
-              ),
-              const SizedBox(width: 8),
-              Icon(
-                Icons.arrow_drop_down,
-                color: DarkTheme.of(context).colorScheme.primary,
-              ),
-            ],
-          ),
-        ),
+        const LanguageSelect(),
         const SizedBox(width: 64),
       ],
     );
