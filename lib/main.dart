@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import 'package:monti_pallidi_website/widgets/dark_theme.dart';
 import 'package:monti_pallidi_website/widgets/pages.dart';
 
@@ -19,6 +21,8 @@ class MainApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: _seedColor),
         useMaterial3: true,
       ),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: DarkTheme(
           theme: ThemeData.from(
             colorScheme: ColorScheme.fromSeed(

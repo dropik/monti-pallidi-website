@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:monti_pallidi_website/widgets/dark_theme.dart';
 import 'package:monti_pallidi_website/widgets/website_app_bar.dart';
 
@@ -44,7 +45,8 @@ class Pages extends StatelessWidget {
                             Row(
                               children: [
                                 Text(
-                                  "La tua casa fra le",
+                                  AppLocalizations.of(context)
+                                      .section1TitlePart1,
                                   style: Theme.of(context)
                                       .textTheme
                                       .displayLarge
