@@ -1,3 +1,10 @@
 {
-  "section1TitlePart1": "Your home in the"
+  "appbar_logo_subtitle": "Rifugio in the Alps (1850m)",
+  "appbar_actions_home": "Home",
+  "appbar_actions_rifugio": "Rifugio",
+  "appbar_actions_activities": "Activities",
+  "appbar_actions_contacts": "Contact us",
+  "fab_label": "Book now",
+  "home_section1_title1": "Your home in the",
+  "home_section1_title2": "mountains"
 }

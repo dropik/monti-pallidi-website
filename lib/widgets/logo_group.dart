@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class LogoGroup extends StatelessWidget {
@@ -10,7 +11,7 @@ class LogoGroup extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Image.asset(
-          "logo_white.webp",
+          'logo_white.webp',
           width: 95,
           height: 76,
         ),
@@ -18,14 +19,14 @@ class LogoGroup extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "MONTI PALLIDI",
+              'MONTI PALLIDI',
               style: Theme.of(context).textTheme.displayLarge?.copyWith(
                     color: Theme.of(context).colorScheme.onPrimary,
                     fontFamily: GoogleFonts.caveatBrush().fontFamily,
                   ),
             ),
             Text(
-              "Rifugio nelle Alpi (1850m)",
+              AppLocalizations.of(context).appbar_logo_subtitle,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: Theme.of(context).colorScheme.onPrimary,
                   ),

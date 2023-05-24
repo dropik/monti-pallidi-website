@@ -17,7 +17,7 @@ class Pages extends StatelessWidget {
           Container(
             decoration: const BoxDecoration(
               image: DecorationImage(
-                image: AssetImage("background_main_1_fhd.png"),
+                image: AssetImage('background_main_1_fhd.png'),
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.mode(
                   Color.fromARGB(255, 60, 60, 60),
@@ -46,7 +46,7 @@ class Pages extends StatelessWidget {
                               children: [
                                 Text(
                                   AppLocalizations.of(context)
-                                      .section1TitlePart1,
+                                      .home_section1_title1,
                                   style: Theme.of(context)
                                       .textTheme
                                       .displayLarge
@@ -61,7 +61,8 @@ class Pages extends StatelessWidget {
                             Row(
                               children: [
                                 Text(
-                                  "montagne",
+                                  AppLocalizations.of(context)
+                                      .home_section1_title2,
                                   style: Theme.of(context)
                                       .textTheme
                                       .displayLarge
@@ -73,7 +74,7 @@ class Pages extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 16),
                                 Image.asset(
-                                  "icons/mountain.png",
+                                  'icons/mountain.png',
                                   width: 48,
                                   height: 48,
                                 ),
@@ -92,7 +93,7 @@ class Pages extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {},
-        label: const Text('Prenota ora'),
+        label: Text(AppLocalizations.of(context).fab_label),
         icon: const Icon(Icons.bookmark_outline),
         backgroundColor: DarkTheme.of(context).colorScheme.primaryContainer,
         foregroundColor: DarkTheme.of(context).colorScheme.onPrimaryContainer,

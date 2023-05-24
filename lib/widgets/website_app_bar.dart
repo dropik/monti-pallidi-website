@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import 'package:monti_pallidi_website/widgets/dark_outlined_button.dart';
 import 'package:monti_pallidi_website/widgets/dark_text_button.dart';
 import 'package:monti_pallidi_website/widgets/language_select.dart';
@@ -23,22 +25,22 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         DarkOutlinedButton(
           onPressed: () {},
-          child: const Text("Home"),
+          child: Text(AppLocalizations.of(context).appbar_actions_home),
         ),
         const SizedBox(width: 32),
         DarkTextButton(
           onPressed: () {},
-          child: const Text("Rifugio"),
+          child: Text(AppLocalizations.of(context).appbar_actions_rifugio),
         ),
         const SizedBox(width: 32),
         DarkTextButton(
           onPressed: () {},
-          child: const Text("Attività"),
+          child: Text(AppLocalizations.of(context).appbar_actions_activities),
         ),
         const SizedBox(width: 32),
         DarkTextButton(
           onPressed: () {},
-          child: const Text("Contattaci"),
+          child: Text(AppLocalizations.of(context).appbar_actions_contacts),
         ),
         const SizedBox(width: 32),
         const LanguageSelect(),
