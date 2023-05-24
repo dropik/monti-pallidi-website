@@ -1,36 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:monti_pallidi_website/locale_manager.dart';
 import 'package:monti_pallidi_website/widgets/dark_theme.dart';
 
-class LanguageSelect extends StatefulWidget {
+class LanguageSelect extends StatelessWidget {
   const LanguageSelect({super.key});
 
   @override
-  State<StatefulWidget> createState() => _LanguageSelectState();
-}
-
-class _LanguageSelectState extends State<LanguageSelect> {
-  final TextEditingController controller = TextEditingController();
-  final List<DropdownMenuEntry<_Language>> languageEntries = [];
-  _Language? selectedLanguage;
-
-  @override
-  void initState() {
-    super.initState();
-
+  Widget build(BuildContext context) {
+    final TextEditingController controller = TextEditingController();
     // essentially disabling any text edit on controller
     controller.addListener(() {
       controller.clear();
     });
-  }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
+    final selectedLanguage =
+        _localNameToLanguage(AppLocalizations.of(context).localeName);
 
-    selectedLanguage =
-        localNameToLanguage(AppLocalizations.of(context).localeName);
+    final selectedIconNode = Padding(
+      padding: const EdgeInsets.only(left: 8, right: 8),
+      child: Image.asset(
+        'icons/flags/${selectedLanguage.code}.png',
+        width: 24,
+        height: 24,
+      ),
+    );
 
+    final List<DropdownMenuEntry<_Language>> languageEntries = [];
     for (final language in _Language.values) {
       languageEntries.add(DropdownMenuEntry<_Language>(
         value: language,
@@ -45,33 +41,9 @@ class _LanguageSelectState extends State<LanguageSelect> {
             ),
           ],
         ),
+        enabled: language == _Language.english || language == _Language.italian,
       ));
     }
-  }
-
-  _Language localNameToLanguage(String localeName) {
-    switch (localeName) {
-      case 'it':
-        return _Language.italian;
-      case 'de':
-        return _Language.german;
-      case 'ru':
-        return _Language.russian;
-      default:
-        return _Language.english;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final selectedIconNode = Padding(
-      padding: const EdgeInsets.only(left: 8, right: 8),
-      child: Image.asset(
-        'icons/flags/${selectedLanguage?.code}.png',
-        width: 24,
-        height: 24,
-      ),
-    );
 
     return Theme(
       data: Theme.of(context).copyWith(
@@ -96,12 +68,23 @@ class _LanguageSelectState extends State<LanguageSelect> {
           ],
         ),
         onSelected: (_Language? language) {
-          setState(() {
-            selectedLanguage = language;
-          });
+          LocaleManager.of(context)?.updateLocale(language?.code);
         },
       ),
     );
+  }
+
+  _Language _localNameToLanguage(String localeName) {
+    switch (localeName) {
+      case 'it':
+        return _Language.italian;
+      case 'de':
+        return _Language.german;
+      case 'ru':
+        return _Language.russian;
+      default:
+        return _Language.english;
+    }
   }
 }
 
