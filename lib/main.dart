@@ -26,7 +26,10 @@ class MainApp extends StatelessWidget {
       home: DarkTheme(
           theme: ThemeData.from(
             colorScheme: ColorScheme.fromSeed(
-                seedColor: _seedColor, brightness: Brightness.dark),
+              seedColor: _seedColor,
+              brightness: Brightness.dark,
+            ),
+            useMaterial3: true,
           ),
           child: const Pages()),
     );

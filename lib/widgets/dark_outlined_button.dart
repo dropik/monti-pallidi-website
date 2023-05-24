@@ -19,6 +19,7 @@ class DarkOutlinedButton extends StatelessWidget {
       ),
       child: OutlinedButton(
         onPressed: onPressed,
+        style: OutlinedButton.styleFrom(fixedSize: const Size.fromHeight(40)),
         child: child,
       ),
     );
