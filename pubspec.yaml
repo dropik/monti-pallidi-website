@@ -7,6 +7,7 @@ environment:
   sdk: '>=3.0.1 <4.0.0'
 
 dependencies:
+  cupertino_icons: ^1.0.5
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -22,18 +23,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
-
-assets:
-  - assets/avatar_1.png
-  - assets/avatar_2.png
-  - assets/avatar_3.png
-  - assets/avatar_4.png
-  - assets/avatar_5.png
-  - assets/avatar_6.png
-  - assets/avatar_7.png
-  - assets/thumbnail_1.png
-  - assets/background_main_1.jpg
-  - assets/background_main_1_fhd.png
-  - assets/logo_white.webp
-  - assets/icons/
-  - assets/icons/flags/
+  assets:
+    - assets/background_main_1_fhd.png
+    - assets/logo_white.webp
+    - assets/icons/
+    - assets/icons/flags/
