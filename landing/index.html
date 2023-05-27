@@ -11,11 +11,16 @@
 
     <link href="fontawesome/css/fontawesome.min.css" rel="stylesheet">
     <link href="fontawesome/css/regular.min.css" rel="stylesheet">
+    <link href="fontawesome/css/solid.min.css" rel="stylesheet">
     
     <style>
       html {
+        --primary: #9C4233;
         --onPrimary: #ffffff;
+        --surface: #FFF8F6;
+        --onSurface: #201A19;
         --inverseOnSurface: #FBEEEB;
+        --outline: 1px solid #857370;
         --darkPrimary: #FFB4A6;
         --darkOnPrimary: #5f150a;
         --darkHoverState: rgba(95, 21, 10, 0.08);
@@ -25,6 +30,15 @@
       body {
         margin: 0;
         font-family: "Roboto", sans-serif;
+        background-color: var(--surface);
+      }
+
+      p {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: normal;
+        line-height: 1.5rem;
+        letter-spacing: 0.5px;
       }
 
       h1 {
@@ -45,6 +59,12 @@
         line-height: 2rem;
       }
 
+      h3 {
+        font-size: 2.81rem;
+        font-weight: normal;
+        line-height: 3.25rem;
+      }
+
       .emoji {
         font-family: 'Noto Color Emoji';
       }
@@ -53,9 +73,10 @@
         position: absolute;
         width: 100%;
         overflow: hidden;
-        display: flex;
-        justify-content: center;
         z-index: -1;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
       }
 
       .background-container .overlay {
@@ -67,8 +88,18 @@
         mix-blend-mode: hard-light;
       }
 
+      .image-container {
+        overflow: hidden;
+        background-repeat: no-repeat;
+        background-size: auto;
+        background-position: center;
+        border-radius: 12px;
+      }
+
       .button {
         height: 2.5rem;
+        width: -moz-fit-content;
+        width: fit-content;
         text-decoration: none;
         overflow: hidden;
         border-radius: 100px;
@@ -107,6 +138,15 @@
         background-color: var(--darkFocusState);
       }
 
+      .button-outlined {
+        border: var(--outline);
+        color: var(--primary);
+      }
+
+      .button-outlined:hover {
+        box-shadow: none;
+      }
+
       .button-filled-dark {
         background-color: var(--darkPrimary);
         color: var(--darkOnPrimary);
@@ -126,9 +166,6 @@
 
       #section1 .background-container {
         background-image: url("images/section1_background.png");
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-position: center;
         height: 1300px;
       }
 
@@ -173,6 +210,60 @@
       #section1 .button-container {
         margin-top: 2rem;
       }
+
+      #section2 {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        padding-top: 16rem;
+        padding-bottom: 16rem;
+        color: var(--onSurface);
+      }
+
+      #section2 .image-container {
+        background-image: url("images/section2.png");
+        width: 47rem;
+        height: 35rem;
+        flex-shrink: 0;
+        margin-right: 8rem;
+      }
+
+      #section2 .text-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 2rem;
+        width: 27rem;
+        margin-right: 6rem;
+      }
+
+      #section2 .text-container p {
+        margin-bottom: 2rem;
+      }
+
+      #section2 .elf-image {
+        position: absolute;
+        top: 1rem;
+        right: calc(100vw / 2 - 51rem);
+        width: 11rem;
+        z-index: -1;
+      }
+
+      @media only screen and (max-width: 1756px) {
+        #section2 .image-container {
+          width: 35rem;
+          height: 32rem;
+          margin-right: 4rem;
+        }
+
+        #section2 .text-container {
+          margin-right: 0;
+        }
+
+        #section2 .elf-image {
+          right: calc(100vw / 2 - 38rem);
+        }
+      }
     </style>
   </head>
   <body>
@@ -211,6 +302,25 @@
             </a>
           </div>
         </div>
+      </section>
+      <section id="section2">
+        <div class="image-container"></div>
+        <div class="text-container">
+          <h3>Prenditi il tempo per una favola</h3>
+          <p>
+            Il posto magico ideale per passare la vacanza insieme con tutta la tua famiglia. 
+            L&apos;ambiente rustico e tradizionale ladino del Rifugio ti farà sentire a casa per 
+            tutta la permanenza. E non perdere l&apos;occasione di assaggiare i nostri piatti 
+            tipici della Val di Fassa e Trentino.
+          </p>
+          <a class="button button-outlined" href="rifugio/">
+            <div class="state-layer">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <span>Scopri le stanze</span>
+            </div>
+          </a>
+        </div>
+        <img src="images/elf.png" alt="elf" class="elf-image" />
       </section>
     </main>
   </body>
