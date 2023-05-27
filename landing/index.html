@@ -459,11 +459,12 @@
 
       const state = {
         activeControl: 0,
+        maxSlides: 2,
         listeners: [],
         update: (activeControl) => {
           state.activeControl = activeControl;
           state.listeners.forEach(listener => listener());
-        }
+        },
       };
 
       function init() {
@@ -473,6 +474,8 @@
       function initSliderControls() {
         state.listeners.push(renderControls);
         state.listeners.push(renderSlides);
+
+        let interval = slidesInterval();
 
         const controls = document.querySelectorAll(".slider-control");
         controls.forEach(control => {
@@ -485,9 +488,11 @@
               return;
             }
             const index = Number.parseInt(target.dataset.slide);
+            clearInterval(interval);
             state.update(index);
-          })
-        })
+            interval = slidesInterval();
+          });
+        });
       }
 
       function renderControls() {
@@ -519,7 +524,14 @@
           } else {
             slide.classList.remove("active");
           }
-        })
+        });
+      }
+
+      function slidesInterval() {
+        return setInterval(() => {
+          const nextControl = (state.activeControl + 1) % state.maxSlides;
+          state.update(nextControl);
+        }, 5000);
       }
     </script>
   </body>
