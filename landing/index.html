@@ -16,7 +16,8 @@
     <style>
       html {
         --primary: #9C4233;
-        --onPrimary: #ffffff;
+        --onPrimary: #FFFFFF;
+        --primaryContainer: rgb(255, 218, 212);
         --surface: #FFF8F6;
         --onSurface: #201A19;
         --inverseOnSurface: #FBEEEB;
@@ -25,6 +26,7 @@
         --darkOnPrimary: #5f150a;
         --darkHoverState: rgba(95, 21, 10, 0.08);
         --darkFocusState: rgba(95, 21, 10, 0.12);
+        --overlay: #414141;
       }
 
       body {
@@ -39,6 +41,10 @@
         font-weight: normal;
         line-height: 1.5rem;
         letter-spacing: 0.5px;
+      }
+
+      section {
+        position: relative;
       }
 
       h1 {
@@ -71,7 +77,10 @@
 
       .background-container {
         position: absolute;
-        width: 100%;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
         overflow: hidden;
         z-index: -1;
         background-repeat: no-repeat;
@@ -157,6 +166,10 @@
         justify-content: center;
       }
 
+      .free-space-half {
+        flex: 1;
+      }
+
       #section1 {
         height: 1300px;
         overflow: hidden;
@@ -165,7 +178,7 @@
       }
 
       #section1 .background-container {
-        background-image: url("images/section1_background.png");
+        background-image: url("images/section1_background.jpg");
         height: 1300px;
       }
 
@@ -179,10 +192,6 @@
         display: flex;
         flex-direction: row;
         justify-content: center;
-      }
-
-      .headline-container .headline-left-space {
-        flex: 1;
       }
 
       .headline-container .headline-vertical-align {
@@ -212,7 +221,6 @@
       }
 
       #section2 {
-        position: relative;
         display: flex;
         justify-content: center;
         padding-top: 16rem;
@@ -221,7 +229,7 @@
       }
 
       #section2 .image-container {
-        background-image: url("images/section2.png");
+        background-image: url("images/section2.jpg");
         width: 47rem;
         height: 35rem;
         flex-shrink: 0;
@@ -249,6 +257,85 @@
         z-index: -1;
       }
 
+      #section3 {
+        display: flex;
+        align-items: center;
+        height: calc(100vh - 2rem);
+        color: var(--onPrimary);
+      }
+      
+      #section3 .center-container {
+        flex: 1;
+      }
+
+      #section3 .text-container {
+        width: 27rem;
+      }
+
+      #section3 .slider {
+        display: flex;
+        justify-content: center;
+        z-index: auto;
+      }
+
+      #section3 .slider .slide-1 {
+        background-image: url("images/section3_slide1.jpg");
+      }
+
+      #section3 .slider .overlay {
+        background-color: var(--overlay);
+        z-index: -1;
+      }
+
+      #section3 .slider .controls {
+        position: absolute;
+        bottom: 3rem;
+        z-index: 1;
+        display: flex;
+        column-gap: 0.5rem;
+      }
+
+      #section3 .slider .slider-control .state-layer {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+      }
+
+      #section3 .slider .slider-control {
+        position: relative;
+        width: 16px;
+        height: 16px;
+        border: 1px solid var(--primaryContainer);
+        border-radius: 8px;
+        box-sizing: border-box;
+        cursor: pointer;
+      }
+
+      #section3 .slider .slider-control:hover {
+        background-color: rgba(255, 218, 212, 0.5);
+      }
+
+      #section3 .slider .slider-control:focus-visible,
+      #section3 .slider .slider-control:active {
+        background-color: rgba(255, 218, 212, 0.75);
+      }
+
+      #section3 .slider .slider-control.active {
+        width: 32px;
+        background-color: var(--primaryContainer);
+      }
+
+      #section3 .slider .slider-control.active:hover .state-layer {
+        background-color: var(--darkHoverState);
+      }
+
+      #section3 .slider .slider-control.active:focus-visible .state-layer,
+      #section3 .slider .slider-control.active:active .state-layer {
+        background-color: var(--darkFocusState);
+      }
+
       @media only screen and (max-width: 1756px) {
         #section2 .image-container {
           width: 42rem;
@@ -273,7 +360,7 @@
           <div class="overlay"></div>
         </div>
         <div class="headline-container">
-          <div class="headline-left-space"></div>
+          <div class="free-space-half"></div>
           <div class="headline-vertical-align">
             <div class="headline-horizontal-align">
               <h1>La tua casa fra le montagne <span class="emoji">🏔️</span></h1>
@@ -321,6 +408,30 @@
           </a>
         </div>
         <img src="images/elf.png" alt="elf" class="elf-image" />
+      </section>
+      <section id="section3">
+        <div class="background-container slider">
+          <div class="background-container slide-1"></div>
+          <div class="overlay"></div>
+          <div class="controls">
+            <div class="slider-control active">
+              <div class="state-layer"></div>
+            </div>
+            <div class="slider-control"></div>
+          </div>
+        </div>
+        <div class="center-container">
+          <div class="text-container">
+            <h3>Goditi la natura in tranquilità</h3>
+            <p>
+              Noi a Monti Pallidi sappiamo quanto è importante ritrovarti da solo fra la 
+              bellezza di questi luoghi per apprezzare davvero le montagne, boschi, cascate 
+              e fiumi. Ed a Monti Pallidi siamo in un posto perfetto per farti dimenticare 
+              per un istante delle città e godere la natura così com&apos;è.
+            </p>
+          </div>
+        </div>
+        <div class="free-space-half"></div>
       </section>
     </main>
   </body>
