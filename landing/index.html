@@ -465,6 +465,20 @@
           state.activeControl = activeControl;
           state.listeners.forEach(listener => listener());
         },
+        autoChange: {
+          interval: null,
+          start: () => {
+            if (state.autoChange.interval === null) {
+              state.autoChange.interval = slidesInterval();
+            }
+          },
+          stop: () => {
+            if (state.autoChange.interval !== null) {
+              clearInterval(state.autoChange.interval);
+              state.autoChange.interval = null;
+            }
+          }
+        }
       };
 
       function init() {
@@ -474,8 +488,6 @@
       function initSliderControls() {
         state.listeners.push(renderControls);
         state.listeners.push(renderSlides);
-
-        let interval = slidesInterval();
 
         const controls = document.querySelectorAll(".slider-control");
         controls.forEach(control => {
@@ -488,10 +500,22 @@
               return;
             }
             const index = Number.parseInt(target.dataset.slide);
-            clearInterval(interval);
+            state.autoChange.stop();
             state.update(index);
-            interval = slidesInterval();
+            state.autoChange.start();
           });
+        });
+
+        const section3 = document.querySelector("#section3");
+        window.addEventListener("scroll", (event) => {
+          const boundingRect = section3.getBoundingClientRect();
+          const topOffset = boundingRect.top - window.innerHeight;
+          const bottomOffset = boundingRect.bottom - window.innerHeight;
+          if (topOffset <= 0 && bottomOffset >= -window.innerHeight) {
+            state.autoChange.start();
+          } else {
+            state.autoChange.stop();
+          }
         });
       }
 
