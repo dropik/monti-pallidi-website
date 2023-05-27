@@ -10,6 +10,7 @@
 
     <style>
       html {
+        --onPrimary: #ffffff;
         --inverseOnSurface: #FBEEEB;
       }
 
@@ -36,9 +37,22 @@
         z-index: -1;
       }
 
+      .background-container .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        mix-blend-mode: hard-light;
+      }
+
       #section1 {
         height: 1300px;
         overflow: hidden;
+      }
+
+      #section1 .background-container .overlay {
+        background: linear-gradient(180deg, #5B5B5B 0%, rgba(72, 72, 72, 0) 65%, #3E3E3E 80%);;
       }
 
       #section1 .headline-container {
@@ -72,6 +86,7 @@
       <section id="section1">
         <div class="background-container">
           <img src="images/section1_background.png" alt="MONTI PALLIDI" />
+          <div class="overlay"></div>
         </div>
         <div class="headline-container">
           <div class="headline-left-space"></div>
