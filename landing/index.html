@@ -280,8 +280,21 @@
         z-index: auto;
       }
 
-      #section3 .slider .slide-1 {
+      #section3 .slide {
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      #section3 .slide.active {
+        opacity: 1;
+      }
+
+      #section3 .slider .slide[data-slide="0"] {
         background-image: url("images/section3_slide1.jpg");
+      }
+
+      #section3 .slider .slide[data-slide="1"] {
+        background-image: url("images/section3_slide2.jpg");
       }
 
       #section3 .slider .overlay {
@@ -415,7 +428,8 @@
       </section>
       <section id="section3">
         <div class="background-container slider">
-          <div class="background-container slide-1"></div>
+          <div class="background-container slide active" data-slide="0"></div>
+          <div class="background-container slide" data-slide="1"></div>
           <div class="overlay"></div>
           <div class="controls">
             <div class="slider-control active" data-slide="0">
@@ -445,6 +459,11 @@
 
       const state = {
         activeControl: 0,
+        listeners: [],
+        update: (activeControl) => {
+          state.activeControl = activeControl;
+          state.listeners.forEach(listener => listener());
+        }
       };
 
       function init() {
@@ -452,6 +471,9 @@
       }
 
       function initSliderControls() {
+        state.listeners.push(renderControls);
+        state.listeners.push(renderSlides);
+
         const controls = document.querySelectorAll(".slider-control");
         controls.forEach(control => {
           control.addEventListener("click", event => {
@@ -463,8 +485,7 @@
               return;
             }
             const index = Number.parseInt(target.dataset.slide);
-            state.activeControl = index;
-            renderControls();
+            state.update(index);
           })
         })
       }
@@ -481,6 +502,22 @@
             control.classList.add("active");
           } else {
             control.classList.remove("active");
+          }
+        });
+      }
+
+      function renderSlides() {
+        const slides = document.querySelectorAll(".slide");
+        slides.forEach(slide => {
+          if (slide.dataset === undefined || slide.dataset.slide === undefined) {
+            return;
+          }
+
+          const index = Number.parseInt(slide.dataset.slide);
+          if (index === state.activeControl) {
+            slide.classList.add("active");
+          } else {
+            slide.classList.remove("active");
           }
         })
       }
