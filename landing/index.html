@@ -116,6 +116,7 @@
         font-weight: bolder;
         line-height: 1,25rem;
         letter-spacing: 0.1px;
+        transition: box-shadow 0.2s;
       }
 
       .button .state-layer {
@@ -125,6 +126,7 @@
         align-items: center;
         padding-left: 1rem;
         padding-right: 1.5rem;
+        transition: background-color 0.2s;
       }
 
       .button i {
@@ -295,14 +297,6 @@
         column-gap: 0.5rem;
       }
 
-      #section3 .slider .slider-control .state-layer {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        right: 0;
-      }
-
       #section3 .slider .slider-control {
         position: relative;
         width: 16px;
@@ -311,6 +305,16 @@
         border-radius: 8px;
         box-sizing: border-box;
         cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      #section3 .slider .slider-control .state-layer {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transition: background-color 0.2s;
       }
 
       #section3 .slider .slider-control:hover {
