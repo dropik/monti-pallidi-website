@@ -305,7 +305,7 @@
         border-radius: 8px;
         box-sizing: border-box;
         cursor: pointer;
-        transition: background-color 0.2s;
+        transition: background-color 0.2s, width 0.3s;
       }
 
       #section3 .slider .slider-control .state-layer {
@@ -418,10 +418,10 @@
           <div class="background-container slide-1"></div>
           <div class="overlay"></div>
           <div class="controls">
-            <div class="slider-control active">
+            <div class="slider-control active" data-slide="0">
               <div class="state-layer"></div>
             </div>
-            <div class="slider-control"></div>
+            <div class="slider-control" data-slide="1"></div>
           </div>
         </div>
         <div class="center-container">
@@ -438,5 +438,52 @@
         <div class="free-space-half"></div>
       </section>
     </main>
+    <script>
+      window.addEventListener("load", () => {
+        init();
+      });
+
+      const state = {
+        activeControl: 0,
+      };
+
+      function init() {
+        initSliderControls();
+      }
+
+      function initSliderControls() {
+        const controls = document.querySelectorAll(".slider-control");
+        controls.forEach(control => {
+          control.addEventListener("click", event => {
+            let target = event.target;
+            if (target.dataset === undefined || target.dataset.slide === undefined) {
+              target = target.parentNode;
+            }
+            if (target.dataset === undefined || target.dataset.slide === undefined) {
+              return;
+            }
+            const index = Number.parseInt(target.dataset.slide);
+            state.activeControl = index;
+            renderControls();
+          })
+        })
+      }
+
+      function renderControls() {
+        const controls = document.querySelectorAll(".slider-control");
+        controls.forEach(control => {
+          if (control.dataset === undefined || control.dataset.slide === undefined) {
+            return;
+          }
+
+          const index = Number.parseInt(control.dataset.slide);
+          if (index === state.activeControl) {
+            control.classList.add("active");
+          } else {
+            control.classList.remove("active");
+          }
+        })
+      }
+    </script>
   </body>
 </html>
