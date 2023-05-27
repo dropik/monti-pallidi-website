@@ -9,10 +9,17 @@
 
     <title>Monti Pallidi - La tua casa fra le montagne</title>
 
+    <link href="fontawesome/css/fontawesome.min.css" rel="stylesheet">
+    <link href="fontawesome/css/regular.min.css" rel="stylesheet">
+    
     <style>
       html {
         --onPrimary: #ffffff;
         --inverseOnSurface: #FBEEEB;
+        --darkPrimary: #FFB4A6;
+        --darkOnPrimary: #5f150a;
+        --darkHoverState: rgba(95, 21, 10, 0.08);
+        --darkFocusState: rgba(95, 21, 10, 0.12);
       }
 
       body {
@@ -27,6 +34,15 @@
         letter-spacing: -0.25px;
         font-weight: normal;
         width: 27rem;
+      }
+
+      h2 {
+        max-width: 53rem;
+        text-align: center;
+        color: var(--onPrimary);
+        font-size: 1.5rem;
+        font-weight: normal;
+        line-height: 2rem;
       }
 
       .emoji {
@@ -51,13 +67,65 @@
         mix-blend-mode: hard-light;
       }
 
+      .button {
+        height: 2.5rem;
+        text-decoration: none;
+        overflow: hidden;
+        border-radius: 100px;
+        font-size: 0.875rem;
+        font-weight: bolder;
+        line-height: 1,25rem;
+        letter-spacing: 0.1px;
+      }
+
+      .button .state-layer {
+        height: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        padding-left: 1rem;
+        padding-right: 1.5rem;
+      }
+
+      .button i {
+        margin-right: 0.8rem;
+      }
+
+      .button:hover {
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      .button:focus-visible,.button:active {
+        box-shadow: none;
+      }
+
+      .button:hover .state-layer {
+        background-color: var(--darkHoverState);
+      }
+
+      .button:focus-visible .state-layer, .button:active .state-layer {
+        background-color: var(--darkFocusState);
+      }
+
+      .button-filled-dark {
+        background-color: var(--darkPrimary);
+        color: var(--darkOnPrimary);
+      }
+
+      .center-container {
+        display: flex;
+        justify-content: center;
+      }
+
       #section1 {
         height: 1300px;
         overflow: hidden;
+        display: flex;
+        flex-direction: column;
       }
 
       #section1 .background-container .overlay {
-        background: linear-gradient(180deg, #5B5B5B 0%, rgba(72, 72, 72, 0) 65%, #3E3E3E 80%);;
+        background: linear-gradient(180deg, #5B5B5B 0%, rgba(72, 72, 72, 0) 65%, #3E3E3E 80%);
       }
 
       #section1 .headline-container {
@@ -84,6 +152,19 @@
         flex-direction: row;
         justify-content: center;
       }
+
+      #section1 .secondary-container {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 8rem;
+        padding-right: 8rem;
+      }
+
+      #section1 .button-container {
+        margin-top: 2rem;
+      }
     </style>
   </head>
   <body>
@@ -101,11 +182,28 @@
             </div>
           </div>
         </div>
-        <h2>
-          Rifugio Monti Pallidi è un rifugio escursionistico situato in Val di Fassa vicino a Canazei.
-          Offre un ottimo punto di partenza per trekking, sci o arrampicata.
-          Ed è un posto tranquillo per una vacanza con la famiglia.
-        </h2>
+        <div class="secondary-container">
+          <div class="center-container">
+            <h2>
+              Rifugio Monti Pallidi è un rifugio escursionistico situato in Val di Fassa vicino a Canazei.
+              Offre un ottimo punto di partenza per trekking, sci o arrampicata.
+              Ed è un posto tranquillo per una vacanza con la famiglia.
+            </h2>
+          </div>
+          <div class="center-container button-container">
+            <a
+              class="button button-filled-dark"
+              href="https://secure.iperbooking.net/be/it/rifugio-monti-pallidi/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="state-layer">
+                <i class="fa-regular fa-bookmark"></i>
+                <span>Prenota ora</span>
+              </div>
+            </a>
+          </div>
+        </div>
       </section>
     </main>
   </body>
