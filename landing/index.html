@@ -448,6 +448,9 @@
         justify-content: center;
         padding: 8rem;
         top: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
       }
 
       #section4 .tab .image-container {
@@ -472,6 +475,23 @@
 
       #section4 .tab[data-tab="0"] .image-container {
         background-image: url("images/trekking.jpg");
+      }
+
+      #section4 .tab[data-tab="1"] .image-container {
+        background-image: url("images/bike.jpg");
+      }
+
+      #section4 .tab[data-tab="2"] .image-container {
+        background-image: url("images/climbing.jpg");
+      }
+
+      #section4 .tab[data-tab="3"] .image-container {
+        background-image: url("images/ski.jpg");
+      }
+
+      #section4 .tab.active {
+        opacity: 1;
+        pointer-events: all;
       }
 
       @media only screen and (max-width: 1756px) {
@@ -622,6 +642,65 @@
               </a>
             </div>
           </div>
+          <div class="tab" data-tab="1">
+            <div class="image-container"></div>
+            <div class="text-container">
+              <h3>Bici</h3>
+              <p>
+                Fai i famosi e spettacolari quattro passi del Gruppo del 
+                Sella in bici. O trova i percorsi di mountain bike. Per un intenditore 
+                di bici è un posto perfetto.
+              </p>
+              <a
+                class="button button-outlined"
+                href="activities/"
+              >
+                <div class="state-layer">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>Scopri attività</span>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="tab" data-tab="2">
+            <div class="image-container"></div>
+            <div class="text-container">
+              <h3>Arrampicata</h3>
+              <p>
+                Sia in palestra che all’aperto in Val di Fassa trovi la via perfetta per te.
+              </p>
+              <a
+                class="button button-outlined"
+                href="activities/"
+              >
+                <div class="state-layer">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>Scopri attività</span>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="tab" data-tab="3">
+            <div class="image-container"></div>
+            <div class="text-container">
+              <h3>Sci</h3>
+              <p>
+                Il Dolomiti Superski è in immediata vicinanza dal rifugio. 
+                Puoi iniziare partendo dal Pian Frataces o Pecol. E non 
+                dimenticare la Marmolada, la cima più alta delle dolomiti, 
+                che è anche accessibile con soli sci.
+              </p>
+              <a
+                class="button button-outlined"
+                href="activities/"
+              >
+                <div class="state-layer">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>Scopri attività</span>
+                </div>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -740,6 +819,7 @@
 
       function initTabControls() {
         tabsState.listeners.push(renderTabControls);
+        tabsState.listeners.push(renderTabs);
 
         const controls = document.querySelectorAll(".activity-tabs .button");
         controls.forEach(control => {
@@ -766,6 +846,22 @@
             control.classList.add("active");
           } else {
             control.classList.remove("active");
+          }
+        });
+      }
+
+      function renderTabs() {
+        const tabs = document.querySelectorAll(".tab-container .tab");
+        tabs.forEach(tab => {
+          if (tab.dataset === undefined || tab.dataset.tab === undefined) {
+            return;
+          }
+
+          const index = Number.parseInt(tab.dataset.tab);
+          if (index === tabsState.activeTab) {
+            tab.classList.add("active");
+          } else {
+            tab.classList.remove("active");
           }
         });
       }
