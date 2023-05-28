@@ -768,16 +768,21 @@
         });
 
         const section3 = document.querySelector("#section3");
-        window.addEventListener("scroll", (event) => {
-          const boundingRect = section3.getBoundingClientRect();
-          const topOffset = boundingRect.top - window.innerHeight;
-          const bottomOffset = boundingRect.bottom - window.innerHeight;
-          if (topOffset <= 0 && bottomOffset >= -window.innerHeight) {
-            slidesState.autoChange.start();
-          } else {
-            slidesState.autoChange.stop();
-          }
+        tryStartAutoChange(section3);
+        window.addEventListener("scroll", _ => {
+          tryStartAutoChange(section3);
         });
+      }
+
+      function tryStartAutoChange(section3) {
+        const boundingRect = section3.getBoundingClientRect();
+        const topOffset = boundingRect.top - window.innerHeight;
+        const bottomOffset = boundingRect.bottom - window.innerHeight;
+        if (topOffset <= 0 && bottomOffset >= -window.innerHeight) {
+          slidesState.autoChange.start();
+        } else {
+          slidesState.autoChange.stop();
+        }
       }
 
       function renderControls() {
