@@ -34,13 +34,15 @@
       html {
         --primary: #9C4233;
         --onPrimary: #FFFFFF;
-        --primaryContainer: rgb(255, 218, 212);
+        --primaryContainer: #FFDAD4;
+        --secondaryContainer: #FFDAD4;
+        --onSecondaryContainer: #2C1511;
         --surface: #FFF8F6;
         --onSurface: #201A19;
         --inverseOnSurface: #FBEEEB;
         --outline: 1px solid #857370;
         --darkPrimary: #FFB4A6;
-        --darkOnPrimary: #5f150a;
+        --darkOnPrimary: #5F150A;
         --darkHoverState: rgba(95, 21, 10, 0.08);
         --darkFocusState: rgba(95, 21, 10, 0.12);
         --overlay: #414141;
@@ -62,6 +64,8 @@
 
       section {
         position: relative;
+        display: flex;
+        overflow: hidden;
       }
 
       h1 {
@@ -134,6 +138,7 @@
         line-height: 1,25rem;
         letter-spacing: 0.1px;
         transition: box-shadow 0.2s;
+        cursor: pointer;
       }
 
       .button .state-layer {
@@ -192,7 +197,6 @@
       #section1 {
         height: 1300px;
         overflow: hidden;
-        display: flex;
         flex-direction: column;
       }
 
@@ -240,10 +244,21 @@
       }
 
       #section2 {
-        display: flex;
         justify-content: center;
         padding-top: 16rem;
         padding-bottom: 16rem;
+        color: var(--onSurface);
+      }
+
+      #section2 h2,
+      #section3 h2 {
+        font-size: 2.81rem;
+        font-weight: normal;
+        line-height: 3.25rem;
+        text-align: left;
+      }
+
+      #section2 h2 {
         color: var(--onSurface);
       }
 
@@ -277,7 +292,6 @@
       }
 
       #section3 {
-        display: flex;
         align-items: center;
         height: calc(100vh - 2rem);
         color: var(--onPrimary);
@@ -370,6 +384,96 @@
         background-color: var(--darkFocusState);
       }
 
+      #section4 {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #section4 h2 {
+        color: var(--onSurface);
+        font-size: 2rem;
+        line-height: 2.5rem;
+        margin-top: 6rem;
+        margin-bottom: 6rem;
+      }
+
+      .activity-tabs {
+        display: flex;
+      }
+
+      .activity-tabs .button {
+        width: 10rem;
+        border-right: none;
+        color: var(--onSurface);
+      }
+
+      .activity-tabs .state-layer {
+        justify-content: center;
+      }
+      
+      .activity-tabs .tab-left {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+
+      .activity-tabs .tab-middle {
+        border-radius: 0;
+      }
+      
+      .activity-tabs .tab-right {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+
+      .activity-tabs .button.tab-right {
+        border-right: var(--outline);
+      }
+
+      .activity-tabs .button.active {
+        background-color: var(--secondaryContainer);
+        columns: var(--onSecondaryContainer);
+      }
+
+      #section4 .tab-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 800px;
+      }
+      
+      #section4 .tab {
+        position: absolute;
+        display: flex;
+        justify-content: center;
+        padding: 8rem;
+        top: 0;
+      }
+
+      #section4 .tab .image-container {
+        width: 41rem;
+        height: 30rem;
+        flex-shrink: 0;
+        margin-right: 6rem;
+        background-size: cover;
+      }
+
+      #section4 .text-container {
+        width: 27rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 2rem;
+      }
+
+      #section4 .text-container p {
+        margin-bottom: 2rem;
+      }
+
+      #section4 .tab[data-tab="0"] .image-container {
+        background-image: url("images/trekking.jpg");
+      }
+
       @media only screen and (max-width: 1756px) {
         #section2 .image-container {
           width: 42rem;
@@ -427,7 +531,7 @@
       <section id="section2">
         <div class="image-container"></div>
         <div class="text-container">
-          <h3>Prenditi il tempo per una favola</h3>
+          <h2>Prenditi il tempo per una favola</h2>
           <p>
             Il posto magico ideale per passare la vacanza insieme con tutta la tua famiglia. 
             L&apos;ambiente rustico e tradizionale ladino del Rifugio ti farà sentire a casa per 
@@ -457,7 +561,7 @@
         </div>
         <div class="center-container">
           <div class="text-container">
-            <h3>Goditi la natura in tranquilità</h3>
+            <h2>Goditi la natura in tranquilità</h2>
             <p>
               Noi a Monti Pallidi sappiamo quanto è importante ritrovarti da solo fra la 
               bellezza di questi luoghi per apprezzare davvero le montagne, boschi, cascate 
@@ -467,6 +571,58 @@
           </div>
         </div>
         <div class="free-space-half"></div>
+      </section>
+      <section id="section4">
+        <h2>Scopri le attività sportive da fare nelle nostre zone.</h2>
+        <div class="activity-tabs">
+          <div class="button button-outlined tab-left active">
+            <div class="state-layer">
+              <i class="fa-solid fa-person-hiking"></i>
+              <span>Trekking</span>
+            </div>
+          </div>
+          <div class="button button-outlined tab-middle">
+            <div class="state-layer">
+              <i class="fa-solid fa-person-biking"></i>
+              <span>Bici</span>
+            </div>
+          </div>
+          <div class="button button-outlined tab-middle">
+            <div class="state-layer">
+              <i class="fa-solid fa-mountain-sun"></i>
+              <span>Arrampicata</span>
+            </div>
+          </div>
+          <div class="button button-outlined tab-right">
+            <div class="state-layer">
+              <i class="fa-solid fa-person-skiing"></i>
+              <span>Sci</span>
+            </div>
+          </div>
+        </div>
+        <div class="tab-container">
+          <div class="tab active" data-tab="0">
+            <div class="image-container"></div>
+            <div class="text-container">
+              <h3>Trekking</h3>
+              <p>
+                Numerosi percorsi nel Gruppo del Sella che puoi iniziare senza 
+                toccare neanche il volante della tua macchina partendo 
+                direttamente dal nostro rifugio. Raggiungi facilmente il 
+                Passo Sella o il Passo Pordoi e tutti i sentieri collegati.
+              </p>
+              <a
+                class="button button-outlined"
+                href="activities/"
+              >
+                <div class="state-layer">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>Scopri attività</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
     <script>
