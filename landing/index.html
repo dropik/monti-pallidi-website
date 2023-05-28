@@ -575,25 +575,25 @@
       <section id="section4">
         <h2>Scopri le attività sportive da fare nelle nostre zone.</h2>
         <div class="activity-tabs">
-          <div class="button button-outlined tab-left active">
+          <div class="button button-outlined tab-left active" data-tab="0">
             <div class="state-layer">
               <i class="fa-solid fa-person-hiking"></i>
               <span>Trekking</span>
             </div>
           </div>
-          <div class="button button-outlined tab-middle">
+          <div class="button button-outlined tab-middle" data-tab="1">
             <div class="state-layer">
               <i class="fa-solid fa-person-biking"></i>
               <span>Bici</span>
             </div>
           </div>
-          <div class="button button-outlined tab-middle">
+          <div class="button button-outlined tab-middle" data-tab="2">
             <div class="state-layer">
               <i class="fa-solid fa-mountain-sun"></i>
               <span>Arrampicata</span>
             </div>
           </div>
-          <div class="button button-outlined tab-right">
+          <div class="button button-outlined tab-right" data-tab="3">
             <div class="state-layer">
               <i class="fa-solid fa-person-skiing"></i>
               <span>Sci</span>
@@ -630,52 +630,59 @@
         init();
       });
 
-      const state = {
+      const slidesState = {
         activeControl: 0,
         maxSlides: 2,
         listeners: [],
         update: (activeControl) => {
-          state.activeControl = activeControl;
-          state.listeners.forEach(listener => listener());
+          slidesState.activeControl = activeControl;
+          slidesState.listeners.forEach(listener => listener());
         },
         autoChange: {
           interval: null,
           start: () => {
-            if (state.autoChange.interval === null) {
-              state.autoChange.interval = slidesInterval();
+            if (slidesState.autoChange.interval === null) {
+              slidesState.autoChange.interval = slidesInterval();
             }
           },
           stop: () => {
-            if (state.autoChange.interval !== null) {
-              clearInterval(state.autoChange.interval);
-              state.autoChange.interval = null;
+            if (slidesState.autoChange.interval !== null) {
+              clearInterval(slidesState.autoChange.interval);
+              slidesState.autoChange.interval = null;
             }
           }
         }
       };
 
+      const tabsState = {
+        activeTab: 0,
+        listeners: [],
+        update: (activeTab) => {
+          tabsState.activeTab = activeTab;
+          tabsState.listeners.forEach(listener => listener());
+        },
+      };
+
       function init() {
         initSliderControls();
+        initTabControls();
       }
 
       function initSliderControls() {
-        state.listeners.push(renderControls);
-        state.listeners.push(renderSlides);
+        slidesState.listeners.push(renderControls);
+        slidesState.listeners.push(renderSlides);
 
         const controls = document.querySelectorAll(".slider-control");
         controls.forEach(control => {
-          control.addEventListener("click", event => {
-            let target = event.target;
-            if (target.dataset === undefined || target.dataset.slide === undefined) {
-              target = target.parentNode;
-            }
-            if (target.dataset === undefined || target.dataset.slide === undefined) {
-              return;
-            }
-            const index = Number.parseInt(target.dataset.slide);
-            state.autoChange.stop();
-            state.update(index);
-            state.autoChange.start();
+          if (control.dataset === undefined || control.dataset.slide === undefined) {
+            return;
+          }
+
+          control.addEventListener("click", _ => {
+            const index = Number.parseInt(control.dataset.slide);
+            slidesState.autoChange.stop();
+            slidesState.update(index);
+            slidesState.autoChange.start();
           });
         });
 
@@ -685,9 +692,9 @@
           const topOffset = boundingRect.top - window.innerHeight;
           const bottomOffset = boundingRect.bottom - window.innerHeight;
           if (topOffset <= 0 && bottomOffset >= -window.innerHeight) {
-            state.autoChange.start();
+            slidesState.autoChange.start();
           } else {
-            state.autoChange.stop();
+            slidesState.autoChange.stop();
           }
         });
       }
@@ -700,7 +707,7 @@
           }
 
           const index = Number.parseInt(control.dataset.slide);
-          if (index === state.activeControl) {
+          if (index === slidesState.activeControl) {
             control.classList.add("active");
           } else {
             control.classList.remove("active");
@@ -716,7 +723,7 @@
           }
 
           const index = Number.parseInt(slide.dataset.slide);
-          if (index === state.activeControl) {
+          if (index === slidesState.activeControl) {
             slide.classList.add("active");
           } else {
             slide.classList.remove("active");
@@ -726,9 +733,41 @@
 
       function slidesInterval() {
         return setInterval(() => {
-          const nextControl = (state.activeControl + 1) % state.maxSlides;
-          state.update(nextControl);
+          const nextControl = (slidesState.activeControl + 1) % slidesState.maxSlides;
+          slidesState.update(nextControl);
         }, 5000);
+      }
+
+      function initTabControls() {
+        tabsState.listeners.push(renderTabControls);
+
+        const controls = document.querySelectorAll(".activity-tabs .button");
+        controls.forEach(control => {
+          if (control.dataset === undefined || control.dataset.tab === undefined) {
+            return;
+          }
+
+          control.addEventListener("click", _ => {
+            const index = Number.parseInt(control.dataset.tab);
+            tabsState.update(index);
+          });
+        });
+      }
+
+      function renderTabControls() {
+        const controls = document.querySelectorAll(".activity-tabs .button");
+        controls.forEach(control => {
+          if (control.dataset === undefined || control.dataset.tab === undefined) {
+            return;
+          }
+
+          const index = Number.parseInt(control.dataset.tab);
+          if (index === tabsState.activeTab) {
+            control.classList.add("active");
+          } else {
+            control.classList.remove("active");
+          }
+        });
       }
     </script>
   </body>
