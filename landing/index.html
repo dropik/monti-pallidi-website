@@ -41,10 +41,13 @@
         --onSurface: #201A19;
         --inverseOnSurface: #FBEEEB;
         --outline: 1px solid #857370;
-        --darkPrimary: #FFB4A6;
+        --darkPrimary: rgb(255, 180, 166);
         --darkOnPrimary: #5F150A;
-        --darkHoverState: rgba(95, 21, 10, 0.08);
-        --darkFocusState: rgba(95, 21, 10, 0.12);
+        --darkSecondaryContainer: #5D3F3A;
+        --darkOnSecondaryContainer: #FFDAD4;
+        --darkHoverState: rgba(255, 180, 166, 0.08);
+        --darkFocusState: rgba(255, 180, 166, 0.12);
+        --darkOutline: 1px solid #A08C89;
         --overlay: #414141;
       }
 
@@ -60,6 +63,34 @@
         font-weight: normal;
         line-height: 1.5rem;
         letter-spacing: 0.5px;
+      }
+
+      header {
+        position: absolute;
+        display: flex;
+        justify-content: space-between;
+        z-index: 9999;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        padding-left: 4rem;
+        padding-right: 4rem;
+        top: 0;
+        left: 0;
+        right: 0;
+      }
+
+      header .logo-container {
+        background-image: url("images/logo_main.png");
+        background-size: auto;
+        background-repeat: none;
+        width: 380px;
+        height: 205px;
+      }
+
+      header .actions {
+        display: flex;
+        gap: 1rem;
+        padding-top: 2rem;
       }
 
       section {
@@ -135,7 +166,7 @@
         border-radius: 100px;
         font-size: 0.875rem;
         font-weight: bolder;
-        line-height: 1,25rem;
+        line-height: 1.25rem;
         letter-spacing: 0.1px;
         transition: box-shadow 0.2s;
         cursor: pointer;
@@ -151,8 +182,22 @@
         transition: background-color 0.2s;
       }
 
-      .button i {
+      .button.no-icon .state-layer {
+        padding-left: 1.5rem;
+      }
+
+      .button.with-leading-icon .state-layer {
+        padding-right: 1rem;
+      }
+
+      .button i,
+      .button .emoji {
         margin-right: 0.8rem;
+      }
+
+      .button i.leading-icon {
+        margin-right: 0;
+        margin-left: 0.8rem;
       }
 
       .button:hover {
@@ -176,13 +221,32 @@
         color: var(--primary);
       }
 
-      .button-outlined:hover {
+      .button-outlined:hover,
+      .button-outlined-dark:hover,
+      .button-text-dark:hover {
         box-shadow: none;
       }
 
       .button-filled-dark {
         background-color: var(--darkPrimary);
         color: var(--darkOnPrimary);
+      }
+
+      .button-outlined-dark {
+        border: var(--outline);
+        color: var(--onPrimary);
+      }
+
+      .button-text-dark {
+        color: var(--onPrimary);
+        letter-spacing: 0.5px;
+      }
+
+      .button-tonal-dark {
+        background-color: var(--darkSecondaryContainer);
+        color: var(--onPrimary);
+        letter-spacing: 0.5px;
+        margin-right: 1rem;
       }
 
       .center-container {
@@ -206,7 +270,7 @@
       }
 
       #section1 .background-container .overlay {
-        background: linear-gradient(180deg, #5B5B5B 0%, rgba(72, 72, 72, 0) 65%, #3E3E3E 80%);
+        background: linear-gradient(180deg, #607185 0%, rgba(72, 72, 72, 0) 51%, #3E3E3E 80%);
       }
 
       #section1 .headline-container {
@@ -515,6 +579,49 @@
     </style>
   </head>
   <body>
+    <header>
+      <div class="logo-container"></div>
+      <div class="actions">
+        <div class="button button-text-dark no-icon">
+          <div class="state-layer">
+            <span>Home</span>
+          </div>
+        </div>
+        <div class="button button-text-dark no-icon">
+          <div class="state-layer">
+            <span>Rifugio</span>
+          </div>
+        </div>
+        <div class="button button-text-dark no-icon">
+          <div class="state-layer">
+            <span>Attività</span>
+          </div>
+        </div>
+        <div class="button button-text-dark no-icon">
+          <div class="state-layer">
+            <span>Contattaci</span>
+          </div>
+        </div>
+        <div class="button button-tonal-dark with-leading-icon">
+          <div class="state-layer">
+            <span class="emoji">🇮🇹</span>
+            <span>Italiano</span>
+            <i class="fa-solid fa-caret-down leading-icon"></i>
+          </div>
+        </div>
+        <a
+          class="button button-filled-dark"
+          href="https://secure.iperbooking.net/be/it/rifugio-monti-pallidi/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="state-layer">
+            <i class="fa-regular fa-bookmark"></i>
+            <span>Prenota ora</span>
+          </div>
+        </a>
+      </div>
+    </header>
     <main>
       <section id="section1">
         <div class="background-container">
