@@ -72,7 +72,7 @@
       }
 
       header {
-        position: absolute;
+        position: fixed;
         display: flex;
         justify-content: space-between;
         z-index: 9999;
@@ -83,6 +83,7 @@
         top: 0;
         left: 0;
         right: 0;
+        transition: top 0.4s;
       }
 
       header .logo-container {
@@ -100,6 +101,10 @@
         gap: 1rem;
         padding-top: 2rem;
         flex-wrap: wrap;
+      }
+
+      header.hidden {
+        top: -14rem;
       }
 
       section {
@@ -895,9 +900,21 @@
         },
       };
 
+      const appBarState = {
+        scrollTop: 0,
+        isMainSectionVisible: true,
+        listeners: [],
+        update: (scrollTop, isMainSectionVisible) => {
+          appBarState.scrollTop = scrollTop;
+          appBarState.isMainSectionVisible = isMainSectionVisible;
+          appBarState.listeners.forEach(listener => listener());
+        }
+      };
+
       function init() {
         initSliderControls();
         initTabControls();
+        initAppBar();
       }
 
       function initSliderControls() {
@@ -1022,6 +1039,39 @@
             tab.classList.remove("active");
           }
         });
+      }
+
+      function initAppBar() {
+        appBarState.listeners.push(renderAppBar);
+
+        const mainSection = document.querySelector("#section1");
+        appBarState.update(window.scrollY, checkMainSectionVisible(mainSection));
+
+        window.addEventListener("scroll", event => {
+          appBarState.update(window.scrollY, checkMainSectionVisible(mainSection));
+        });
+      }
+
+      const APP_BAR_STATE_CHANGE_OFFSET = 100;
+
+      function checkMainSectionVisible(mainSection) {
+        const boundingRect = mainSection.getBoundingClientRect();
+        const topOffset = boundingRect.top - window.innerHeight;
+        const bottomOffset = boundingRect.bottom - window.innerHeight;
+        if (topOffset <= 0 && bottomOffset + window.innerHeight >= APP_BAR_STATE_CHANGE_OFFSET) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+
+      function renderAppBar() {
+        const header = document.querySelector("header");
+        if (appBarState.scrollTop > APP_BAR_STATE_CHANGE_OFFSET && appBarState.isMainSectionVisible) {
+          header.classList.add("hidden");
+        } else {
+          header.classList.remove("hidden");
+        }
       }
     </script>
   </body>
