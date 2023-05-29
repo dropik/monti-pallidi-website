@@ -42,6 +42,10 @@
         --inverseOnSurface: #FBEEEB;
         --primaryHover: rgba(156, 66, 51, 0.08);
         --primaryFocus: rgba(156, 66, 51, 0.12);
+        --onPrimaryHover: rgba(255, 255, 255, 0.08);
+        --onPrimaryFocus: rgba(255, 255, 255, 0.12);
+        --onSecondaryContainerHover: rgba(44, 21, 17, 0.08);
+        --onSecondaryContainerFocus: rgba(44, 21, 17, 0.12);
         --outline: 1px solid #857370;
         --darkPrimary: #ffb4a6;
         --darkOnPrimary: #5f150a;
@@ -101,10 +105,26 @@
         gap: 1rem;
         padding-top: 2rem;
         flex-wrap: wrap;
+        align-items: center;
       }
 
       header.hidden {
         top: -14rem;
+      }
+
+      header.shrinked {
+        background-color: var(--surface);
+        box-shadow: 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+      }
+
+      header.shrinked .logo-container {
+        background-image: url("images/logo_shrinked.png");
+        width: 314px;
+        height: 60px;
+      }
+
+      header.shrinked .actions {
+        padding-top: 0;
       }
 
       section {
@@ -295,6 +315,55 @@
       .button-tonal-dark:focus-visible .state-layer,
       .button-tonal-dark:active .state-layer {
         background-color: var(--darkOnSecondaryContainerFocus);
+      }
+
+      header.shrinked .button-filled-dark {
+        background-color: var(--primary);
+        color: var(--onPrimary);
+      }
+
+      header.shrinked .button-text-dark,
+      header.shrinked .button-outlined-dark {
+        color: var(--primary);
+      }
+
+      header.shrinked .button-outlined-dark {
+        border: var(--outline);
+      }
+
+      header.shrinked .button-tonal-dark {
+        background-color: var(--secondaryContainer);
+        color: var(--onSecondaryContainer);
+      }
+
+      header.shrinked .button-filled-dark:hover .state-layer {
+        background-color: var(--onPrimaryHover);
+      }
+
+      header.shrinked .button-filled-dark:focus-visible .state-layer,
+      header.shrinked .button-filled-dark:active .state-layer {
+        background-color: var(--onPrimaryFocus);
+      }
+
+      header.shrinked .button-tonal-dark:hover .state-layer {
+        background-color: var(--onSecondaryContainerHover);
+      }
+
+      header.shrinked .button-tonal-dark:focus-visible .state-layer,
+      header.shrinked .button-tonal-dark:active .state-layer {
+        background-color: var(--onSecondaryContainerFocus);
+      }
+
+      header.shrinked .button-text-dark:hover .state-layer,
+      header.shrinked .button-outlined-dark:hover .state-layer {
+        background-color: var(--primaryHover);
+      }
+
+      header.shrinked .button-text-dark:focus-visible .state-layer,
+      header.shrinked .button-text-dark:active .state-layer,
+      header.shrinked .button-outlined-dark:focus-visible .state-layer,
+      header.shrinked .button-outlined-dark:active .state-layer {
+        background-color: var(--primaryFocus);
       }
 
       .center-container {
@@ -1067,6 +1136,13 @@
 
       function renderAppBar() {
         const header = document.querySelector("header");
+
+        if (!appBarState.isMainSectionVisible) {
+          header.classList.add("shrinked");
+        } else {
+          header.classList.remove("shrinked");
+        }
+
         if (appBarState.scrollTop > APP_BAR_STATE_CHANGE_OFFSET && appBarState.isMainSectionVisible) {
           header.classList.add("hidden");
         } else {
