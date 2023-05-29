@@ -129,6 +129,48 @@
         display: none;
       }
 
+      header.show-actions {
+        padding: 1rem;
+        justify-content: space-between;
+      }
+
+      header.show-actions .logo-container {
+        background-image: url("images/logo_shrinked.png");
+        width: 314px;
+        height: 60px;
+        z-index: 9999;
+      }
+
+      header.show-actions #showAppBar {
+        display: block;
+        z-index: 9999;
+      }
+
+      header.show-actions .actions {
+        position: fixed;
+        flex-direction: column;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+        box-sizing: border-box;
+        transition: left 0.4s;
+        background-color: var(--surface);
+        justify-content: flex-end;
+        padding-bottom: 1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      header.show-actions .button-tonal-dark {
+        margin-right: 0;
+      }
+
+      header.show-actions .button-tonal-dark,
+      header.show-actions .button-filled-dark {
+        width: 100%;
+      }
+
       header.hidden {
         top: -14rem;
       }
@@ -866,6 +908,10 @@
           padding-right: 1rem;
         }
 
+        header .button-tonal-dark {
+          margin-right: 0;
+        }
+
         header .button-tonal-dark,
         header .button-filled-dark {
           width: 100%;
@@ -882,17 +928,9 @@
           height: 57px;
         }
 
-        header.show-actions .actions {
-          left: 0;
-        }
-
         #showAppBar {
           display: block;
           z-index: 9999;
-        }
-
-        header .button-tonal-dark {
-          margin-right: 0;
         }
       }
     </style>
@@ -1384,15 +1422,10 @@
           }
         });
 
-        // reset show state on resize
-        window.addEventListener("resize", _ => {
-          appBarState.update(appBarState.scrollTop, appBarState.isMainSectionVisible, false);
-        })
-
         const showAppBarButton = document.querySelector("#showAppBar");
         showAppBarButton.addEventListener("click", _ => {
           appBarState.update(window.scrollY, checkMainSectionVisible(mainSection), !appBarState.mobileShow);
-        })
+        });
       }
 
       const APP_BAR_STATE_CHANGE_OFFSET = 100;
