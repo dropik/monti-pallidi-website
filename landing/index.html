@@ -39,6 +39,8 @@
         --onSecondaryContainer: #2C1511;
         --surface: #FFF8F6;
         --onSurface: #201A19;
+        --surfaceVariant: #F5DDD9;
+        --onSurfaceVariant: #534340;
         --inverseOnSurface: #FBEEEB;
         --primaryHover: rgba(156, 66, 51, 0.08);
         --primaryFocus: rgba(156, 66, 51, 0.12);
@@ -245,11 +247,16 @@
         box-shadow: none;
       }
 
+      .button-text,
       .button-outlined {
-        border: var(--outline);
         color: var(--primary);
       }
 
+      .button-outlined {
+        border: var(--outline);
+      }
+
+      .button-text:hover,
       .button-outlined:hover,
       .button-outlined-dark:hover,
       .button-text-dark:hover {
@@ -287,10 +294,13 @@
         background-color: var(--darkOnPrimaryFocus);
       }
 
+      .button-text:hover .state-layer,
       .button-outlined:hover .state-layer {
         background-color: var(--primaryHover);
       }
 
+      .button-text:focus-visible .state-layer,
+      .button-text:active .state-layer,
       .button-outlined:focus-visible .state-layer,
       .button-outlined:active .state-layer {
         background-color: var(--primaryFocus);
@@ -678,6 +688,55 @@
         transition: opacity 0.2s, transform 0.4s;
       }
 
+      #contacts {
+        background-color: var(--surfaceVariant);
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #contacts h2 {
+        font-size: 2rem;
+        line-height: 2.5rem;
+        color: var(--onSurfaceVariant);
+      }
+
+      #contacts .bottom-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        width: 100%;
+        box-sizing: border-box;
+        padding-right: 4rem;
+        padding-left: 4rem;
+        padding-bottom: 2rem;
+        padding-top: 2rem;
+      }
+
+      #contacts .contacts-container {
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 2rem;
+        gap: 1rem;
+        flex-basis: 40%;
+      }
+
+      #contacts .logo-container {
+        background-image: url("images/logo_dark.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        width: 74px;
+        height: 60px;
+      }
+
+      #contacts h4 {
+        flex-basis: 40%;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        font-weight: bolder;
+        color: var(--onSurfaceVariant);
+        padding-left: 2rem;
+      }
+
       @media only screen and (max-width: 1756px) {
         #section2 .image-container {
           width: 42rem;
@@ -931,6 +990,29 @@
         </div>
       </section>
     </main>
+    <footer>
+      <section id="contacts">
+        <h2>Ti aspettiamo da noi</h2>
+        <div class="bottom-container">
+          <div class="contacts-container">
+            <a class="button button-text" href="mailto:rifugio@montipallidi.it">
+              <div class="state-layer">
+                <i class="fa-regular fa-envelope"></i>
+                <span>rifugio@montipallidi.it</span>
+              </div>
+            </a>
+            <a class="button button-text" href="tel:+390462602288">
+              <div class="state-layer">
+                <i class="fa-solid fa-phone"></i>
+                <span>+39 0462 602288</span>
+              </div>
+            </a>
+          </div>
+          <div class="logo-container"></div>
+          <h4>Strada del Sella, 2, Canazei (TN), 38032, Italia</h4>
+        </div>
+      </section>
+    </footer>
     <script>
       window.addEventListener("load", () => {
         init();
