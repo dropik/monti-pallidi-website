@@ -81,16 +81,19 @@
 
       header .logo-container {
         background-image: url("images/logo_main.png");
-        background-size: auto;
+        background-size: cover;
         background-repeat: none;
-        width: 380px;
-        height: 205px;
+        width: 330px;
+        height: 178px;
+        flex-shrink: 0;
+        margin-right: 2rem;
       }
 
       header .actions {
         display: flex;
         gap: 1rem;
         padding-top: 2rem;
+        flex-wrap: wrap;
       }
 
       section {
@@ -106,6 +109,9 @@
         letter-spacing: -0.25px;
         font-weight: normal;
         width: 27rem;
+        margin-top: 8rem;
+        margin-left: 14rem;
+        margin-right: 2rem;
       }
 
       h2 {
@@ -233,7 +239,7 @@
       }
 
       .button-outlined-dark {
-        border: var(--outline);
+        border: var(--darkOutline);
         color: var(--onPrimary);
       }
 
@@ -265,12 +271,12 @@
       }
 
       #section1 .background-container {
-        background-image: url("images/section1_background.jpg");
+        background-image: url("images/background_main.jpg");
         height: 1300px;
       }
 
       #section1 .background-container .overlay {
-        background: linear-gradient(180deg, #607185 0%, rgba(72, 72, 72, 0) 51%, #3E3E3E 80%);
+        background: linear-gradient(180deg, #4a4c55 0%, rgba(127, 127, 127, 0) 23%, rgba(127, 127, 127, 0) 62%, #3a3a3a 81%);
       }
 
       #section1 .headline-container {
@@ -582,7 +588,7 @@
     <header>
       <div class="logo-container"></div>
       <div class="actions">
-        <div class="button button-text-dark no-icon">
+        <div class="button button-outlined-dark no-icon">
           <div class="state-layer">
             <span>Home</span>
           </div>
