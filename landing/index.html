@@ -97,6 +97,7 @@
         position: fixed;
         display: flex;
         justify-content: space-between;
+        align-items: center;
         z-index: 9999;
         padding-top: 2rem;
         padding-bottom: 2rem;
@@ -122,6 +123,10 @@
         padding-top: 2rem;
         flex-wrap: wrap;
         align-items: center;
+      }
+
+      #showAppBar {
+        display: none;
       }
 
       header.hidden {
@@ -235,6 +240,7 @@
         display: flex;
         flex-direction: row;
         align-items: center;
+        justify-content: center;
         padding-left: 1rem;
         padding-right: 1.5rem;
         transition: background-color 0.2s;
@@ -256,6 +262,20 @@
       .button i.leading-icon {
         margin-right: 0;
         margin-left: 0.8rem;
+      }
+
+      .button.icon-button {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+
+      .button.icon-button .state-layer {
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+      }
+
+      .button.icon-button i {
+        margin: 0;
       }
 
       .button:hover {
@@ -346,52 +366,69 @@
         background-color: var(--darkOnSecondaryContainerFocus);
       }
 
-      header.shrinked .button-filled-dark {
+      header.shrinked .button-filled-dark,
+      header.show-actions .button-filled-dark {
         background-color: var(--primary);
         color: var(--onPrimary);
       }
 
       header.shrinked .button-text-dark,
-      header.shrinked .button-outlined-dark {
+      header.shrinked .button-outlined-dark,
+      header.show-actions .button-text-dark,
+      header.show-actions .button-outlined-dark {
         color: var(--primary);
       }
 
-      header.shrinked .button-outlined-dark {
+      header.shrinked .button-outlined-dark,
+      header.show-actions .button-outlined-dark {
         border: var(--outline);
       }
 
-      header.shrinked .button-tonal-dark {
+      header.shrinked .button-tonal-dark,
+      header.show-actions .button-tonal-dark {
         background-color: var(--secondaryContainer);
         color: var(--onSecondaryContainer);
       }
 
-      header.shrinked .button-filled-dark:hover .state-layer {
+      header.shrinked .button-filled-dark:hover .state-layer,
+      header.show-actions .button-filled-dark:hover .state-layer {
         background-color: var(--onPrimaryHover);
       }
 
       header.shrinked .button-filled-dark:focus-visible .state-layer,
-      header.shrinked .button-filled-dark:active .state-layer {
+      header.shrinked .button-filled-dark:active .state-layer,
+      header.show-actions .button-filled-dark:focus-visible .state-layer,
+      header.show-actions .button-filled-dark:active .state-layer {
         background-color: var(--onPrimaryFocus);
       }
 
-      header.shrinked .button-tonal-dark:hover .state-layer {
+      header.shrinked .button-tonal-dark:hover .state-layer,
+      header.show-actions .button-tonal-dark:hover .state-layer {
         background-color: var(--onSecondaryContainerHover);
       }
 
       header.shrinked .button-tonal-dark:focus-visible .state-layer,
-      header.shrinked .button-tonal-dark:active .state-layer {
+      header.shrinked .button-tonal-dark:active .state-layer,
+      header.show-actions .button-tonal-dark:focus-visible .state-layer,
+      header.show-actions .button-tonal-dark:active .state-layer {
         background-color: var(--onSecondaryContainerFocus);
       }
 
       header.shrinked .button-text-dark:hover .state-layer,
-      header.shrinked .button-outlined-dark:hover .state-layer {
+      header.shrinked .button-outlined-dark:hover .state-layer,
+      header.show-actions .button-text-dark:hover .state-layer,
+      header.show-actions .button-outlined-dark:hover .state-layer {
         background-color: var(--primaryHover);
       }
 
       header.shrinked .button-text-dark:focus-visible .state-layer,
       header.shrinked .button-text-dark:active .state-layer,
       header.shrinked .button-outlined-dark:focus-visible .state-layer,
-      header.shrinked .button-outlined-dark:active .state-layer {
+      header.shrinked .button-outlined-dark:active .state-layer,
+      header.show-actions .button-text-dark:focus-visible .state-layer,
+      header.show-actions .button-text-dark:active .state-layer,
+      header.show-actions .button-outlined-dark:focus-visible .state-layer,
+      header.show-actions .button-outlined-dark:active .state-layer {
         background-color: var(--primaryFocus);
       }
 
@@ -799,6 +836,65 @@
           right: 1rem;
         }
       }
+
+      @media only screen and (max-width: 1000px) {
+        header {
+          padding: 1rem;
+          justify-content: space-between;
+        }
+
+        header .logo-container {
+          background-image: url("images/logo_mobile.png");
+          width: 260px;
+          height: 57px;
+          z-index: 9999;
+        }
+
+        header .actions {
+          position: fixed;
+          flex-direction: column;
+          top: 0;
+          bottom: 0;
+          left: -100vw;
+          width: 100vw;
+          box-sizing: border-box;
+          transition: left 0.4s;
+          background-color: var(--surface);
+          justify-content: flex-end;
+          padding-bottom: 1rem;
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+
+        header .button-tonal-dark,
+        header .button-filled-dark {
+          width: 100%;
+        }
+
+        header.show-actions {
+          background-color: transparent;
+        }
+
+        header.show-actions .logo-container,
+        header.shrinked .logo-container {
+          background-image: url("images/logo_mobile_dark.png");
+          width: 260px;
+          height: 57px;
+        }
+
+        header.show-actions .actions {
+          left: 0;
+        }
+
+        #showAppBar {
+          display: block;
+          z-index: 9999;
+        }
+
+        header .button-tonal-dark {
+          margin-right: 0;
+        }
+      }
     </style>
   </head>
   <body>
@@ -843,6 +939,11 @@
             <span>Prenota ora</span>
           </div>
         </a>
+      </div>
+      <div id="showAppBar" class="button button-text-dark icon-button">
+        <div class="state-layer">
+          <i class="toggle-button-icon fa-solid fa-bars"></i>
+        </div>
       </div>
     </header>
     <main>
@@ -1130,10 +1231,12 @@
       const appBarState = {
         scrollTop: 0,
         isMainSectionVisible: true,
+        mobileShow: false,
         listeners: [],
-        update: (scrollTop, isMainSectionVisible) => {
+        update: (scrollTop, isMainSectionVisible, mobileShow) => {
           appBarState.scrollTop = scrollTop;
           appBarState.isMainSectionVisible = isMainSectionVisible;
+          appBarState.mobileShow = mobileShow;
           appBarState.listeners.forEach(listener => listener());
         }
       };
@@ -1270,13 +1373,26 @@
 
       function initAppBar() {
         appBarState.listeners.push(renderAppBar);
+        appBarState.listeners.push(renderToggleButton);
 
         const mainSection = document.querySelector("#section1");
-        appBarState.update(window.scrollY, checkMainSectionVisible(mainSection));
+        appBarState.update(window.scrollY, checkMainSectionVisible(mainSection), false);
 
         window.addEventListener("scroll", event => {
-          appBarState.update(window.scrollY, checkMainSectionVisible(mainSection));
+          if (!appBarState.mobileShow) {
+            appBarState.update(window.scrollY, checkMainSectionVisible(mainSection), appBarState.mobileShow);
+          }
         });
+
+        // reset show state on resize
+        window.addEventListener("resize", _ => {
+          appBarState.update(appBarState.scrollTop, appBarState.isMainSectionVisible, false);
+        })
+
+        const showAppBarButton = document.querySelector("#showAppBar");
+        showAppBarButton.addEventListener("click", _ => {
+          appBarState.update(window.scrollY, checkMainSectionVisible(mainSection), !appBarState.mobileShow);
+        })
       }
 
       const APP_BAR_STATE_CHANGE_OFFSET = 100;
@@ -1305,6 +1421,23 @@
           header.classList.add("hidden");
         } else {
           header.classList.remove("hidden");
+        }
+
+        if (appBarState.mobileShow) {
+          header.classList.add("show-actions");
+        } else {
+          header.classList.remove("show-actions");
+        }
+      }
+
+      function renderToggleButton() {
+        const toggleButtonIcon = document.querySelector("#showAppBar .toggle-button-icon");
+        if (appBarState.mobileShow) {
+          toggleButtonIcon.classList.remove("fa-bars");
+          toggleButtonIcon.classList.add("fa-xmark");
+        } else {
+          toggleButtonIcon.classList.remove("fa-xmark");
+          toggleButtonIcon.classList.add("fa-bars");
         }
       }
     </script>
