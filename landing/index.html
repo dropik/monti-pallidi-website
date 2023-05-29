@@ -41,7 +41,7 @@
         --onSurface: #201A19;
         --surfaceVariant: #F5DDD9;
         --onSurfaceVariant: #534340;
-        --inverseOnSurface: #FBEEEB;
+        --inverseOnSurface: #362F2D;
         --primaryHover: rgba(156, 66, 51, 0.08);
         --primaryFocus: rgba(156, 66, 51, 0.12);
         --onPrimaryHover: rgba(255, 255, 255, 0.08);
@@ -59,6 +59,7 @@
         --darkOnPrimaryFocus: rgba(95, 21, 10, 0.12);
         --darkOnSecondaryContainerHover: rgba(255, 218, 212, 0.08);
         --darkOnSecondaryContainerFocus: rgba(255, 218, 212, 0.12);
+        --darkInverseOnSurface: #FBEEEB;
         --darkOutline: 1px solid #A08C89;
         --overlay: #414141;
       }
@@ -94,8 +95,6 @@
 
       header .logo-container {
         background-image: url("images/logo_main.png");
-        background-size: cover;
-        background-repeat: none;
         width: 330px;
         height: 178px;
         flex-shrink: 0;
@@ -136,7 +135,7 @@
       }
 
       h1 {
-        color: var(--inverseOnSurface);
+        color: var(--darkInverseOnSurface);
         font-size: 3.56rem;
         line-height: 4rem;
         letter-spacing: -0.25px;
@@ -194,6 +193,11 @@
         background-size: auto;
         background-position: center;
         border-radius: 12px;
+      }
+
+      .logo-container {
+        background-size: cover;
+        background-repeat: none;
       }
 
       .button {
@@ -722,8 +726,6 @@
 
       #contacts .logo-container {
         background-image: url("images/logo_dark.png");
-        background-size: cover;
-        background-repeat: no-repeat;
         width: 74px;
         height: 60px;
       }
@@ -735,6 +737,35 @@
         font-weight: bolder;
         color: var(--onSurfaceVariant);
         padding-left: 2rem;
+      }
+
+      #refs {
+        display: flex;
+        align-items: center;
+        background-color: var(--inverseOnSurface);
+        padding-left: 4rem;
+        padding-right: 4rem;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        gap: 4rem;
+      }
+
+      #refs #fassa {
+        background-image: url("images/val_di_fassa.png");
+        width: 58px;
+        height: 80px;
+      }
+
+      #refs #trentino {
+        background-image: url("images/trentino.png");
+        width: 121px;
+        height: 40px;
+      }
+
+      #refs #superski {
+        background-image: url("images/dolomiti_superski.png");
+        width: 150px;
+        height: 38px;
       }
 
       @media only screen and (max-width: 1756px) {
@@ -1011,6 +1042,11 @@
           <div class="logo-container"></div>
           <h4>Strada del Sella, 2, Canazei (TN), 38032, Italia</h4>
         </div>
+      </section>
+      <section id="refs">
+        <a class="logo-container" href="https://www.fassa.com/" id="fassa"></a>
+        <a class="logo-container" href="https://www.visittrentino.info/" id="trentino"></a>
+        <a class="logo-container" href="https://www.dolomitisuperski.com/" id="superski"></a>
       </section>
     </footer>
     <script>
