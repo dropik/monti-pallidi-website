@@ -36,8 +36,7 @@
 
       @font-face {
         font-family: "Roboto Medium";
-        src: url("fonts/roboto/Roboto-Medium-webfont.woff") format('woff'),
-            url("fonts/roboto/Roboto-Medium-webfont.ttf") format('truetype');
+        src: url("fonts/roboto/Roboto-Medium-webfont.ttf") format('truetype');
         font-weight: normal;
         font-style: medium;
       }
@@ -50,6 +49,7 @@
         --onSecondaryContainer: #2C1511;
         --surface: #FFF8F6;
         --onSurface: #201A19;
+        --surfaceContainer: #F8EBE9;
         --surfaceVariant: #F5DDD9;
         --onSurfaceVariant: #534340;
         --inverseOnSurface: #362F2D;
@@ -59,6 +59,8 @@
         --onPrimaryFocus: rgba(255, 255, 255, 0.12);
         --onSecondaryContainerHover: rgba(44, 21, 17, 0.08);
         --onSecondaryContainerFocus: rgba(44, 21, 17, 0.12);
+        --onSurfaceHover: rgba(32, 26, 25, 0.08);
+        --onSurfaceFocus: rgba(32, 26, 25, 0.12);
         --outline: 1px solid #857370;
         --darkPrimary: #ffb4a6;
         --darkOnPrimary: #5f150a;
@@ -196,6 +198,53 @@
         padding-top: 0;
       }
 
+      .languages-menu {
+        position: absolute;
+        background-color: var(--surfaceContainer);
+        color: var(--onSurface);
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        padding-left: 0;
+        border-radius: 0.25rem;
+        min-width: 7rem;
+        max-width: 17.5rem;
+        box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+      }
+
+      .languages-menu li {
+        list-style-type: none;
+        width: auto;
+        height: 3rem;
+        display: flex;
+        align-items: center;
+        font-family: "Roboto Medium", sans-serif;
+        border-radius: 0;
+      }
+
+      .languages-menu li img {
+        margin-right: 0.75rem;
+      }
+
+      .languages-menu li .state-layer {
+        justify-content: flex-start;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        width: 100%;
+      }
+
+      .languages-menu li.button:hover {
+        box-shadow: none;
+      }
+
+      .languages-menu li.button:hover .state-layer {
+        background-color: var(--onSurfaceHover);
+      }
+
+      .languages-menu li.button:focus-visible .state-layer,
+      .languages-menu li.button:active .state-layer {
+        background-color: var(--onSurfaceFocus);
+      }
+
       section {
         position: relative;
         display: flex;
@@ -269,6 +318,7 @@
       }
 
       .button {
+        position: relative;
         height: 2.5rem;
         width: -moz-fit-content;
         width: fit-content;
@@ -1161,12 +1211,40 @@
           </div>
         </a>
         <div class="primary-actions">
-          <div class="button button-tonal-dark with-leading-icon">
-            <div class="state-layer">
-              <img src="images/italy.png" alt="italy" width="14" height="14" />
-              <span>Italiano</span>
-              <i class="fa-solid fa-caret-down leading-icon"></i>
+          <div>
+            <div class="button button-tonal-dark with-leading-icon">
+              <div class="state-layer">
+                <img src="images/italy.png" alt="italy" width="20" height="20" />
+                <span>Italiano</span>
+                <i class="fa-solid fa-caret-down leading-icon"></i>
+              </div>
             </div>
+            <ul class="languages-menu">
+              <li class="button">
+                <div class="state-layer">
+                  <img src="images/italy.png" alt="italy" width="20" height="20" />
+                  <span>Italiano</span>
+                </div>
+              </li>
+              <li class="button">
+                <div class="state-layer">
+                  <img src="images/germany.png" alt="italy" width="20" height="20" />
+                  <span>Deutsch</span>
+                </div>
+              </li>
+              <li class="button">
+                <div class="state-layer">
+                  <img src="images/uk.png" alt="italy" width="20" height="20" />
+                  <span>English</span>
+                </div>
+              </li>
+              <li class="button">
+                <div class="state-layer">
+                  <img src="images/russia.png" alt="italy" width="20" height="20" />
+                  <span>Русский</span>
+                </div>
+              </li>
+            </ul>
           </div>
           <a
             class="button button-filled-dark"
