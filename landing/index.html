@@ -125,6 +125,11 @@
         align-items: center;
       }
 
+      header .primary-actions {
+        display: flex;
+        gap: 2rem;
+      }
+
       #showAppBar {
         display: none;
       }
@@ -157,13 +162,17 @@
         transition: left 0.4s;
         background-color: var(--surface);
         justify-content: flex-end;
-        padding-bottom: 1rem;
+        padding-bottom: 8rem;
         padding-left: 1rem;
         padding-right: 1rem;
       }
 
-      header.show-actions .button-tonal-dark {
-        margin-right: 0;
+      header.show-actions .primary-actions {
+        position: absolute;
+        bottom: 1rem;
+        flex-direction: column;
+        gap: 1rem;
+        width: calc(100% - 2rem);
       }
 
       header.show-actions .button-tonal-dark,
@@ -363,7 +372,6 @@
         background-color: var(--darkSecondaryContainer);
         color: var(--darkOnSecondaryContainer);
         letter-spacing: 0.5px;
-        margin-right: 1rem;
       }
 
       .button-filled-dark:hover .state-layer {
@@ -633,7 +641,7 @@
 
       #section3 .slider .slider-control {
         position: relative;
-        width: 12px;
+        width: 16px;
         height: 12px;
         border: 1px solid var(--primaryContainer);
         border-radius: 8px;
@@ -661,7 +669,7 @@
       }
 
       #section3 .slider .slider-control.active {
-        width: 32px;
+        width: 48px;
         background-color: var(--primaryContainer);
       }
 
@@ -903,13 +911,17 @@
           transition: left 0.4s;
           background-color: var(--surface);
           justify-content: flex-end;
-          padding-bottom: 1rem;
+          padding-bottom: 8rem;
           padding-left: 1rem;
           padding-right: 1rem;
         }
 
-        header .button-tonal-dark {
-          margin-right: 0;
+        header .primary-actions {
+          position: absolute;
+          bottom: 1rem;
+          flex-direction: column;
+          width: calc(100% - 2rem);
+          gap: 1rem;
         }
 
         header .button-tonal-dark,
@@ -946,12 +958,17 @@
           display: none;
         }
 
+        #section1 a {
+          width: 100%;
+        }
+
         h1 {
           width: auto;
-          margin-left: 1rem;
-          margin-right: 1rem;
+          margin-left: 3rem;
+          margin-right: 3rem;
           text-align: center;
-          font-size: 2.75rem;
+          font-size: 3rem;
+          color: var(--onPrimary);
         }
 
         #section1 .secondary-container {
@@ -992,6 +1009,26 @@
           width: 100%;
           margin-top: 6rem;
         }
+
+        #section3 {
+          justify-content: center;
+        }
+
+        #section3 .free-space-half {
+          display: none;
+        }
+
+        #section3 .center-container {
+          padding: 1rem;
+        }
+
+        #section3 .text-container {
+          width: auto;
+        }
+
+        #section3 h2 {
+          font-size: 2.5rem;
+        }
       }
     </style>
   </head>
@@ -1019,24 +1056,26 @@
             <span>Contattaci</span>
           </div>
         </a>
-        <div class="button button-tonal-dark with-leading-icon">
-          <div class="state-layer">
-            <span class="emoji">🇮🇹</span>
-            <span>Italiano</span>
-            <i class="fa-solid fa-caret-down leading-icon"></i>
+        <div class="primary-actions">
+          <div class="button button-tonal-dark with-leading-icon">
+            <div class="state-layer">
+              <span class="emoji">🇮🇹</span>
+              <span>Italiano</span>
+              <i class="fa-solid fa-caret-down leading-icon"></i>
+            </div>
           </div>
+          <a
+            class="button button-filled-dark"
+            href="https://secure.iperbooking.net/be/it/rifugio-monti-pallidi/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="state-layer">
+              <i class="fa-regular fa-bookmark"></i>
+              <span>Prenota ora</span>
+            </div>
+          </a>
         </div>
-        <a
-          class="button button-filled-dark"
-          href="https://secure.iperbooking.net/be/it/rifugio-monti-pallidi/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div class="state-layer">
-            <i class="fa-regular fa-bookmark"></i>
-            <span>Prenota ora</span>
-          </div>
-        </a>
       </div>
       <div id="showAppBar" class="button button-text-dark icon-button">
         <div class="state-layer">
