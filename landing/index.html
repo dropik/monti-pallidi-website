@@ -206,9 +206,16 @@
         padding-bottom: 0.5rem;
         padding-left: 0;
         border-radius: 0.25rem;
-        min-width: 7rem;
-        max-width: 17.5rem;
         box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+        transform-origin: top;
+        transform: scaleY(0);
+        opacity: 0;
+        transition: opacity 0.2s, transform cubic-bezier(0.05, 0.7, 0.1, 1) 0.3s;
+      }
+
+      .languages-menu.show {
+        transform: scaleY(1);
+        opacity: 1;
       }
 
       .languages-menu li {
@@ -230,6 +237,11 @@
         padding-left: 0.75rem;
         padding-right: 0.75rem;
         width: 100%;
+      }
+
+      .languages-menu li span {
+        min-width: 7rem;
+        max-width: 17.5rem;
       }
 
       .languages-menu li.button:hover {
@@ -1212,7 +1224,7 @@
         </a>
         <div class="primary-actions">
           <div>
-            <div class="button button-tonal-dark with-leading-icon">
+            <div id="languagesMenuButton" class="button button-tonal-dark with-leading-icon">
               <div class="state-layer">
                 <img src="images/italy.png" alt="italy" width="20" height="20" />
                 <span>Italiano</span>
@@ -1539,7 +1551,7 @@
               slidesState.autoChange.interval = null;
             }
           }
-        }
+        },
       };
 
       const tabsState = {
@@ -1561,13 +1573,23 @@
           appBarState.isMainSectionVisible = isMainSectionVisible;
           appBarState.mobileShow = mobileShow;
           appBarState.listeners.forEach(listener => listener());
-        }
+        },
+      };
+
+      const languagesMenuState = {
+        isOpen: false,
+        listeners: [],
+        update: (isOpen) => {
+          languagesMenuState.isOpen = isOpen;
+          languagesMenuState.listeners.forEach(listener => listener());
+        },
       };
 
       function init() {
         initSliderControls();
         initTabControls();
         initAppBar();
+        initLanguagesMenu();
       }
 
       function initSliderControls() {
@@ -1756,6 +1778,28 @@
         } else {
           toggleButtonIcon.classList.remove("fa-xmark");
           toggleButtonIcon.classList.add("fa-bars");
+        }
+      }
+
+      function initLanguagesMenu() {
+        languagesMenuState.listeners.push(renderLanguagesMenu);
+
+        const button = document.querySelector("#languagesMenuButton");
+        button.addEventListener("click", _ => {
+          languagesMenuState.update(!languagesMenuState.isOpen);
+        });
+
+        window.addEventListener("scroll", _ => {
+          languagesMenuState.update(false);
+        });
+      }
+
+      function renderLanguagesMenu() {
+        const menu = document.querySelector(".languages-menu");
+        if (languagesMenuState.isOpen) {
+          menu.classList.add("show");
+        } else {
+          menu.classList.remove("show");
         }
       }
     </script>
