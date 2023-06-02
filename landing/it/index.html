@@ -213,7 +213,6 @@
         padding-bottom: 0.5rem;
         padding-left: 0;
         background-color: var(--surfaceContainer);
-        color: var(--onSurface);
         border-radius: 0.25rem;
         box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
       }
@@ -225,12 +224,16 @@
 
       .languages-menu li {
         list-style-type: none;
-        width: auto;
-        height: 3rem;
         display: flex;
         align-items: center;
         font-family: "Roboto Medium", sans-serif;
+      }
+
+      .languages-menu li .button {
         border-radius: 0;
+        color: var(--onSurface);
+        height: 3rem;
+        width: auto;
       }
 
       .backdrop {
@@ -256,7 +259,6 @@
         justify-content: flex-start;
         padding-left: 0.75rem;
         padding-right: 0.75rem;
-        width: 100%;
       }
 
       .languages-menu li span {
@@ -264,16 +266,16 @@
         max-width: 17.5rem;
       }
 
-      .languages-menu li.button:hover {
+      .languages-menu .button:hover {
         box-shadow: none;
       }
 
-      .languages-menu li.button:hover .state-layer {
+      .languages-menu .button:hover .state-layer {
         background-color: var(--onSurfaceHover);
       }
 
-      .languages-menu li.button:focus-visible .state-layer,
-      .languages-menu li.button:active .state-layer {
+      .languages-menu .button:focus-visible .state-layer,
+      .languages-menu .button:active .state-layer {
         background-color: var(--onSurfaceFocus);
       }
 
@@ -1259,29 +1261,37 @@
             </div>
             <div class="languages-menu">
               <ul>
-                <li class="button">
-                  <div class="state-layer">
-                    <img src="../images/italy.png" alt="italy" width="20" height="20" />
-                    <span>Italiano</span>
-                  </div>
+                <li>
+                  <a href="../it/" class="button">
+                    <div class="state-layer">
+                      <img src="../images/italy.png" alt="italy" width="20" height="20" />
+                      <span>Italiano</span>
+                    </div>
+                  </a>
                 </li>
-                <li class="button">
-                  <div class="state-layer">
-                    <img src="../images/germany.png" alt="italy" width="20" height="20" />
-                    <span>Deutsch</span>
-                  </div>
+                <li>
+                  <a href="../de/" class="button">
+                    <div class="state-layer">
+                      <img src="../images/germany.png" alt="italy" width="20" height="20" />
+                      <span>Deutsch</span>
+                    </div>
+                  </a>
                 </li>
-                <li class="button">
-                  <div class="state-layer">
-                    <img src="../images/uk.png" alt="italy" width="20" height="20" />
-                    <span>English</span>
-                  </div>
+                <li>
+                  <a href="../en/" class="button">
+                    <div class="state-layer">
+                      <img src="../images/uk.png" alt="italy" width="20" height="20" />
+                      <span>English</span>
+                    </div>
+                  </a>
                 </li>
-                <li class="button">
-                  <div class="state-layer">
-                    <img src="../images/russia.png" alt="italy" width="20" height="20" />
-                    <span>Русский</span>
-                  </div>
+                <li>
+                  <a href="../ru/" class="button">
+                    <div class="state-layer">
+                      <img src="../images/russia.png" alt="italy" width="20" height="20" />
+                      <span>Русский</span>
+                    </div>
+                  </a>
                 </li>
               </ul>
             </div>
