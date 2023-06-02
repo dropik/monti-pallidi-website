@@ -199,18 +199,23 @@
       }
 
       .languages-menu {
-        position: absolute;
-        background-color: var(--surfaceContainer);
-        color: var(--onSurface);
-        padding-top: 0.5rem;
-        padding-bottom: 0.5rem;
-        padding-left: 0;
-        border-radius: 0.25rem;
-        box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+        position: relative;
+        z-index: 9999;
         transform-origin: top;
         transform: scaleY(0);
         opacity: 0;
         transition: opacity 0.2s, transform cubic-bezier(0.05, 0.7, 0.1, 1) 0.3s;
+      }
+
+      .languages-menu ul {
+        position: absolute;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        padding-left: 0;
+        background-color: var(--surfaceContainer);
+        color: var(--onSurface);
+        border-radius: 0.25rem;
+        box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
       }
 
       .languages-menu.show {
@@ -226,6 +231,21 @@
         align-items: center;
         font-family: "Roboto Medium", sans-serif;
         border-radius: 0;
+      }
+
+      .backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        cursor: pointer;
+        display: none;
+        z-index: 9990;
+      }
+      
+      .backdrop.show {
+        display: block;
       }
 
       .languages-menu li img {
@@ -471,8 +491,13 @@
       }
 
       .button-tonal-dark:focus-visible .state-layer,
-      .button-tonal-dark:active .state-layer {
+      .button-tonal-dark:active .state-layer,
+      .button-tonal-dark.toggle .state-layer {
         background-color: var(--darkOnSecondaryContainerFocus);
+      }
+
+      .button-tonal-dark.toggle {
+        z-index: 9999;
       }
 
       header.shrinked .button-filled-dark,
@@ -1200,6 +1225,7 @@
   </head>
   <body>
     <header>
+      <div class="backdrop"></div>
       <a title="Monti Pallidi" class="logo-container" href="/"></a>
       <div class="actions">
         <a class="button button-outlined-dark no-icon" href="/">
@@ -1231,32 +1257,34 @@
                 <i class="fa-solid fa-caret-down leading-icon"></i>
               </div>
             </div>
-            <ul class="languages-menu">
-              <li class="button">
-                <div class="state-layer">
-                  <img src="images/italy.png" alt="italy" width="20" height="20" />
-                  <span>Italiano</span>
-                </div>
-              </li>
-              <li class="button">
-                <div class="state-layer">
-                  <img src="images/germany.png" alt="italy" width="20" height="20" />
-                  <span>Deutsch</span>
-                </div>
-              </li>
-              <li class="button">
-                <div class="state-layer">
-                  <img src="images/uk.png" alt="italy" width="20" height="20" />
-                  <span>English</span>
-                </div>
-              </li>
-              <li class="button">
-                <div class="state-layer">
-                  <img src="images/russia.png" alt="italy" width="20" height="20" />
-                  <span>Русский</span>
-                </div>
-              </li>
-            </ul>
+            <div class="languages-menu">
+              <ul>
+                <li class="button">
+                  <div class="state-layer">
+                    <img src="images/italy.png" alt="italy" width="20" height="20" />
+                    <span>Italiano</span>
+                  </div>
+                </li>
+                <li class="button">
+                  <div class="state-layer">
+                    <img src="images/germany.png" alt="italy" width="20" height="20" />
+                    <span>Deutsch</span>
+                  </div>
+                </li>
+                <li class="button">
+                  <div class="state-layer">
+                    <img src="images/uk.png" alt="italy" width="20" height="20" />
+                    <span>English</span>
+                  </div>
+                </li>
+                <li class="button">
+                  <div class="state-layer">
+                    <img src="images/russia.png" alt="italy" width="20" height="20" />
+                    <span>Русский</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
           </div>
           <a
             class="button button-filled-dark"
@@ -1792,14 +1820,25 @@
         window.addEventListener("scroll", _ => {
           languagesMenuState.update(false);
         });
+
+        const backdrop = document.querySelector(".backdrop");
+        backdrop.addEventListener("click", _ => {
+          languagesMenuState.update(false);
+        });
       }
 
       function renderLanguagesMenu() {
         const menu = document.querySelector(".languages-menu");
+        const backdrop = document.querySelector(".backdrop");
+        const button = document.querySelector("#languagesMenuButton");
         if (languagesMenuState.isOpen) {
           menu.classList.add("show");
+          backdrop.classList.add("show");
+          button.classList.add("toggle");
         } else {
           menu.classList.remove("show");
+          backdrop.classList.remove("show");
+          button.classList.remove("toggle");
         }
       }
     </script>
