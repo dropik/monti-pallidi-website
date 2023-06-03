@@ -222,6 +222,14 @@
         opacity: 1;
       }
 
+      header.show-actions .languages-menu {
+        transform-origin: bottom;
+      }
+
+      header.show-actions .languages-menu ul {
+        bottom: 2.5rem;
+      }
+
       .languages-menu li {
         list-style-type: none;
         display: flex;
@@ -1228,9 +1236,9 @@
   </head>
   <body>
     <header>
-      <div class="backdrop"></div>
       <a title="Monti Pallidi" class="logo-container" href="../ru/"></a>
       <div class="actions">
+        <div class="backdrop"></div>
         <a class="button button-outlined-dark no-icon" href="../ru/">
           <div class="state-layer">
             <span>Главная</span>
@@ -1767,6 +1775,7 @@
         const showAppBarButton = document.querySelector("#showAppBar");
         showAppBarButton.addEventListener("click", _ => {
           appBarState.update(window.scrollY, checkMainSectionVisible(mainSection), !appBarState.mobileShow);
+          languagesMenuState.update(false);
         });
       }
 
