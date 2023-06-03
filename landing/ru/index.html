@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <link rel="icon" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../favicon.png">
+
+    <title>
+      
+      
+      Monti Pallidi - Шале в Альпах (1850м)
+    
+    
+    </title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Шале в долине Фасса. Отличное место для начала пеших прогулок, катания на лыжах или скалолазания. Идеальное место для спокойного отдыха с семьей."/>
+    
+    <meta property="og:title" content="Monti Pallidi - Шале в Альпах (1850м)">
+    <meta property="og:url" content="https://www.montipallidi.it/">
+    <meta property="og:description" content="Шале в долине Фасса. Отличное место для начала пеших прогулок, катания на лыжах или скалолазания. Идеальное место для спокойного отдыха с семьей.">
+    <!--change link on production-->
+    <meta property="og:image" content="https://static.wixstatic.com/media/43bef5_325317ddf44d4d4382f7f4b055dfb3b2.jpg/v1/fill/w_484,h_300,al_c,q_80,usm_0.66_1.00_0.01/43bef5_325317ddf44d4d4382f7f4b055dfb3b2.jpg">
+
+    <link href="../fontawesome/css/all.min.css" rel="stylesheet">
+    
+    <style>
+      @font-face {
+        font-family: "Roboto";
+        src: url("../fonts/roboto/Roboto-Regular-webfont.woff") format('woff'),
+            url("../fonts/roboto/Roboto-Regular-webfont.ttf") format('truetype');
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: "Roboto Medium";
+        src: url("../fonts/roboto/Roboto-Medium-webfont.ttf") format('truetype');
+        font-weight: normal;
+        font-style: medium;
+      }
+
+      html {
+        --primary: #9c4233;
+        --onPrimary: #FFFFFF;
+        --primaryContainer: #FFDAD4;
+        --secondaryContainer: #FFDAD4;
+        --onSecondaryContainer: #2C1511;
+        --surface: #FFF8F6;
+        --onSurface: #201A19;
+        --surfaceContainer: #F8EBE9;
+        --surfaceVariant: #F5DDD9;
+        --onSurfaceVariant: #534340;
+        --inverseOnSurface: #362F2D;
+        --primaryHover: rgba(156, 66, 51, 0.08);
+        --primaryFocus: rgba(156, 66, 51, 0.12);
+        --onPrimaryHover: rgba(255, 255, 255, 0.08);
+        --onPrimaryFocus: rgba(255, 255, 255, 0.12);
+        --onSecondaryContainerHover: rgba(44, 21, 17, 0.08);
+        --onSecondaryContainerFocus: rgba(44, 21, 17, 0.12);
+        --onSurfaceHover: rgba(32, 26, 25, 0.08);
+        --onSurfaceFocus: rgba(32, 26, 25, 0.12);
+        --outline: 1px solid #857370;
+        --darkPrimary: #ffb4a6;
+        --darkOnPrimary: #5f150a;
+        --darkSecondaryContainer: #5D3F3A;
+        --darkOnSecondaryContainer: #ffdad4;
+        --darkPrimaryHover: rgba(255, 180, 166, 0.08);
+        --darkPrimaryFocus: rgba(255, 180, 166, 0.12);
+        --darkOnPrimaryHover: rgba(95, 21, 10, 0.08);
+        --darkOnPrimaryFocus: rgba(95, 21, 10, 0.12);
+        --darkOnSecondaryContainerHover: rgba(255, 218, 212, 0.08);
+        --darkOnSecondaryContainerFocus: rgba(255, 218, 212, 0.12);
+        --darkInverseOnSurface: #FBEEEB;
+        --darkOutline: 1px solid #A08C89;
+        --overlay: #414141;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Roboto", sans-serif;
+        background-color: var(--surface);
+      }
+
+      p {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: normal;
+        line-height: 1.5rem;
+        letter-spacing: 0.5px;
+      }
+
+      header {
+        position: fixed;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 9999;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        padding-left: 4rem;
+        padding-right: 4rem;
+        top: 0;
+        left: 0;
+        right: 0;
+        transition: top 0.4s;
+      }
+
+      header .logo-container {
+        background-image: url("images/logo_main.png");
+        width: 272px;
+        height: 174px;
+        flex-shrink: 0;
+        margin-right: 2rem;
+      }
+
+      header .actions {
+        display: flex;
+        gap: 1rem;
+        padding-top: 2rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      header .primary-actions {
+        display: flex;
+        gap: 2rem;
+      }
+
+      #showAppBar {
+        display: none;
+      }
+
+      header.show-actions {
+        padding: 1rem;
+        justify-content: space-between;
+      }
+
+      header.show-actions .logo-container {
+        background-image: url("images/logo_shrinked.png");
+        width: 314px;
+        height: 73px;
+        z-index: 9999;
+      }
+
+      header.show-actions #showAppBar {
+        display: block;
+        z-index: 9999;
+      }
+
+      header.show-actions .actions {
+        position: fixed;
+        flex-direction: column;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+        box-sizing: border-box;
+        transition: left 0.4s;
+        background-color: var(--surface);
+        justify-content: flex-end;
+        padding-bottom: 8rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      header.show-actions .primary-actions {
+        position: absolute;
+        bottom: 1rem;
+        flex-direction: column;
+        gap: 1rem;
+        width: calc(100% - 2rem);
+        max-width: 400px;
+      }
+
+      header.show-actions .button-tonal-dark,
+      header.show-actions .button-filled-dark {
+        width: 100%;
+      }
+
+      header.hidden {
+        top: -14rem;
+      }
+
+      header.shrinked {
+        background-color: var(--surface);
+        box-shadow: 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+      }
+
+      header.shrinked .logo-container {
+        background-image: url("images/logo_shrinked.png");
+        width: 314px;
+        height: 73px;
+      }
+
+      header.shrinked .actions {
+        padding-top: 0;
+      }
+
+      .languages-menu {
+        position: relative;
+        z-index: 9999;
+        transform-origin: top;
+        transform: scaleY(0);
+        opacity: 0;
+        transition: opacity 0.2s, transform cubic-bezier(0.05, 0.7, 0.1, 1) 0.3s;
+      }
+
+      .languages-menu ul {
+        position: absolute;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        padding-left: 0;
+        background-color: var(--surfaceContainer);
+        border-radius: 0.25rem;
+        box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+      }
+
+      .languages-menu.show {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+
+      .languages-menu li {
+        list-style-type: none;
+        display: flex;
+        align-items: center;
+        font-family: "Roboto Medium", sans-serif;
+      }
+
+      .languages-menu li .button {
+        border-radius: 0;
+        color: var(--onSurface);
+        height: 3rem;
+        width: auto;
+      }
+
+      .backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        cursor: pointer;
+        display: none;
+        z-index: 9990;
+      }
+      
+      .backdrop.show {
+        display: block;
+      }
+
+      .languages-menu li img {
+        margin-right: 0.75rem;
+      }
+
+      .languages-menu li .state-layer {
+        justify-content: flex-start;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+
+      .languages-menu li span {
+        min-width: 7rem;
+        max-width: 17.5rem;
+      }
+
+      .languages-menu .button:hover {
+        box-shadow: none;
+      }
+
+      .languages-menu .button:hover .state-layer {
+        background-color: var(--onSurfaceHover);
+      }
+
+      .languages-menu .button:focus-visible .state-layer,
+      .languages-menu .button:active .state-layer {
+        background-color: var(--onSurfaceFocus);
+      }
+
+      section {
+        position: relative;
+        display: flex;
+        overflow: hidden;
+      }
+
+      h1 {
+        color: var(--darkInverseOnSurface);
+        font-size: 3.56rem;
+        line-height: 4rem;
+        letter-spacing: -0.25px;
+        font-weight: normal;
+        width: 27rem;
+        margin-top: 8rem;
+        margin-left: 0rem;
+        margin-right: 2rem;
+      }
+
+      h1 img {
+        transform: translateY(9px);
+      }
+
+      h2 {
+        max-width: 60rem;
+        text-align: center;
+        color: var(--onPrimary);
+        font-size: 1.5rem;
+        font-weight: normal;
+        line-height: 2rem;
+      }
+
+      h3 {
+        font-size: 2.81rem;
+        font-weight: normal;
+        line-height: 3.25rem;
+      }
+
+      .background-container {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow: hidden;
+        z-index: -1;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .background-container .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        mix-blend-mode: hard-light;
+      }
+
+      .image-container {
+        overflow: hidden;
+        background-repeat: no-repeat;
+        background-size: auto;
+        background-position: center;
+        border-radius: 12px;
+      }
+
+      .logo-container {
+        background-size: cover;
+        background-repeat: none;
+      }
+
+      .button {
+        position: relative;
+        height: 2.5rem;
+        width: -moz-fit-content;
+        width: fit-content;
+        text-decoration: none;
+        overflow: hidden;
+        border-radius: 100px;
+        font-size: 0.875rem;
+        font-family: "Roboto Medium", sans-serif;
+        line-height: 1.25rem;
+        letter-spacing: 0.1px;
+        transition: box-shadow 0.2s;
+        cursor: pointer;
+      }
+
+      .button .state-layer {
+        height: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        padding-left: 1rem;
+        padding-right: 1.5rem;
+        transition: background-color 0.2s;
+      }
+
+      .button.no-icon .state-layer {
+        padding-left: 1.5rem;
+      }
+
+      .button.with-leading-icon .state-layer {
+        padding-right: 1rem;
+      }
+
+      .button i,
+      .button img {
+        margin-right: 0.8rem;
+      }
+
+      .button i.leading-icon {
+        margin-right: 0;
+        margin-left: 0.8rem;
+      }
+
+      .button.icon-button {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+
+      .button.icon-button .state-layer {
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
+      }
+
+      .button.icon-button i {
+        margin: 0;
+      }
+
+      .button:hover {
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      .button:focus-visible,.button:active {
+        box-shadow: none;
+      }
+
+      .button-text,
+      .button-outlined {
+        color: var(--primary);
+      }
+
+      .button-outlined {
+        border: var(--outline);
+      }
+
+      .button-text:hover,
+      .button-outlined:hover,
+      .button-outlined-dark:hover,
+      .button-text-dark:hover {
+        box-shadow: none;
+      }
+
+      .button-filled-dark {
+        background-color: var(--darkPrimary);
+        color: var(--darkOnPrimary);
+      }
+
+      .button-outlined-dark {
+        border: var(--darkOutline);
+        color: var(--onPrimary);
+      }
+
+      .button-text-dark {
+        color: var(--onPrimary);
+        letter-spacing: 0.5px;
+      }
+
+      .button-tonal-dark {
+        background-color: var(--darkSecondaryContainer);
+        color: var(--darkOnSecondaryContainer);
+        letter-spacing: 0.5px;
+      }
+
+      .button-filled-dark:hover .state-layer {
+        background-color: var(--darkOnPrimaryHover);
+      }
+
+      .button-filled-dark:focus-visible .state-layer,
+      .button-filled-dark:active .state-layer {
+        background-color: var(--darkOnPrimaryFocus);
+      }
+
+      .button-text:hover .state-layer,
+      .button-outlined:hover .state-layer {
+        background-color: var(--primaryHover);
+      }
+
+      .button-text:focus-visible .state-layer,
+      .button-text:active .state-layer,
+      .button-outlined:focus-visible .state-layer,
+      .button-outlined:active .state-layer {
+        background-color: var(--primaryFocus);
+      }
+
+      .button-text-dark:hover .state-layer,
+      .button-outlined-dark:hover .state-layer {
+        background-color: var(--darkPrimaryHover);
+      }
+
+      .button-text-dark:focus-visible .state-layer,
+      .button-text-dark:active .state-layer,
+      .button-outlined-dark:focus-visible .state-layer,
+      .button-outlined-dark:active .state-layer {
+        background-color: var(--darkPrimaryFocus);
+      }
+
+      .button-tonal-dark:hover .state-layer {
+        background-color: var(--darkOnSecondaryContainerHover);
+      }
+
+      .button-tonal-dark:focus-visible .state-layer,
+      .button-tonal-dark:active .state-layer,
+      .button-tonal-dark.toggle .state-layer {
+        background-color: var(--darkOnSecondaryContainerFocus);
+      }
+
+      .button-tonal-dark.toggle {
+        z-index: 9999;
+      }
+
+      header.shrinked .button-filled-dark,
+      header.show-actions .button-filled-dark {
+        background-color: var(--primary);
+        color: var(--onPrimary);
+      }
+
+      header.shrinked .button-text-dark,
+      header.shrinked .button-outlined-dark,
+      header.show-actions .button-text-dark,
+      header.show-actions .button-outlined-dark {
+        color: var(--primary);
+      }
+
+      header.shrinked .button-outlined-dark,
+      header.show-actions .button-outlined-dark {
+        border: var(--outline);
+      }
+
+      header.shrinked .button-tonal-dark,
+      header.show-actions .button-tonal-dark {
+        background-color: var(--secondaryContainer);
+        color: var(--onSecondaryContainer);
+      }
+
+      header.shrinked .button-filled-dark:hover .state-layer,
+      header.show-actions .button-filled-dark:hover .state-layer {
+        background-color: var(--onPrimaryHover);
+      }
+
+      header.shrinked .button-filled-dark:focus-visible .state-layer,
+      header.shrinked .button-filled-dark:active .state-layer,
+      header.show-actions .button-filled-dark:focus-visible .state-layer,
+      header.show-actions .button-filled-dark:active .state-layer {
+        background-color: var(--onPrimaryFocus);
+      }
+
+      header.shrinked .button-tonal-dark:hover .state-layer,
+      header.show-actions .button-tonal-dark:hover .state-layer {
+        background-color: var(--onSecondaryContainerHover);
+      }
+
+      header.shrinked .button-tonal-dark:focus-visible .state-layer,
+      header.shrinked .button-tonal-dark:active .state-layer,
+      header.show-actions .button-tonal-dark:focus-visible .state-layer,
+      header.show-actions .button-tonal-dark:active .state-layer {
+        background-color: var(--onSecondaryContainerFocus);
+      }
+
+      header.shrinked .button-text-dark:hover .state-layer,
+      header.shrinked .button-outlined-dark:hover .state-layer,
+      header.show-actions .button-text-dark:hover .state-layer,
+      header.show-actions .button-outlined-dark:hover .state-layer {
+        background-color: var(--primaryHover);
+      }
+
+      header.shrinked .button-text-dark:focus-visible .state-layer,
+      header.shrinked .button-text-dark:active .state-layer,
+      header.shrinked .button-outlined-dark:focus-visible .state-layer,
+      header.shrinked .button-outlined-dark:active .state-layer,
+      header.show-actions .button-text-dark:focus-visible .state-layer,
+      header.show-actions .button-text-dark:active .state-layer,
+      header.show-actions .button-outlined-dark:focus-visible .state-layer,
+      header.show-actions .button-outlined-dark:active .state-layer {
+        background-color: var(--primaryFocus);
+      }
+
+      .center-container {
+        display: flex;
+        justify-content: center;
+      }
+
+      .free-space-half {
+        flex: 1;
+      }
+
+      #section1 {
+        height: 1300px;
+        overflow: hidden;
+        flex-direction: column;
+      }
+
+      #section1 .background-container {
+        background-image: url("../images/background_main.jpg");
+        height: 1300px;
+      }
+
+      #section1 .background-container .overlay {
+        background: linear-gradient(180deg, #4a4c55 0%, rgba(127, 127, 127, 0) 23%, rgba(127, 127, 127, 0) 62%, #3a3a3a 81%);
+      }
+
+      #section1 .headline-container {
+        width: 100%;
+        height: 960px;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      .headline-container .headline-vertical-align {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .headline-vertical-align .headline-horizontal-align {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      #section1 .secondary-container {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 8rem;
+        padding-right: 8rem;
+      }
+
+      #section1 .button-container {
+        margin-top: 2rem;
+      }
+
+      #section2 {
+        justify-content: center;
+        padding-top: 16rem;
+        padding-bottom: 16rem;
+        color: var(--onSurface);
+      }
+
+      #section2 h2,
+      #section3 h2 {
+        font-size: 2.81rem;
+        font-weight: normal;
+        line-height: 3.25rem;
+        text-align: left;
+      }
+
+      #section2 h2 {
+        color: var(--onSurface);
+      }
+
+      #section2 .image-container {
+        background-image: url("../images/section2.jpg");
+        width: 47rem;
+        height: 35rem;
+        flex-shrink: 0;
+        margin-right: 8rem;
+      }
+
+      #section2 .text-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 2rem;
+        width: 27rem;
+        margin-right: 6rem;
+      }
+
+      #section2 .text-container p {
+        margin-bottom: 2rem;
+      }
+
+      #section2 .elf-image {
+        position: absolute;
+        top: 1rem;
+        right: calc(100vw / 2 - 51rem);
+        width: 11rem;
+        z-index: -1;
+      }
+
+      #section3 {
+        align-items: center;
+        height: calc(100vh - 2rem);
+        max-height: 1100px;
+        color: var(--onPrimary);
+      }
+      
+      #section3 .center-container {
+        flex: 1;
+      }
+
+      #section3 .text-container {
+        width: 27rem;
+      }
+
+      #section3 .slider {
+        display: flex;
+        justify-content: center;
+        z-index: auto;
+      }
+
+      #section3 .slide {
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      #section3 .slide.active {
+        opacity: 1;
+      }
+
+      #section3 .slider .slide[data-slide="0"] {
+        background-image: url("../images/section3_slide1.jpg");
+      }
+
+      #section3 .slider .slide[data-slide="1"] {
+        background-image: url("../images/section3_slide2.jpg");
+      }
+
+      #section3 .slider .overlay {
+        background-color: var(--overlay);
+        z-index: -1;
+      }
+
+      #section3 .slider .controls {
+        position: absolute;
+        bottom: 3rem;
+        z-index: 1;
+        display: flex;
+        column-gap: 0.5rem;
+      }
+
+      #section3 .slider .slider-control {
+        position: relative;
+        width: 16px;
+        height: 12px;
+        border: 1px solid var(--primaryContainer);
+        border-radius: 8px;
+        box-sizing: border-box;
+        cursor: pointer;
+        transition: background-color 0.2s, width 0.3s;
+      }
+
+      #section3 .slider .slider-control .state-layer {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transition: background-color 0.2s;
+      }
+
+      #section3 .slider .slider-control:hover {
+        background-color: rgba(255, 218, 212, 0.5);
+      }
+
+      #section3 .slider .slider-control:focus-visible,
+      #section3 .slider .slider-control:active {
+        background-color: rgba(255, 218, 212, 0.75);
+      }
+
+      #section3 .slider .slider-control.active {
+        width: 48px;
+        background-color: var(--primaryContainer);
+      }
+
+      #section3 .slider .slider-control.active:hover .state-layer {
+        background-color: var(--darkPrimaryHover);
+      }
+
+      #section3 .slider .slider-control.active:focus-visible .state-layer,
+      #section3 .slider .slider-control.active:active .state-layer {
+        background-color: var(--darkPrimaryFocus);
+      }
+
+      #section4 {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #section4 h2 {
+        color: var(--onSurface);
+        font-size: 2rem;
+        line-height: 2.5rem;
+        margin-top: 6rem;
+        margin-bottom: 6rem;
+      }
+
+      .activity-tabs {
+        display: flex;
+      }
+
+      .activity-tabs .button {
+        width: 10rem;
+        border-right: none;
+        color: var(--onSurface);
+      }
+
+      .activity-tabs .state-layer {
+        justify-content: center;
+      }
+      
+      .activity-tabs .tab-left {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+
+      .activity-tabs .tab-middle {
+        border-radius: 0;
+      }
+      
+      .activity-tabs .tab-right {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+
+      .activity-tabs .button.tab-right {
+        border-right: var(--outline);
+      }
+
+      .activity-tabs .button.active {
+        background-color: var(--secondaryContainer);
+        columns: var(--onSecondaryContainer);
+      }
+
+      #section4 .tab-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 800px;
+      }
+      
+      #section4 .tab {
+        position: absolute;
+        display: flex;
+        justify-content: center;
+        padding: 8rem;
+        top: 0;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(6rem);
+      }
+
+      #section4 .tab .image-container {
+        width: 41rem;
+        height: 30rem;
+        flex-shrink: 0;
+        margin-right: 6rem;
+        background-size: cover;
+      }
+
+      #section4 .text-container {
+        width: 27rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 2rem;
+      }
+
+      #section4 .text-container p {
+        margin-bottom: 2rem;
+      }
+
+      #section4 .tab[data-tab="0"] .image-container {
+        background-image: url("../images/trekking.jpg");
+      }
+
+      #section4 .tab[data-tab="1"] .image-container {
+        background-image: url("../images/bike.jpg");
+      }
+
+      #section4 .tab[data-tab="2"] .image-container {
+        background-image: url("../images/climbing.jpg");
+      }
+
+      #section4 .tab[data-tab="3"] .image-container {
+        background-image: url("../images/ski.jpg");
+      }
+
+      #section4 .tab.active {
+        opacity: 1;
+        transform: none;
+        pointer-events: all;
+        transition: opacity 0.2s, transform 0.4s;
+      }
+
+      #contacts {
+        background-color: var(--surfaceVariant);
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #contacts h2 {
+        font-size: 2rem;
+        line-height: 2.5rem;
+        color: var(--onSurfaceVariant);
+        padding-top: 2rem;
+      }
+
+      #contacts .bottom-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        width: 100%;
+        box-sizing: border-box;
+        padding-right: 4rem;
+        padding-left: 4rem;
+        padding-bottom: 2rem;
+        padding-top: 2rem;
+      }
+
+      #contacts .contacts-container {
+        display: flex;
+        justify-content: flex-end;
+        padding-right: 2rem;
+        gap: 1rem;
+        flex-basis: 40%;
+      }
+
+      #contacts .logo-container {
+        background-image: url("../images/logo_dark.png");
+        width: 74px;
+        height: 60px;
+      }
+
+      #contacts h4 {
+        flex-basis: 40%;
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+        font-family: "Roboto Medium", sans-serif;
+        color: var(--onSurfaceVariant);
+        padding-left: 2rem;
+      }
+
+      #refs {
+        display: flex;
+        align-items: center;
+        background-color: var(--inverseOnSurface);
+        padding-left: 4rem;
+        padding-right: 4rem;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        gap: 4rem;
+      }
+
+      #refs #fassa {
+        background-image: url("../images/val_di_fassa.png");
+        width: 58px;
+        height: 80px;
+      }
+
+      #refs #trentino {
+        background-image: url("../images/trentino.png");
+        width: 121px;
+        height: 40px;
+      }
+
+      #refs #superski {
+        background-image: url("../images/dolomiti_superski.png");
+        width: 150px;
+        height: 38px;
+      }
+
+      @media only screen and (max-width: 1756px) {
+        #section2 .image-container {
+          width: 42rem;
+          height: 32rem;
+          margin-right: 4rem;
+        }
+
+        #section2 .text-container {
+          margin-right: 2rem;
+        }
+
+        #section2 .elf-image {
+          right: 1rem;
+        }
+      }
+
+      @media only screen and (max-width: 1100px) {
+        header {
+          padding: 1rem;
+          justify-content: space-between;
+        }
+
+        header .logo-container {
+          background-image: url("images/logo_shrinked_light.png");
+          width: 260px;
+          height: 61px;
+          z-index: 9999;
+        }
+
+        header .actions {
+          position: fixed;
+          flex-direction: column;
+          top: 0;
+          bottom: 0;
+          left: -100vw;
+          width: 100vw;
+          box-sizing: border-box;
+          transition: left 0.4s;
+          background-color: var(--surface);
+          justify-content: flex-end;
+          padding-bottom: 8rem;
+          padding-left: 1rem;
+          padding-right: 1rem;
+        }
+
+        header .primary-actions {
+          position: absolute;
+          bottom: 1rem;
+          flex-direction: column;
+          width: calc(100% - 2rem);
+          gap: 1rem;
+          max-width: 400px;
+        }
+
+        header .button-tonal-dark,
+        header .button-filled-dark {
+          width: 100%;
+        }
+
+        header.show-actions {
+          background-color: transparent;
+        }
+
+        header.show-actions .logo-container,
+        header.shrinked .logo-container {
+          background-image: url("images/logo_shrinked.png");
+          width: 260px;
+          height: 61px;
+        }
+
+        #showAppBar {
+          display: block;
+          z-index: 9999;
+        }
+
+        #section1 {
+          align-items: center;
+        }
+
+        #section1 .background-container {
+          background-image: url("../images/background_main_mobile.jpg");
+        }
+
+        #section1 .headline-container {
+          height: auto;
+          padding-top: 4rem;
+        }
+
+        #section1 .free-space-half {
+          display: none;
+        }
+
+        #section1 a {
+          width: 100%;
+        }
+
+        h1 {
+          width: auto;
+          margin-left: 3rem;
+          margin-right: 3rem;
+          text-align: center;
+          font-size: 3rem;
+          color: var(--onPrimary);
+        }
+
+        #section1 .secondary-container {
+          max-width: 400px;
+          padding-left: 1rem;
+          padding-right: 1rem;
+          padding-bottom: 4rem;
+          flex-grow: 1;
+          justify-content: flex-end;
+        }
+
+        #section2 {
+          padding: 1rem;
+          flex-direction: column;
+          max-width: 400px;
+          margin: auto;
+        }
+
+        #section2 .elf-image {
+          display: none;
+        }
+
+        #section2 .image-container {
+          width: 100%;
+          height: calc(100vw - 2rem);
+          max-height: 400px;
+          margin: 0;
+          background-size: 200%;
+        }
+
+        #section2 .text-container {
+          margin: 0;
+          padding: 0;
+          width: auto;
+        }
+
+        #section2 h2 {
+          font-size: 2.5rem;
+        }
+
+        #section2 a {
+          width: 100%;
+          margin-top: 6rem;
+        }
+
+        #section3 {
+          justify-content: center;
+          min-height: 600px;
+        }
+
+        #section3 .free-space-half {
+          display: none;
+        }
+
+        #section3 .center-container {
+          padding: 1rem;
+          max-width: 400px;
+        }
+
+        #section3 .text-container {
+          width: auto;
+        }
+
+        #section3 h2 {
+          font-size: 2.5rem;
+        }
+
+        #section4 {
+          padding-left: 1rem;
+          padding-right: 1rem;
+          max-width: 400px;
+          margin: auto;
+        }
+
+        #section4 h2 {
+          margin-top: 4rem;
+          margin-bottom: 4rem;
+        }
+
+        #section4 .activity-tabs {
+          width: 100%;
+        }
+
+        #section4 .activity-tabs span {
+          display: none;
+        }
+
+        #section4 .activity-tabs i {
+          margin: 0;
+        }
+
+        #section4 .activity-tabs .state-layer {
+          padding-right: 1rem;
+        }
+
+        #section4 .activity-tabs .button {
+          width: auto;
+          flex-grow: 1;
+        }
+
+        #section4 .tab-container {
+          width: 100%;
+          min-height: 850px;
+        }
+
+        #section4 .tab {
+          flex-direction: column;
+          padding-top: 4rem;
+          padding-left: 0;
+          padding-right: 0;
+          width: 100%;
+        }
+
+        #section4 .tab .image-container {
+          width: 100%;
+          height: calc(100vw - 2rem);
+          max-height: 400px;
+        }
+
+        #section4 .text-container {
+          width: auto;
+          padding-bottom: 0;
+        }
+
+        #section4 .tab a {
+          width: 100%;
+        }
+
+        #contacts .bottom-container {
+          flex-direction: column;
+          padding-left: 1rem;
+          padding-right: 1rem;
+          padding-top: 0;
+          gap: 1rem;
+        }
+
+        #contacts .contacts-container {
+          flex-direction: column;
+          padding-right: 0;
+          width: 100%;
+          flex-basis: unset;
+        }
+
+        #contacts a {
+          width: 100%;
+        }
+
+        #contacts .logo-container {
+          width: 173px;
+          height: 140px;
+        }
+
+        #contacts h4 {
+          padding-left: 0;
+          flex-basis: unset;
+        }
+
+        #refs {
+          flex-wrap: wrap;
+          padding-top: 4rem;
+          padding-bottom: 4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="backdrop"></div>
+      <a title="Monti Pallidi" class="logo-container" href="../ru/"></a>
+      <div class="actions">
+        <a class="button button-outlined-dark no-icon" href="../ru/">
+          <div class="state-layer">
+            <span>Главная</span>
+          </div>
+        </a>
+        <a class="button button-text-dark no-icon" href="../app/rifugio/">
+          <div class="state-layer">
+            <span>Шале</span>
+          </div>
+        </a>
+        <a class="button button-text-dark no-icon" href="../app/activities/">
+          <div class="state-layer">
+            <span>Спорт</span>
+          </div>
+        </a>
+        <a class="button button-text-dark no-icon" href="../app/contactus/">
+          <div class="state-layer">
+            <span>Контакты</span>
+          </div>
+        </a>
+        <div class="primary-actions">
+          <div>
+            <div id="languagesMenuButton" class="button button-tonal-dark with-leading-icon">
+              <div class="state-layer">
+                <img src="../images/russia.png" alt="русский" width="20" height="20" />
+                <span>Русский</span>
+                <i class="fa-solid fa-caret-down leading-icon"></i>
+              </div>
+            </div>
+            <div class="languages-menu">
+              <ul>
+                <li>
+                  <a href="../it/" class="button">
+                    <div class="state-layer">
+                      <img src="../images/italy.png" alt="italiano" width="20" height="20" />
+                      <span>Italiano</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="../de/" class="button">
+                    <div class="state-layer">
+                      <img src="../images/germany.png" alt="Deutsch" width="20" height="20" />
+                      <span>Deutsch</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="../en/" class="button">
+                    <div class="state-layer">
+                      <img src="../images/uk.png" alt="english" width="20" height="20" />
+                      <span>English</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="../ru/" class="button">
+                    <div class="state-layer">
+                      <img src="../images/russia.png" alt="русский" width="20" height="20" />
+                      <span>Русский</span>
+                    </div>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <a
+            class="button button-filled-dark"
+            href="https://secure.iperbooking.net/be/ru/rifugio-monti-pallidi/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="state-layer">
+              <i class="fa-regular fa-bookmark"></i>
+              <span>Забронировать</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div id="showAppBar" class="button button-text-dark icon-button">
+        <div class="state-layer">
+          <i class="toggle-button-icon fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="section1">
+        <div class="background-container">
+          <div class="overlay"></div>
+        </div>
+        <div class="headline-container">
+          <div class="free-space-half"></div>
+          <div class="headline-vertical-align">
+            <div class="headline-horizontal-align">
+              <h1>
+                Ваш дом среди Альп
+                <img src="../images/mountain.png" alt="гора" width="57" height="57" />
+              </h1>
+            </div>
+          </div>
+        </div>
+        <div class="secondary-container">
+          <div class="center-container">
+            <h2>
+              Шале в долине Фасса. Отличное место для начала пеших прогулок, катания на
+              лыжах или скалолазания. Идеальное место для спокойного отдыха с семьей.
+            </h2>
+          </div>
+          <div class="center-container button-container">
+            <a
+              class="button button-filled-dark"
+              href="https://secure.iperbooking.net/be/ru/rifugio-monti-pallidi/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="state-layer">
+                <i class="fa-regular fa-bookmark"></i>
+                <span>Забронировать</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section id="section2">
+        <div class="image-container"></div>
+        <div class="text-container">
+          <h2>Погрузитесь в сказочную атмосферу</h2>
+          <p>
+            Волшебное место для отдыха в Альпах вместе со всей семьей. Аутентичная
+            и традиционная ладинская атмосфера шале заставит вас чувствовать себя
+            как дома на протяжении всего пребывания. И не упустите возможность
+            попробовать наши местные блюда из долины Фасса и Трентино.
+          </p>
+          <a class="button button-outlined" href="../app/rifugio/">
+            <div class="state-layer">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              <span>Перейти к номерам</span>
+            </div>
+          </a>
+        </div>
+        <img src="../images/elf.png" alt="эльф" class="elf-image" />
+      </section>
+      <section id="section3">
+        <div class="background-container slider">
+          <div class="background-container slide active" data-slide="0"></div>
+          <div class="background-container slide" data-slide="1"></div>
+          <div class="overlay"></div>
+          <div class="controls">
+            <div class="slider-control active" data-slide="0">
+              <div class="state-layer"></div>
+            </div>
+            <div class="slider-control" data-slide="1"></div>
+          </div>
+        </div>
+        <div class="center-container">
+          <div class="text-container">
+            <h2>Насладитесь природой в тишине</h2>
+            <p>
+              Мы, в Монти Паллиди, знаем, как важно оказаться на едине с красотой
+              этих мест, чтобы полностью погрузиться в эти горы, леса, водопады
+              и реки. А находясь на высоте 1850м, недалеко от Канацей,
+              Монти Паллиди - идеальное место, чтобы на время забыть о городской
+              суете и насладиться природой такой, какая она есть.
+            </p>
+          </div>
+        </div>
+        <div class="free-space-half"></div>
+      </section>
+      <section id="section4">
+        <h2>Откройте для себя спортивные занятия в наших краях.</h2>
+        <div class="activity-tabs">
+          <div class="button button-outlined tab-left active" data-tab="0">
+            <div class="state-layer">
+              <i class="fa-solid fa-person-hiking"></i>
+              <span>Походы</span>
+            </div>
+          </div>
+          <div class="button button-outlined tab-middle" data-tab="1">
+            <div class="state-layer">
+              <i class="fa-solid fa-person-biking"></i>
+              <span>Велосипед</span>
+            </div>
+          </div>
+          <div class="button button-outlined tab-middle" data-tab="2">
+            <div class="state-layer">
+              <i class="fa-solid fa-mountain-sun"></i>
+              <span>Скалолазание</span>
+            </div>
+          </div>
+          <div class="button button-outlined tab-right" data-tab="3">
+            <div class="state-layer">
+              <i class="fa-solid fa-person-skiing"></i>
+              <span>Лыжи</span>
+            </div>
+          </div>
+        </div>
+        <div class="tab-container">
+          <div class="tab active" data-tab="0">
+            <div class="image-container"></div>
+            <div class="text-container">
+              <h3>Походы</h3>
+              <p>
+                В горной группе Селла есть множество маршрутов, которые можно начать даже не
+                садясь за руль автомобиля, а прямо из Шале Монти Паллиди.
+                От нас легко добраться до Пассо Селла или Пассо Пордой и до прилегающих к
+                ним тропинок.
+              </p>
+              <a
+                class="button button-outlined"
+                href="../app/activities/"
+              >
+                <div class="state-layer">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>Перейти к спортивным занятиям</span>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="tab" data-tab="1">
+            <div class="image-container"></div>
+            <div class="text-container">
+              <h3>Велосипед</h3>
+              <p>
+                Пройдите знаменитые и впечатляющие четыре перевала горной группы Селла
+                на велосипеде. Или попробуйте трассы для маунтин-байка.
+                Для любителя велосипеда здесь идеальное место.
+              </p>
+              <a
+                class="button button-outlined"
+                href="../app/activities/"
+              >
+                <div class="state-layer">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>Перейти к спортивным занятиям</span>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="tab" data-tab="2">
+            <div class="image-container"></div>
+            <div class="text-container">
+              <h3>Скалолазание</h3>
+              <p>
+                Каким же был бы отдых в Альпах без альпинизма? Как в зале, так и под открытым небом,
+                в долине Фасса найдётся идеальный маршрут для любого.
+              </p>
+              <a
+                class="button button-outlined"
+                href="../app/activities/"
+              >
+                <div class="state-layer">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>Перейти к спортивным занятиям</span>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="tab" data-tab="3">
+            <div class="image-container"></div>
+            <div class="text-container">
+              <h3>Лыжи</h3>
+              <p>
+                Доломити Суперски находится неподалеку от Шале Монти Паллиди. Вы можете начать
+                катание с Пьян Фратачес или Пеколь. И не забудьте о Мармоладе, самой высокой
+                вершине Доломитовых гор, до которой также можно добраться на лыжах.
+              </p>
+              <a
+                class="button button-outlined"
+                href="../app/activities/"
+              >
+                <div class="state-layer">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>Перейти к спортивным занятиям</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <section id="contacts">
+        <h2>Ждём вас</h2>
+        <div class="bottom-container">
+          <div class="contacts-container">
+            <a class="button button-text" href="mailto:rifugio@montipallidi.it">
+              <div class="state-layer">
+                <i class="fa-regular fa-envelope"></i>
+                <span>rifugio@montipallidi.it</span>
+              </div>
+            </a>
+            <a class="button button-text" href="tel:+390462602288">
+              <div class="state-layer">
+                <i class="fa-solid fa-phone"></i>
+                <span>+39 0462 602288</span>
+              </div>
+            </a>
+          </div>
+          <div class="logo-container"></div>
+          <h4>Strada del Sella, 2, Canazei (TN), 38032, Италия</h4>
+        </div>
+      </section>
+      <section id="refs">
+        <a
+          id="fassa"
+          class="logo-container"
+          title="Val di Fassa"
+          href="https://www.fassa.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        ></a>
+        <a
+          id="trentino"
+          class="logo-container"
+          title="Trentino"
+          href="https://www.visittrentino.info/"
+          target="_blank"
+          rel="noopener noreferrer"
+        ></a>
+        <a
+          id="superski"
+          class="logo-container"
+          title="Dolomiti Superski"
+          href="https://www.dolomitisuperski.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        ></a>
+      </section>
+    </footer>
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        init();
+      });
+
+      const slidesState = {
+        activeControl: 0,
+        maxSlides: 2,
+        listeners: [],
+        update: (activeControl) => {
+          slidesState.activeControl = activeControl;
+          slidesState.listeners.forEach(listener => listener());
+        },
+        autoChange: {
+          interval: null,
+          start: () => {
+            if (slidesState.autoChange.interval === null) {
+              slidesState.autoChange.interval = slidesInterval();
+            }
+          },
+          stop: () => {
+            if (slidesState.autoChange.interval !== null) {
+              clearInterval(slidesState.autoChange.interval);
+              slidesState.autoChange.interval = null;
+            }
+          }
+        },
+      };
+
+      const tabsState = {
+        activeTab: 0,
+        listeners: [],
+        update: (activeTab) => {
+          tabsState.activeTab = activeTab;
+          tabsState.listeners.forEach(listener => listener());
+        },
+      };
+
+      const appBarState = {
+        scrollTop: 0,
+        isMainSectionVisible: true,
+        mobileShow: false,
+        listeners: [],
+        update: (scrollTop, isMainSectionVisible, mobileShow) => {
+          appBarState.scrollTop = scrollTop;
+          appBarState.isMainSectionVisible = isMainSectionVisible;
+          appBarState.mobileShow = mobileShow;
+          appBarState.listeners.forEach(listener => listener());
+        },
+      };
+
+      const languagesMenuState = {
+        isOpen: false,
+        listeners: [],
+        update: (isOpen) => {
+          languagesMenuState.isOpen = isOpen;
+          languagesMenuState.listeners.forEach(listener => listener());
+        },
+      };
+
+      function init() {
+        initSliderControls();
+        initTabControls();
+        initAppBar();
+        initLanguagesMenu();
+      }
+
+      function initSliderControls() {
+        slidesState.listeners.push(renderControls);
+        slidesState.listeners.push(renderSlides);
+
+        const controls = document.querySelectorAll(".slider-control");
+        controls.forEach(control => {
+          if (control.dataset === undefined || control.dataset.slide === undefined) {
+            return;
+          }
+
+          control.addEventListener("click", _ => {
+            const index = Number.parseInt(control.dataset.slide);
+            slidesState.autoChange.stop();
+            slidesState.update(index);
+            slidesState.autoChange.start();
+          });
+        });
+
+        const section3 = document.querySelector("#section3");
+        tryStartAutoChange(section3);
+        window.addEventListener("scroll", _ => {
+          tryStartAutoChange(section3);
+        });
+      }
+
+      function tryStartAutoChange(section3) {
+        const boundingRect = section3.getBoundingClientRect();
+        const topOffset = boundingRect.top - window.innerHeight;
+        const bottomOffset = boundingRect.bottom - window.innerHeight;
+        if (topOffset <= 0 && bottomOffset >= -window.innerHeight) {
+          slidesState.autoChange.start();
+        } else {
+          slidesState.autoChange.stop();
+        }
+      }
+
+      function renderControls() {
+        const controls = document.querySelectorAll(".slider-control");
+        controls.forEach(control => {
+          if (control.dataset === undefined || control.dataset.slide === undefined) {
+            return;
+          }
+
+          const index = Number.parseInt(control.dataset.slide);
+          if (index === slidesState.activeControl) {
+            control.classList.add("active");
+          } else {
+            control.classList.remove("active");
+          }
+        });
+      }
+
+      function renderSlides() {
+        const slides = document.querySelectorAll(".slide");
+        slides.forEach(slide => {
+          if (slide.dataset === undefined || slide.dataset.slide === undefined) {
+            return;
+          }
+
+          const index = Number.parseInt(slide.dataset.slide);
+          if (index === slidesState.activeControl) {
+            slide.classList.add("active");
+          } else {
+            slide.classList.remove("active");
+          }
+        });
+      }
+
+      function slidesInterval() {
+        return setInterval(() => {
+          const nextControl = (slidesState.activeControl + 1) % slidesState.maxSlides;
+          slidesState.update(nextControl);
+        }, 5000);
+      }
+
+      function initTabControls() {
+        tabsState.listeners.push(renderTabControls);
+        tabsState.listeners.push(renderTabs);
+
+        const controls = document.querySelectorAll(".activity-tabs .button");
+        controls.forEach(control => {
+          if (control.dataset === undefined || control.dataset.tab === undefined) {
+            return;
+          }
+
+          control.addEventListener("click", _ => {
+            const index = Number.parseInt(control.dataset.tab);
+            tabsState.update(index);
+          });
+        });
+      }
+
+      function renderTabControls() {
+        const controls = document.querySelectorAll(".activity-tabs .button");
+        controls.forEach(control => {
+          if (control.dataset === undefined || control.dataset.tab === undefined) {
+            return;
+          }
+
+          const index = Number.parseInt(control.dataset.tab);
+          if (index === tabsState.activeTab) {
+            control.classList.add("active");
+          } else {
+            control.classList.remove("active");
+          }
+        });
+      }
+
+      function renderTabs() {
+        const tabs = document.querySelectorAll(".tab-container .tab");
+        tabs.forEach(tab => {
+          if (tab.dataset === undefined || tab.dataset.tab === undefined) {
+            return;
+          }
+
+          const index = Number.parseInt(tab.dataset.tab);
+          if (index === tabsState.activeTab) {
+            tab.classList.add("active");
+          } else {
+            tab.classList.remove("active");
+          }
+        });
+      }
+
+      function initAppBar() {
+        appBarState.listeners.push(renderAppBar);
+        appBarState.listeners.push(renderToggleButton);
+
+        const mainSection = document.querySelector("#section1");
+        appBarState.update(window.scrollY, checkMainSectionVisible(mainSection), false);
+
+        window.addEventListener("scroll", event => {
+          if (!appBarState.mobileShow) {
+            appBarState.update(window.scrollY, checkMainSectionVisible(mainSection), appBarState.mobileShow);
+          }
+        });
+
+        const showAppBarButton = document.querySelector("#showAppBar");
+        showAppBarButton.addEventListener("click", _ => {
+          appBarState.update(window.scrollY, checkMainSectionVisible(mainSection), !appBarState.mobileShow);
+        });
+      }
+
+      const APP_BAR_STATE_CHANGE_OFFSET = 100;
+
+      function checkMainSectionVisible(mainSection) {
+        const boundingRect = mainSection.getBoundingClientRect();
+        const topOffset = boundingRect.top - window.innerHeight;
+        const bottomOffset = boundingRect.bottom - window.innerHeight;
+        if (topOffset <= 0 && bottomOffset + window.innerHeight >= APP_BAR_STATE_CHANGE_OFFSET) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+
+      function renderAppBar() {
+        const header = document.querySelector("header");
+
+        if (!appBarState.isMainSectionVisible) {
+          header.classList.add("shrinked");
+        } else {
+          header.classList.remove("shrinked");
+        }
+
+        if (appBarState.scrollTop > APP_BAR_STATE_CHANGE_OFFSET && appBarState.isMainSectionVisible) {
+          header.classList.add("hidden");
+        } else {
+          header.classList.remove("hidden");
+        }
+
+        if (appBarState.mobileShow) {
+          header.classList.add("show-actions");
+        } else {
+          header.classList.remove("show-actions");
+        }
+      }
+
+      function renderToggleButton() {
+        const toggleButtonIcon = document.querySelector("#showAppBar .toggle-button-icon");
+        if (appBarState.mobileShow) {
+          toggleButtonIcon.classList.remove("fa-bars");
+          toggleButtonIcon.classList.add("fa-xmark");
+        } else {
+          toggleButtonIcon.classList.remove("fa-xmark");
+          toggleButtonIcon.classList.add("fa-bars");
+        }
+      }
+
+      function initLanguagesMenu() {
+        languagesMenuState.listeners.push(renderLanguagesMenu);
+
+        const button = document.querySelector("#languagesMenuButton");
+        button.addEventListener("click", _ => {
+          languagesMenuState.update(!languagesMenuState.isOpen);
+        });
+
+        window.addEventListener("scroll", _ => {
+          languagesMenuState.update(false);
+        });
+
+        const backdrop = document.querySelector(".backdrop");
+        backdrop.addEventListener("click", _ => {
+          languagesMenuState.update(false);
+        });
+      }
+
+      function renderLanguagesMenu() {
+        const menu = document.querySelector(".languages-menu");
+        const backdrop = document.querySelector(".backdrop");
+        const button = document.querySelector("#languagesMenuButton");
+        const caretIcon = button.querySelector(".fa-solid");
+        if (languagesMenuState.isOpen) {
+          menu.classList.add("show");
+          backdrop.classList.add("show");
+          button.classList.add("toggle");
+          caretIcon.classList.remove("fa-caret-down");
+          caretIcon.classList.add("fa-caret-up");
+        } else {
+          menu.classList.remove("show");
+          backdrop.classList.remove("show");
+          button.classList.remove("toggle");
+          caretIcon.classList.remove("fa-caret-up");
+          caretIcon.classList.add("fa-caret-down");
+        }
+      }
+    </script>
+  </body>
+</html>
