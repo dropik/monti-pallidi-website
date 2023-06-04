@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LogoGroup extends StatelessWidget {
   const LogoGroup({super.key});
@@ -10,7 +11,7 @@ class LogoGroup extends StatelessWidget {
       child: FittedBox(
         fit: BoxFit.fitHeight,
         child: Image.asset(
-          'logos/logo_shrinked.png',
+          AppLocalizations.of(context).appbar_logo_icon_path,
         ),
       ),
     );
