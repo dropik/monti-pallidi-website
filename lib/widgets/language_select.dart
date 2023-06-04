@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:monti_pallidi_website/locale_manager.dart';
-import 'package:monti_pallidi_website/widgets/dark_theme.dart';
 
 class LanguageSelect extends StatelessWidget {
   const LanguageSelect({super.key});
@@ -19,10 +18,16 @@ class LanguageSelect extends StatelessWidget {
 
     final selectedIconNode = Padding(
       padding: const EdgeInsets.only(left: 8, right: 8),
-      child: Image.asset(
-        'icons/flags/${selectedLanguage.code}.png',
-        width: 24,
-        height: 24,
+      child: Row(
+        children: [
+          Image.asset(
+            'icons/${selectedLanguage.code}.png',
+            width: 20,
+            height: 20,
+          ),
+          const SizedBox(width: 12),
+          Text(selectedLanguage.label),
+        ],
       ),
     );
 
@@ -35,9 +40,9 @@ class LanguageSelect extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image.asset(
-              'icons/flags/${language.code}.png',
-              width: 24,
-              height: 24,
+              'icons/${language.code}.png',
+              width: 20,
+              height: 20,
             ),
           ],
         ),
@@ -45,32 +50,27 @@ class LanguageSelect extends StatelessWidget {
       ));
     }
 
-    return Theme(
-      data: Theme.of(context).copyWith(
-        colorScheme: DarkTheme.of(context).colorScheme,
+    return DropdownMenu(
+      dropdownMenuEntries: languageEntries,
+      controller: controller,
+      width: 150,
+      inputDecorationTheme:
+          const InputDecorationTheme(border: InputBorder.none),
+      trailingIcon: Row(
+        children: [
+          selectedIconNode,
+          const Icon(Icons.arrow_drop_down),
+        ],
       ),
-      child: DropdownMenu(
-        dropdownMenuEntries: languageEntries,
-        controller: controller,
-        width: 90,
-        inputDecorationTheme:
-            const InputDecorationTheme(border: InputBorder.none),
-        trailingIcon: Row(
-          children: [
-            selectedIconNode,
-            const Icon(Icons.arrow_drop_down),
-          ],
-        ),
-        selectedTrailingIcon: Row(
-          children: [
-            selectedIconNode,
-            const Icon(Icons.arrow_drop_up),
-          ],
-        ),
-        onSelected: (_Language? language) {
-          LocaleManager.of(context)?.updateLocale(language?.code);
-        },
+      selectedTrailingIcon: Row(
+        children: [
+          selectedIconNode,
+          const Icon(Icons.arrow_drop_up),
+        ],
       ),
+      onSelected: (_Language? language) {
+        LocaleManager.of(context)?.updateLocale(language?.code);
+      },
     );
   }
 
@@ -90,8 +90,8 @@ class LanguageSelect extends StatelessWidget {
 
 enum _Language {
   italian('it', 'Italiano'),
-  english('gb', 'English'),
   german('de', 'Deutsch'),
+  english('gb', 'English'),
   russian('ru', 'Русский');
 
   final String code;
