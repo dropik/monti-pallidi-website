@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:monti_pallidi_website/locale_manager.dart';
-
 import 'package:monti_pallidi_website/widgets/dark_theme.dart';
 import 'package:monti_pallidi_website/widgets/pages.dart';
 
 void main() {
+  usePathUrlStrategy();
   runApp(const MainApp());
 }
 
