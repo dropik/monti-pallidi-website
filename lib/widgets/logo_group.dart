@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:monti_pallidi_website/widgets/utils.dart';
 
 class LogoGroup extends StatelessWidget {
   const LogoGroup({super.key});
@@ -12,7 +12,7 @@ class LogoGroup extends StatelessWidget {
       child: FittedBox(
         fit: BoxFit.fitHeight,
         child: IconButton(
-          onPressed: () => _goToMain(AppLocalizations.of(context).locale),
+          onPressed: () => goToMain(AppLocalizations.of(context).locale),
           hoverColor: Colors.transparent,
           focusColor: Colors.transparent,
           highlightColor: Colors.transparent,
@@ -24,10 +24,5 @@ class LogoGroup extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  _goToMain(String locale) async {
-    final Uri uri = Uri.parse('../$locale');
-    await launchUrl(uri, webOnlyWindowName: '_self');
   }
 }
