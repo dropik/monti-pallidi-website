@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:monti_pallidi_website/models/models.dart';
-import 'package:monti_pallidi_website/widgets/email_content.dart';
-import 'package:monti_pallidi_website/widgets/email_headline.dart';
+import 'package:monti_pallidi_website/tutorial/models/models.dart';
+import 'package:monti_pallidi_website/tutorial/email_content.dart';
+import 'package:monti_pallidi_website/tutorial/email_headline.dart';
 
 enum EmailType {
   preview,

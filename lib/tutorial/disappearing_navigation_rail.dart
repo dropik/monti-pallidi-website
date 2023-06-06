@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:monti_pallidi_website/animations.dart';
-import 'package:monti_pallidi_website/destinations.dart';
-import 'package:monti_pallidi_website/transitions/nav_rail_transition.dart';
-import 'package:monti_pallidi_website/widgets/animated_floating_action_button.dart';
+import 'package:monti_pallidi_website/tutorial/animations.dart';
+import 'package:monti_pallidi_website/tutorial/destinations.dart';
+import 'package:monti_pallidi_website/tutorial/transitions/nav_rail_transition.dart';
+import 'package:monti_pallidi_website/tutorial/animated_floating_action_button.dart';
 
 class DisappearingNavigationRail extends StatelessWidget {
   final RailAnimation railAnimation;

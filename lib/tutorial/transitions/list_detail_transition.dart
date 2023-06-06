@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-import 'package:monti_pallidi_website/animations.dart';
+import 'package:monti_pallidi_website/tutorial/animations.dart';
 
 class ListDetailTransition extends StatefulWidget {
   final Animation<double> animation;

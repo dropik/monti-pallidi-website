@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:monti_pallidi_website/animations.dart';
-import 'package:monti_pallidi_website/destinations.dart';
-import 'package:monti_pallidi_website/transitions/bottom_bar_transition.dart';
+import 'package:monti_pallidi_website/tutorial/animations.dart';
+import 'package:monti_pallidi_website/tutorial/destinations.dart';
+import 'package:monti_pallidi_website/tutorial/transitions/bottom_bar_transition.dart';
 
 class DisappearingBottomNavigationBar extends StatelessWidget {
   final BarAnimation barAnimation;

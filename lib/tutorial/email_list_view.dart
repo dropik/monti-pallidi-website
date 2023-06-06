@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:monti_pallidi_website/models/data.dart' as data;
-import 'package:monti_pallidi_website/models/models.dart';
-import 'package:monti_pallidi_website/widgets/email_widget.dart';
-import 'package:monti_pallidi_website/widgets/search_bar.dart' as search_bar;
+import 'package:monti_pallidi_website/tutorial/models/data.dart' as data;
+import 'package:monti_pallidi_website/tutorial/models/models.dart';
+import 'package:monti_pallidi_website/tutorial/email_widget.dart';
+import 'package:monti_pallidi_website/tutorial/search_bar.dart' as search_bar;
 
 class EmailListView extends StatelessWidget {
   final int? selectedIndex;

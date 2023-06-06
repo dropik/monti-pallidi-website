@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:monti_pallidi_website/models/data.dart' as data;
-import 'package:monti_pallidi_website/widgets/email_widget.dart';
+import 'package:monti_pallidi_website/tutorial/models/data.dart' as data;
+import 'package:monti_pallidi_website/tutorial/email_widget.dart';
 
 class ReplyListView extends StatelessWidget {
   const ReplyListView({super.key});
