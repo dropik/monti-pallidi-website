@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:monti_pallidi_website/widgets/activities_page.dart';
+import 'package:monti_pallidi_website/widgets/contact_us_page.dart';
 import 'package:monti_pallidi_website/widgets/rifugio_page.dart';
 
 void main() {
@@ -64,6 +66,8 @@ class _MainAppState extends State<MainApp> {
         initialRoute: '/rifugio',
         routes: {
           '/rifugio': (context) => const RifugioPage(),
+          '/activities': (context) => const ActivitiesPage(),
+          '/contactus': (context) => const ContactUsPage(),
         },
       ),
     );

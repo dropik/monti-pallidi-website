@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import 'package:monti_pallidi_website/widgets/language_select.dart';
 import 'package:monti_pallidi_website/widgets/logo_group.dart';
 import 'package:monti_pallidi_website/widgets/utils.dart';
@@ -40,7 +38,12 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
         const SizedBox(width: 16),
         TextButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pushNamed(
+              context,
+              "/activities",
+            );
+          },
           style: TextButton.styleFrom(
             fixedSize: const Size.fromHeight(40),
             padding: const EdgeInsets.symmetric(horizontal: 24),
