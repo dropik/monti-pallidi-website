@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:monti_pallidi_website/widgets/locale_manager.dart';
+import 'package:monti_pallidi_website/main.dart';
 
 class LanguageSelect extends StatelessWidget {
   const LanguageSelect({super.key});
@@ -69,7 +69,7 @@ class LanguageSelect extends StatelessWidget {
         ],
       ),
       onSelected: (_Language? language) {
-        LocaleManager.of(context)?.updateLocale(language?.code);
+        GlobalStateProvider.of(context).setLocale(language?.code);
       },
     );
   }
