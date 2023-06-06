@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
+
 import 'package:go_router/go_router.dart';
+
 import 'package:monti_pallidi_website/widgets/activities_page.dart';
 import 'package:monti_pallidi_website/widgets/contact_us_page.dart';
 import 'package:monti_pallidi_website/widgets/dark_theme.dart';
@@ -65,7 +67,7 @@ class _MainAppState extends State<MainApp> {
               useMaterial3: true,
             ),
             child: Scaffold(
-              appBar: const WebsiteAppBar(),
+              appBar: WebsiteAppBar(state: state),
               body: child,
             ),
           );

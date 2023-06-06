@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import 'package:go_router/go_router.dart';
+
 import 'package:monti_pallidi_website/widgets/language_select.dart';
 import 'package:monti_pallidi_website/widgets/logo_group.dart';
+import 'package:monti_pallidi_website/widgets/navigation_button.dart';
 import 'package:monti_pallidi_website/widgets/utils.dart';
 
 class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final GoRouterState state;
+
   const WebsiteAppBar({
     super.key,
+    required this.state,
   });
 
   @override
@@ -32,33 +38,21 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
           child: Text(AppLocalizations.of(context).appbar_actions_home),
         ),
         const SizedBox(width: 16),
-        OutlinedButton(
-          onPressed: () {
-            context.go('/rifugio');
-          },
-          style: OutlinedButton.styleFrom(fixedSize: const Size.fromHeight(40)),
+        NavigationButton(
+          isActive: state.location == '/rifugio',
+          navigation: '/rifugio',
           child: Text(AppLocalizations.of(context).appbar_actions_rifugio),
         ),
         const SizedBox(width: 16),
-        TextButton(
-          onPressed: () {
-            context.go('/activities');
-          },
-          style: TextButton.styleFrom(
-            fixedSize: const Size.fromHeight(40),
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-          ),
+        NavigationButton(
+          isActive: state.location == '/activities',
+          navigation: '/activities',
           child: Text(AppLocalizations.of(context).appbar_actions_activities),
         ),
         const SizedBox(width: 16),
-        TextButton(
-          onPressed: () {
-            context.go('/contactus');
-          },
-          style: TextButton.styleFrom(
-            fixedSize: const Size.fromHeight(40),
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-          ),
+        NavigationButton(
+          isActive: state.location == '/contactus',
+          navigation: '/contactus',
           child: Text(AppLocalizations.of(context).appbar_actions_contacts),
         ),
         const SizedBox(width: 16),
