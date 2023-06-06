@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:go_router/go_router.dart';
 import 'package:monti_pallidi_website/widgets/activities_page.dart';
 import 'package:monti_pallidi_website/widgets/contact_us_page.dart';
+import 'package:monti_pallidi_website/widgets/dark_theme.dart';
 import 'package:monti_pallidi_website/widgets/rifugio_page.dart';
+import 'package:monti_pallidi_website/widgets/website_app_bar.dart';
 
 void main() {
   usePathUrlStrategy();
@@ -48,6 +51,49 @@ class _MainAppState extends State<MainApp> {
     });
   }
 
+  final _router = GoRouter(
+    initialLocation: '/rifugio',
+    routes: [
+      ShellRoute(
+        builder: (context, state, child) {
+          return DarkTheme(
+            theme: ThemeData.from(
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: GlobalStateProvider.of(context).seedColor,
+                brightness: Brightness.dark,
+              ),
+              useMaterial3: true,
+            ),
+            child: Scaffold(
+              appBar: const WebsiteAppBar(),
+              body: child,
+            ),
+          );
+        },
+        routes: <RouteBase>[
+          GoRoute(
+            path: '/rifugio',
+            builder: (context, state) {
+              return const RifugioPage();
+            },
+          ),
+          GoRoute(
+            path: '/activities',
+            builder: (context, state) {
+              return const ActivitiesPage();
+            },
+          ),
+          GoRoute(
+            path: '/contactus',
+            builder: (context, state) {
+              return const ContactUsPage();
+            },
+          ),
+        ],
+      ),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     const Color seedColor = Color.fromARGB(255, 72, 45, 40);
@@ -55,7 +101,7 @@ class _MainAppState extends State<MainApp> {
     return GlobalStateProvider(
       setLocale: _setLocale,
       seedColor: seedColor,
-      child: MaterialApp(
+      child: MaterialApp.router(
         theme: ThemeData.from(
           colorScheme: ColorScheme.fromSeed(seedColor: seedColor),
           useMaterial3: true,
@@ -63,12 +109,7 @@ class _MainAppState extends State<MainApp> {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: currentLocale,
-        initialRoute: '/rifugio',
-        routes: {
-          '/rifugio': (context) => const RifugioPage(),
-          '/activities': (context) => const ActivitiesPage(),
-          '/contactus': (context) => const ContactUsPage(),
-        },
+        routerConfig: _router,
       ),
     );
   }

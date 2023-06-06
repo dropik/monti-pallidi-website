@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:monti_pallidi_website/widgets/language_select.dart';
 import 'package:monti_pallidi_website/widgets/logo_group.dart';
 import 'package:monti_pallidi_website/widgets/utils.dart';
@@ -32,17 +33,16 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
         const SizedBox(width: 16),
         OutlinedButton(
-          onPressed: () {},
+          onPressed: () {
+            context.go('/rifugio');
+          },
           style: OutlinedButton.styleFrom(fixedSize: const Size.fromHeight(40)),
           child: Text(AppLocalizations.of(context).appbar_actions_rifugio),
         ),
         const SizedBox(width: 16),
         TextButton(
           onPressed: () {
-            Navigator.pushNamed(
-              context,
-              "/activities",
-            );
+            context.go('/activities');
           },
           style: TextButton.styleFrom(
             fixedSize: const Size.fromHeight(40),
@@ -52,7 +52,9 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
         const SizedBox(width: 16),
         TextButton(
-          onPressed: () {},
+          onPressed: () {
+            context.go('/contactus');
+          },
           style: TextButton.styleFrom(
             fixedSize: const Size.fromHeight(40),
             padding: const EdgeInsets.symmetric(horizontal: 24),
