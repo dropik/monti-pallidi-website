@@ -59,7 +59,9 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
         const LanguageSelect(),
         const SizedBox(width: 32),
         FilledButton(
-          onPressed: () {},
+          onPressed: () {
+            goToIperbooking(AppLocalizations.of(context).locale);
+          },
           style: FilledButton.styleFrom(
             fixedSize: const Size.fromHeight(40),
             padding: const EdgeInsets.only(left: 16, right: 24),
