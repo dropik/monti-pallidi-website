@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:monti_pallidi_website/widgets/utils.dart';
 
 class RoomCard extends StatelessWidget {
   final String imagePath;
@@ -74,7 +76,9 @@ class RoomCard extends StatelessWidget {
                   ],
                 ),
                 IconButton.filled(
-                  onPressed: () {},
+                  onPressed: () {
+                    goToIperbooking(AppLocalizations.of(context).locale);
+                  },
                   icon: const Icon(Icons.bookmark_outline),
                 ),
               ],
