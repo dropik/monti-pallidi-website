@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:monti_pallidi_website/widgets/room_card.dart';
 
 class RifugioPage extends StatelessWidget {
   const RifugioPage({super.key});
@@ -19,85 +20,22 @@ class RifugioPage extends StatelessWidget {
                   style: Theme.of(context).textTheme.displayMedium,
                 ),
               ),
-              Row(
+              const Row(
                 mainAxisSize: MainAxisSize.max,
                 children: [
                   Expanded(
                     flex: 2,
-                    child: Card(
-                      elevation: 0,
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Card(
-                                margin: EdgeInsets.zero,
-                                clipBehavior: Clip.antiAlias,
-                                child: Stack(
-                                  alignment: Alignment.topRight,
-                                  children: [
-                                    Image.asset(
-                                      'images/matrimoniale.jpg',
-                                      alignment: Alignment.bottomCenter,
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(16),
-                                      child: Text(
-                                        "Più venduta",
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .labelLarge
-                                            ?.copyWith(
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .onPrimary,
-                                            ),
-                                      ),
-                                    ),
-                                  ],
-                                )),
-                            const SizedBox(height: 12),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "Camera matrimoniale",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headlineMedium,
-                                    ),
-                                    Text(
-                                      "1 - 2 persone",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelLarge,
-                                    ),
-                                    Text(
-                                      "Una camera luminosa con la vista montagna con balcone. Ideale per due persone.",
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium,
-                                    ),
-                                  ],
-                                ),
-                                IconButton.filled(
-                                  onPressed: () {},
-                                  icon: const Icon(Icons.bookmark_outline),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
+                    child: RoomCard(
+                      imagePath: 'images/matrimoniale.jpg',
+                      onImageText: 'Più venduta',
+                      headline: 'Camera matrimoniale',
+                      personsLine: '1 - 2 persone',
+                      description:
+                          'Una camera luminosa con la vista montagna con balcone. Ideale per due persone.',
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  const Expanded(
+                  SizedBox(width: 8),
+                  Expanded(
                     flex: 1,
                     child: Card(
                       elevation: 0,
