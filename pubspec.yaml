@@ -31,3 +31,9 @@ flutter:
     - assets/logos/
     - assets/icons/
     - assets/images/
+  fonts:
+    - family: My Roboto
+      fonts:
+        - asset: fonts/Roboto-Regular-webfont.ttf
+        - asset: fonts/Roboto-Medium-webfont.ttf
+          weight: 500

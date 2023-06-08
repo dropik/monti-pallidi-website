@@ -7,6 +7,11 @@ class RifugioPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final textTheme =
+        theme.textTheme.apply(displayColor: theme.colorScheme.onSurface);
+    final localization = AppLocalizations.of(context);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
       child: ListView(
@@ -17,8 +22,8 @@ class RifugioPage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 32),
                 child: Text(
-                  AppLocalizations.of(context).rifuge_rooms_title,
-                  style: Theme.of(context).textTheme.displayMedium,
+                  localization.rifuge_rooms_title,
+                  style: textTheme.displayMedium,
                 ),
               ),
               Row(
@@ -28,12 +33,10 @@ class RifugioPage extends StatelessWidget {
                     flex: 2,
                     child: RoomCard(
                       imagePath: 'images/matrimoniale.jpg',
-                      onImageText: AppLocalizations.of(context).room_most_sold,
-                      headline: AppLocalizations.of(context).room_double_name,
-                      personsLine:
-                          AppLocalizations.of(context).room_double_occupancy,
-                      description:
-                          AppLocalizations.of(context).room_double_description,
+                      onImageText: localization.room_most_sold,
+                      headline: localization.room_double_name,
+                      personsLine: localization.room_double_occupancy,
+                      description: localization.room_double_description,
                     ),
                   ),
                   const SizedBox(width: 8),

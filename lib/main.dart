@@ -54,8 +54,9 @@ class _MainAppState extends State<MainApp> {
       setLocale: _setLocale,
       seedColor: seedColor,
       child: MaterialApp.router(
-        theme: ThemeData.from(
-          colorScheme: ColorScheme.fromSeed(seedColor: seedColor),
+        theme: ThemeData(
+          colorSchemeSeed: seedColor,
+          fontFamily: 'My Roboto',
           useMaterial3: true,
         ),
         localizationsDelegates: AppLocalizations.localizationsDelegates,

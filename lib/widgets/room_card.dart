@@ -20,6 +20,11 @@ class RoomCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final textTheme =
+        theme.textTheme.apply(displayColor: colorScheme.onSurface);
+
     return Card(
       elevation: 0,
       child: Padding(
@@ -42,12 +47,9 @@ class RoomCard extends StatelessWidget {
                         padding: const EdgeInsets.all(16),
                         child: Text(
                           onImageText!,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelLarge
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              ),
+                          style: textTheme.labelLarge?.copyWith(
+                            color: colorScheme.onPrimary,
+                          ),
                         ),
                       ),
                     ],
@@ -63,15 +65,15 @@ class RoomCard extends StatelessWidget {
                   children: [
                     Text(
                       headline,
-                      style: Theme.of(context).textTheme.headlineMedium,
+                      style: textTheme.headlineMedium,
                     ),
                     Text(
                       personsLine,
-                      style: Theme.of(context).textTheme.labelLarge,
+                      style: textTheme.labelLarge,
                     ),
                     Text(
                       description,
-                      style: Theme.of(context).textTheme.bodyMedium,
+                      style: textTheme.bodyMedium,
                     ),
                   ],
                 ),
