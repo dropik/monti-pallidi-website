@@ -26,28 +26,32 @@ class RifugioPage extends StatelessWidget {
                   style: textTheme.displayMedium,
                 ),
               ),
-              Row(
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: RoomCard(
-                      imagePath: 'images/matrimoniale.jpg',
-                      onImageText: localization.room_most_sold,
-                      headline: localization.room_double_name,
-                      personsLine: localization.room_double_occupancy,
-                      description: localization.room_double_description,
+              IntrinsicHeight(
+                child: Row(
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: RoomCard(
+                        imagePath: 'images/matrimoniale.jpg',
+                        onImageText: localization.room_most_sold,
+                        headline: localization.room_double_name,
+                        personsLine: localization.room_double_occupancy,
+                        description: localization.room_double_description,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  const Expanded(
-                    flex: 1,
-                    child: Card(
-                      elevation: 0,
-                      child: Text("Camera matrimoniale economy"),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      flex: 1,
+                      child: RoomCard(
+                        imagePath: 'images/economy.jpg',
+                        headline: localization.room_economy_name,
+                        personsLine: localization.room_economy_occupancy,
+                        description: localization.room_economy_description,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               const Row(
                 children: [],

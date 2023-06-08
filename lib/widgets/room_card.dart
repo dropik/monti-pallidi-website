@@ -32,15 +32,18 @@ class RoomCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Card(
+            Expanded(
+              child: Card(
                 margin: EdgeInsets.zero,
                 clipBehavior: Clip.antiAlias,
                 child: Stack(
                   alignment: Alignment.topRight,
+                  fit: StackFit.passthrough,
                   children: [
                     Image.asset(
                       imagePath,
-                      alignment: Alignment.bottomCenter,
+                      alignment: Alignment.bottomRight,
+                      fit: BoxFit.cover,
                     ),
                     if (onImageText != null) ...[
                       Padding(
@@ -54,7 +57,9 @@ class RoomCard extends StatelessWidget {
                       ),
                     ],
                   ],
-                )),
+                ),
+              ),
+            ),
             const SizedBox(height: 12),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

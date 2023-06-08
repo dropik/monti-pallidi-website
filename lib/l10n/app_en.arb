@@ -11,5 +11,8 @@
   "room_most_sold": "Best selling",
   "room_double_name": "Double room",
   "room_double_occupancy": "1 - 2 persons",
-  "room_double_description": "A bright room with mountain view and a balcony. Ideal for a couple."
+  "room_double_description": "A bright room with mountain view and a balcony. Ideal for a couple.",
+  "room_economy_name": "Double economy",
+  "room_economy_occupancy": "1 - 2 persons",
+  "room_economy_description": "The variant of the double room without a balcony."
 }
