@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:monti_pallidi_website/widgets/room_card.dart';
 
 class RifugioPage extends StatelessWidget {
@@ -16,26 +17,27 @@ class RifugioPage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 32),
                 child: Text(
-                  "Le stanze",
+                  AppLocalizations.of(context).rifuge_rooms_title,
                   style: Theme.of(context).textTheme.displayMedium,
                 ),
               ),
-              const Row(
+              Row(
                 mainAxisSize: MainAxisSize.max,
                 children: [
                   Expanded(
                     flex: 2,
                     child: RoomCard(
                       imagePath: 'images/matrimoniale.jpg',
-                      onImageText: 'Più venduta',
-                      headline: 'Camera matrimoniale',
-                      personsLine: '1 - 2 persone',
+                      onImageText: AppLocalizations.of(context).room_most_sold,
+                      headline: AppLocalizations.of(context).room_double_name,
+                      personsLine:
+                          AppLocalizations.of(context).room_double_occupancy,
                       description:
-                          'Una camera luminosa con la vista montagna con balcone. Ideale per due persone.',
+                          AppLocalizations.of(context).room_double_description,
                     ),
                   ),
-                  SizedBox(width: 8),
-                  Expanded(
+                  const SizedBox(width: 8),
+                  const Expanded(
                     flex: 1,
                     child: Card(
                       elevation: 0,

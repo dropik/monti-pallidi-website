@@ -7,7 +7,9 @@
   "appbar_actions_activities": "Activities",
   "appbar_actions_contacts": "Contact us",
   "appbar_actions_book": "Book now",
-  "fab_label": "Book now",
-  "home_section1_title1": "Your home in the",
-  "home_section1_title2": "mountains"
+  "rifuge_rooms_title": "Rooms",
+  "room_most_sold": "Best selling",
+  "room_double_name": "Double room",
+  "room_double_occupancy": "1 - 2 persons",
+  "room_double_description": "A bright room with mountain view and a balcony. Ideal for a couple."
 }

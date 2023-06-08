@@ -7,7 +7,9 @@
   "appbar_actions_activities": "Attività",
   "appbar_actions_contacts": "Contattaci",
   "appbar_actions_book": "Prenota ora",
-  "fab_label": "Prenota ora",
-  "home_section1_title1": "La tua casa fra le",
-  "home_section1_title2": "montagne"
+  "rifuge_rooms_title": "Le stanze",
+  "room_most_sold": "Più venduta",
+  "room_double_name": "Camera matrimoniale",
+  "room_double_occupancy": "1 - 2 persone",
+  "room_double_description": "Una camera luminosa con la vista montagna con balcone. Ideale per due persone."
 }
