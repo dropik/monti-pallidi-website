@@ -11,8 +11,6 @@
             "args": [
                 "-d",
                 "chrome",
-                "--web-renderer",
-                "html"
             ]
         },
         {
