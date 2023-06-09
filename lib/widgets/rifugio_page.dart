@@ -53,8 +53,40 @@ class RifugioPage extends StatelessWidget {
                   ],
                 ),
               ),
-              const Row(
-                children: [],
+              IntrinsicHeight(
+                child: Row(
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Expanded(
+                      flex: 1,
+                      child: RoomCard(
+                        imagePath: 'images/matrimoniale.jpg',
+                        headline: localization.room_triple_name,
+                        personsLine: localization.room_triple_occupancy,
+                        description: localization.room_triple_description,
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: RoomCard(
+                        imagePath: 'images/matrimoniale.jpg',
+                        headline: localization.room_triple_alpine_name,
+                        personsLine: localization.room_triple_alpine_occupancy,
+                        description:
+                            localization.room_triple_alpine_description,
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: RoomCard(
+                        imagePath: 'images/matrimoniale.jpg',
+                        headline: localization.room_appartment_name,
+                        personsLine: localization.room_appartment_occupancy,
+                        description: localization.room_appartment_description,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           )

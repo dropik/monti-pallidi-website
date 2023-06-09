@@ -14,5 +14,14 @@
   "room_double_description": "A bright room with mountain view and a balcony. Ideal for a couple.",
   "room_economy_name": "Double economy",
   "room_economy_occupancy": "1 - 2 persons",
-  "room_economy_description": "The variant of the double room without a balcony."
+  "room_economy_description": "The variant of the double room without a balcony.",
+  "room_triple_name": "Triple room standard",
+  "room_triple_occupancy": "2 - 3 persons",
+  "room_triple_description": "A triple room with an additional bed and a view of the Sella Pass is perfect for a family.",
+  "room_triple_alpine_name": "Triple room “Alpine”",
+  "room_triple_alpine_occupancy": "2 - 3 persons",
+  "room_triple_alpine_description": "A room with a single bed and a bunk bed that kids will love.",
+  "room_appartment_name": "Quadruple room",
+  "room_appartment_occupancy": "3 - 4 persons",
+  "room_appartment_description": "Our largest room consisting of two interconnecting double rooms. Perfect for a larger family or group."
 }
