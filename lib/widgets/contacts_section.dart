@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:monti_pallidi_website/widgets/constrainted_section.dart';
+import 'package:monti_pallidi_website/widgets/utils.dart';
 
 class ContactsSection extends StatelessWidget {
   const ContactsSection({super.key});
@@ -44,7 +45,12 @@ class ContactsSection extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             TextButton(
-                              onPressed: () {},
+                              onPressed: () {
+                                sendEmail(
+                                  localization.subject_template,
+                                  localization.body_template,
+                                );
+                              },
                               style: TextButton.styleFrom(
                                 fixedSize: const Size.fromHeight(40),
                               ),
@@ -61,7 +67,9 @@ class ContactsSection extends StatelessWidget {
                             ),
                             const SizedBox(width: 16),
                             TextButton(
-                              onPressed: () {},
+                              onPressed: () {
+                                call();
+                              },
                               style: TextButton.styleFrom(
                                 fixedSize: const Size.fromHeight(40),
                               ),

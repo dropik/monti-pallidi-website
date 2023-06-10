@@ -34,5 +34,7 @@
   "shuttle_step_2": "Stabilire gli orari di andata e ritorno.",
   "shuttle_step_3": "Essere pronto all’ora stabilita con gli sci.",
   "footer_contacts_title": "Ti aspettiamo da noi",
-  "address": "Strada del Sella, 2, Canazei (TN), 38032, Italia"
+  "address": "Strada del Sella, 2, Canazei (TN), 38032, Italia",
+  "subject_template": "Prenotazione di una stanza",
+  "body_template": "Buongiorno! Volevo prenotare una stanza..."
 }

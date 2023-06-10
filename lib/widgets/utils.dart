@@ -10,3 +10,20 @@ goToIperbooking(String locale) async {
       'https://secure.iperbooking.net/be/$locale/rifugio-monti-pallidi/');
   await launchUrl(uri, webOnlyWindowName: '_blank');
 }
+
+sendEmail(String subjectTemplate, String bodyTemplate) async {
+  final Uri emailLaunchUri = Uri(
+    scheme: 'mailto',
+    path: 'rifugio@montipallidi.it',
+    queryParameters: {'subject': subjectTemplate, 'body': bodyTemplate},
+  );
+  await launchUrl(emailLaunchUri);
+}
+
+call() async {
+  final Uri telUri = Uri(
+    scheme: 'tel',
+    path: '+390462602288',
+  );
+  await launchUrl(telUri);
+}

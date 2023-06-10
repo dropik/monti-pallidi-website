@@ -34,5 +34,7 @@
   "shuttle_step_2": "Arrange the departure and return times.",
   "shuttle_step_3": "Be ready at the agreed time with your skis.",
   "footer_contacts_title": "We are waiting for you",
-  "address": "Strada del Sella, 2, Canazei (TN), 38032, Italy"
+  "address": "Strada del Sella, 2, Canazei (TN), 38032, Italy",
+  "subject_template": "Room reservation",
+  "body_template": "Hello! I would like to book a room..."
 }
