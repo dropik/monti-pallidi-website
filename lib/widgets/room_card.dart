@@ -65,23 +65,26 @@ class RoomCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      headline,
-                      style: textTheme.headlineMedium,
-                    ),
-                    Text(
-                      personsLine,
-                      style: textTheme.labelLarge,
-                    ),
-                    Text(
-                      description,
-                      style: textTheme.bodyMedium,
-                    ),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        headline,
+                        style: textTheme.headlineMedium,
+                      ),
+                      Text(
+                        personsLine,
+                        style: textTheme.labelLarge,
+                      ),
+                      Text(
+                        description,
+                        style: textTheme.bodyMedium,
+                      ),
+                    ],
+                  ),
                 ),
+                const SizedBox(width: 8),
                 IconButton.filled(
                   onPressed: () {
                     goToIperbooking(AppLocalizations.of(context).locale);
