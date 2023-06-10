@@ -97,7 +97,7 @@ class ContactsSection extends StatelessWidget {
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 64),
-                        child: Text(
+                        child: SelectableText(
                           localization.address,
                           style: textTheme.labelLarge,
                         ),
