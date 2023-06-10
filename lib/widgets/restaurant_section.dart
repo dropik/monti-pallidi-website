@@ -10,9 +10,9 @@ class RestaurantSection extends StatelessWidget {
     final onPrimaryText = theme.textTheme.apply(
         displayColor: colorScheme.onPrimary, bodyColor: colorScheme.onPrimary);
     return SizedBox(
-      height: MediaQuery.of(context).size.height * 0.8,
+      height: MediaQuery.of(context).size.height * 0.9,
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 32),
+        padding: const EdgeInsets.symmetric(vertical: 32),
         child: Row(
           mainAxisSize: MainAxisSize.max,
           children: [
@@ -22,7 +22,7 @@ class RestaurantSection extends StatelessWidget {
                 width: double.infinity,
                 height: double.infinity,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     image: DecorationImage(
                       image: AssetImage(
                         'images/restaurant.jpg',
@@ -34,7 +34,7 @@ class RestaurantSection extends StatelessWidget {
                     borderRadius: BorderRadius.all(Radius.circular(12)),
                   ),
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 64),
+                    padding: const EdgeInsets.symmetric(horizontal: 64),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -69,7 +69,47 @@ class RestaurantSection extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               flex: 1,
-              child: Column(children: []),
+              child: Column(children: [
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    width: double.infinity,
+                    height: double.infinity,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: const BoxDecoration(
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(12),
+                      ),
+                    ),
+                    child: Image.asset(
+                      'images/polenta.jpg',
+                      fit: BoxFit.cover,
+                      color: const Color.fromARGB(255, 69, 69, 69),
+                      colorBlendMode: BlendMode.hardLight,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    width: double.infinity,
+                    height: double.infinity,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: const BoxDecoration(
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(12),
+                      ),
+                    ),
+                    child: Image.asset(
+                      'images/kaiser.jpg',
+                      fit: BoxFit.cover,
+                      color: const Color.fromARGB(255, 69, 69, 69),
+                      colorBlendMode: BlendMode.hardLight,
+                    ),
+                  ),
+                ),
+              ]),
             ),
           ],
         ),
