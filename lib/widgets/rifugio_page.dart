@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:monti_pallidi_website/widgets/constrainted_list.dart';
+import 'package:monti_pallidi_website/widgets/restaurant_section.dart';
 import 'package:monti_pallidi_website/widgets/rooms_section.dart';
 
 class RifugioPage extends StatelessWidget {
@@ -12,6 +13,7 @@ class RifugioPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           RoomsSection(),
+          RestaurantSection(),
         ],
       ),
     );
