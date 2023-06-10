@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RestaurantSection extends StatelessWidget {
   const RestaurantSection({super.key});
@@ -9,6 +10,8 @@ class RestaurantSection extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final onPrimaryText = theme.textTheme.apply(
         displayColor: colorScheme.onPrimary, bodyColor: colorScheme.onPrimary);
+    final localization = AppLocalizations.of(context);
+
     return SizedBox(
       height: MediaQuery.of(context).size.height * 0.9,
       child: Padding(
@@ -47,12 +50,12 @@ class RestaurantSection extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
                                 Text(
-                                  'Il ristorante',
+                                  localization.restaurant_title,
                                   style: onPrimaryText.displayMedium,
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
-                                  'Nel nostro ristorante della cucina tipica ladina troverai i deiliziosi piatti di questa zona e dolci fatti a casa e con la passione.',
+                                  localization.restaurant_description,
                                   style: onPrimaryText.bodyLarge,
                                 ),
                               ],

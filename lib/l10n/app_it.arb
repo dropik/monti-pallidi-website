@@ -7,7 +7,7 @@
   "appbar_actions_activities": "Attività",
   "appbar_actions_contacts": "Contattaci",
   "appbar_actions_book": "Prenota ora",
-  "rifuge_rooms_title": "Le stanze",
+  "rifuge_rooms_title": "Le Stanze",
   "room_most_sold": "Più venduta",
   "room_double_name": "Camera matrimoniale",
   "room_double_occupancy": "1 - 2 persone",
@@ -23,5 +23,7 @@
   "room_triple_alpine_description": "Una camera con un letto single e uno a castello che adoreranno i bimbi.",
   "room_apartment_name": "Camera quadrupla",
   "room_apartment_occupancy": "3 - 4 persone",
-  "room_apartment_description": "La nostra camera più grande che consiste di due camere doppie communicanti. Perfetta per una famiglia più grande o per una compagnia."
+  "room_apartment_description": "La nostra camera più grande che consiste di due camere doppie communicanti. Perfetta per una famiglia più grande o per una compagnia.",
+  "restaurant_title": "Il Ristorante",
+  "restaurant_description": "Nel nostro ristorante della cucina tipica ladina troverai i deiliziosi piatti di questa zona e dolci fatti a casa e con la passione."
 }
