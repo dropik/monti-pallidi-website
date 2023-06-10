@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:monti_pallidi_website/widgets/contacts_section.dart';
+import 'package:monti_pallidi_website/widgets/refs_section.dart';
 
 class Footer extends StatelessWidget {
   const Footer({super.key});
@@ -9,6 +10,7 @@ class Footer extends StatelessWidget {
     return const Column(
       children: [
         ContactsSection(),
+        RefsSection(),
       ],
     );
   }

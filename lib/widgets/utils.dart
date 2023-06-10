@@ -11,6 +11,11 @@ goToIperbooking(String locale) async {
   await launchUrl(uri, webOnlyWindowName: '_blank');
 }
 
+goToExternal(String url) async {
+  final Uri uri = Uri.parse(url);
+  await launchUrl(uri, webOnlyWindowName: '_blank');
+}
+
 sendEmail(String subjectTemplate, String bodyTemplate) async {
   final Uri emailLaunchUri = Uri(
     scheme: 'mailto',
