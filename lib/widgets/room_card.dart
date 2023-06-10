@@ -8,6 +8,7 @@ class RoomCard extends StatelessWidget {
   final String headline;
   final String personsLine;
   final String description;
+  final double imageScreenPercentage;
 
   const RoomCard({
     super.key,
@@ -15,6 +16,7 @@ class RoomCard extends StatelessWidget {
     required this.headline,
     required this.personsLine,
     required this.description,
+    required this.imageScreenPercentage,
     this.onImageText,
   });
 
@@ -24,6 +26,8 @@ class RoomCard extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final textTheme =
         theme.textTheme.apply(displayColor: colorScheme.onSurface);
+    final imageHeight =
+        MediaQuery.of(context).size.height * imageScreenPercentage;
 
     return Card(
       elevation: 0,
@@ -31,8 +35,10 @@ class RoomCard extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Expanded(
+            ConstrainedBox(
+              constraints: BoxConstraints.expand(height: imageHeight),
               child: Card(
                 margin: EdgeInsets.zero,
                 clipBehavior: Clip.antiAlias,
@@ -44,16 +50,22 @@ class RoomCard extends StatelessWidget {
                       imagePath,
                       alignment: Alignment.bottomRight,
                       fit: BoxFit.cover,
+                      height: imageHeight,
                     ),
                     if (onImageText != null) ...[
-                      Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Text(
-                          onImageText!,
-                          style: textTheme.labelLarge?.copyWith(
-                            color: colorScheme.onPrimary,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Text(
+                              onImageText!,
+                              style: textTheme.labelLarge?.copyWith(
+                                color: colorScheme.onPrimary,
+                              ),
+                            ),
                           ),
-                        ),
+                        ],
                       ),
                     ],
                   ],
@@ -61,37 +73,39 @@ class RoomCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        headline,
-                        style: textTheme.headlineMedium,
-                      ),
-                      Text(
-                        personsLine,
-                        style: textTheme.labelLarge,
-                      ),
-                      Text(
-                        description,
-                        style: textTheme.bodyMedium,
-                      ),
-                    ],
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          headline,
+                          style: textTheme.headlineMedium,
+                        ),
+                        Text(
+                          personsLine,
+                          style: textTheme.labelLarge,
+                        ),
+                        Text(
+                          description,
+                          style: textTheme.bodyMedium,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                IconButton.filled(
-                  onPressed: () {
-                    goToIperbooking(AppLocalizations.of(context).locale);
-                  },
-                  icon: const Icon(Icons.bookmark_outline),
-                ),
-              ],
+                  const SizedBox(width: 16),
+                  IconButton.filled(
+                    onPressed: () {
+                      goToIperbooking(AppLocalizations.of(context).locale);
+                    },
+                    icon: const Icon(Icons.bookmark_outline),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

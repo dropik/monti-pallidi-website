@@ -38,9 +38,9 @@ class RifugioPage extends StatelessWidget {
                         headline: localization.room_double_name,
                         personsLine: localization.room_double_occupancy,
                         description: localization.room_double_description,
+                        imageScreenPercentage: 0.5,
                       ),
                     ),
-                    const SizedBox(width: 8),
                     Expanded(
                       flex: 1,
                       child: RoomCard(
@@ -48,6 +48,7 @@ class RifugioPage extends StatelessWidget {
                         headline: localization.room_economy_name,
                         personsLine: localization.room_economy_occupancy,
                         description: localization.room_economy_description,
+                        imageScreenPercentage: 0.5,
                       ),
                     ),
                   ],
@@ -64,6 +65,7 @@ class RifugioPage extends StatelessWidget {
                         headline: localization.room_triple_name,
                         personsLine: localization.room_triple_occupancy,
                         description: localization.room_triple_description,
+                        imageScreenPercentage: 0.4,
                       ),
                     ),
                     Expanded(
@@ -74,6 +76,7 @@ class RifugioPage extends StatelessWidget {
                         personsLine: localization.room_triple_alpine_occupancy,
                         description:
                             localization.room_triple_alpine_description,
+                        imageScreenPercentage: 0.4,
                       ),
                     ),
                     Expanded(
@@ -83,6 +86,7 @@ class RifugioPage extends StatelessWidget {
                         headline: localization.room_apartment_name,
                         personsLine: localization.room_apartment_occupancy,
                         description: localization.room_apartment_description,
+                        imageScreenPercentage: 0.4,
                       ),
                     ),
                   ],
