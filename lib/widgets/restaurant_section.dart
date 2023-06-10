@@ -15,7 +15,7 @@ class RestaurantSection extends StatelessWidget {
     return SizedBox(
       height: MediaQuery.of(context).size.height * 0.9,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 32),
+        padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
         child: Row(
           mainAxisSize: MainAxisSize.max,
           children: [

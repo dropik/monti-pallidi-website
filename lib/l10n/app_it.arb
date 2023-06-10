@@ -25,5 +25,12 @@
   "room_apartment_occupancy": "3 - 4 persone",
   "room_apartment_description": "La nostra camera più grande che consiste di due camere doppie communicanti. Perfetta per una famiglia più grande o per una compagnia.",
   "restaurant_title": "Il Ristorante",
-  "restaurant_description": "Nel nostro ristorante della cucina tipica ladina troverai i deiliziosi piatti di questa zona e dolci fatti a casa e con la passione."
+  "restaurant_description": "Nel nostro ristorante della cucina tipica ladina troverai i deiliziosi piatti di questa zona e dolci fatti a casa e con la passione.",
+  "shuttle_title": "Servizio Navetta",
+  "shuttle_description_part_1": "Il nostro rifugio si trova in vicinanza dagli impianti sciistici. Tuttavia ai nostri clienti è offerto il servizio gratuito della navetta, che vi porterà agli impianti di risalita in località ",
+  "shuttle_description_part_2": " oppure ",
+  "shuttle_description_part_3": ". Tutto ciò che ti serve per prenotare una navetta è:",
+  "shuttle_step_1": "Dire al personale la tua intenzione di prendere la navetta.",
+  "shuttle_step_2": "Stabilire gli orari di andata e ritorno.",
+  "shuttle_step_3": "Essere pronto all’ora stabilita con gli sci."
 }

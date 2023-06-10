@@ -25,5 +25,12 @@
   "room_apartment_occupancy": "3 - 4 persons",
   "room_apartment_description": "Our largest room consisting of two interconnecting double rooms. Perfect for a larger family or group.",
   "restaurant_title": "Restaurant",
-  "restaurant_description": "In our restaurant, which specializes in Ladin cuisine, you will find delicious dishes typical of this region, as well as homemade desserts made with passion."
+  "restaurant_description": "In our restaurant, which specializes in Ladin cuisine, you will find delicious dishes typical of this region, as well as homemade desserts made with passion.",
+  "shuttle_title": "Shuttle Service",
+  "shuttle_description_part_1": "The refuge is located near the ski lifts. However, our customers are offered a free shuttle service, which will take you to the ski lifts in the ",
+  "shuttle_description_part_2": " or ",
+  "shuttle_description_part_3": " areas. All you need to book a shuttle is:",
+  "shuttle_step_1": "Let the staff know about your intention to take the shuttle.",
+  "shuttle_step_2": "Arrange the departure and return times.",
+  "shuttle_step_3": "Be ready at the agreed time with your skis."
 }
