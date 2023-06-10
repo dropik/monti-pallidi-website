@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:monti_pallidi_website/widgets/footer.dart';
 import 'package:monti_pallidi_website/widgets/restaurant_section.dart';
 import 'package:monti_pallidi_website/widgets/rooms_section.dart';
 import 'package:monti_pallidi_website/widgets/shuttle_service_section.dart';
@@ -16,6 +17,7 @@ class RifugioPage extends StatelessWidget {
             RoomsSection(),
             RestaurantSection(),
             ShuttleServiceSection(),
+            Footer(),
           ],
         ),
       ],
