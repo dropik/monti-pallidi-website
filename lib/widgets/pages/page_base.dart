@@ -14,8 +14,12 @@ class PageBase extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).size.width <= 1100;
     return Scaffold(
-      appBar: WebsiteAppBar(state: state),
+      appBar: WebsiteAppBar(
+        state: state,
+        isMobile: isMobile,
+      ),
       body: child,
     );
   }
