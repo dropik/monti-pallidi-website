@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:monti_pallidi_website/widgets/utils.dart';
+import 'package:monti_pallidi_website/utils.dart';
 
 class LogoGroup extends StatelessWidget {
   const LogoGroup({super.key});

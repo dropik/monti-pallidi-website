@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:monti_pallidi_website/widgets/constrainted_section.dart';
+import 'package:monti_pallidi_website/widgets/pages/constrainted_section.dart';
 
 class ShuttleServiceSection extends StatelessWidget {
   const ShuttleServiceSection({super.key});

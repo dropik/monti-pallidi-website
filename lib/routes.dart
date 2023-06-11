@@ -1,8 +1,8 @@
 import 'package:go_router/go_router.dart';
-import 'package:monti_pallidi_website/widgets/activities_page.dart';
-import 'package:monti_pallidi_website/widgets/contact_us_page.dart';
-import 'package:monti_pallidi_website/widgets/page_base.dart';
-import 'package:monti_pallidi_website/widgets/rifugio_page.dart';
+import 'package:monti_pallidi_website/widgets/pages/activities/activities_page.dart';
+import 'package:monti_pallidi_website/widgets/pages/contact_us/contact_us_page.dart';
+import 'package:monti_pallidi_website/widgets/pages/page_base.dart';
+import 'package:monti_pallidi_website/widgets/pages/rifugio/rifugio_page.dart';
 
 final routes = GoRouter(
   initialLocation: '/rifugio',

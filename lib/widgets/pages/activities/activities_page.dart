@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:monti_pallidi_website/widgets/footer.dart';
+import 'package:monti_pallidi_website/widgets/pages/footer.dart';
 
 class ActivitiesPage extends StatelessWidget {
   const ActivitiesPage({super.key});

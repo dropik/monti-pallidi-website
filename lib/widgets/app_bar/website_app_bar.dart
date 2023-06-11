@@ -3,10 +3,10 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:go_router/go_router.dart';
 
-import 'package:monti_pallidi_website/widgets/language_select.dart';
-import 'package:monti_pallidi_website/widgets/logo_group.dart';
-import 'package:monti_pallidi_website/widgets/navigation_button.dart';
-import 'package:monti_pallidi_website/widgets/utils.dart';
+import 'package:monti_pallidi_website/widgets/app_bar/language_select.dart';
+import 'package:monti_pallidi_website/widgets/app_bar/logo_group.dart';
+import 'package:monti_pallidi_website/widgets/app_bar/navigation_button.dart';
+import 'package:monti_pallidi_website/utils.dart';
 
 class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
   final GoRouterState state;

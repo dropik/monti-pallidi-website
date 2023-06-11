@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:monti_pallidi_website/widgets/constrainted_section.dart';
-import 'package:monti_pallidi_website/widgets/utils.dart';
+import 'package:monti_pallidi_website/widgets/pages/constrainted_section.dart';
+import 'package:monti_pallidi_website/utils.dart';
 
 class RefsSection extends StatelessWidget {
   const RefsSection({super.key});
