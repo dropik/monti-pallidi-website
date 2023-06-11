@@ -16,7 +16,7 @@ class ShuttleServiceSection extends StatelessWidget {
 
     return ConstraintedSection(
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
+        padding: const EdgeInsets.fromLTRB(16, 32, 32, 112),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
