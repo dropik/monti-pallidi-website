@@ -8,16 +8,12 @@ class BarAnimation extends ReverseAnimation {
             reverseCurve: const Interval(1 / 5, 4 / 5)));
 }
 
-class OffsetAnimation extends CurvedAnimation {
-  OffsetAnimation({required super.parent})
+class ActionsAnimation extends CurvedAnimation {
+  ActionsAnimation({required super.parent})
       : super(
-            curve: const Interval(
-              2 / 5,
-              3 / 5,
-              curve: Curves.easeInOutCubicEmphasized,
-            ),
-            reverseCurve: Interval(4 / 5, 1,
-                curve: Curves.easeInOutCubicEmphasized.flipped));
+          curve: Curves.easeInOutCubicEmphasized,
+          reverseCurve: Curves.easeInOutCubicEmphasized,
+        );
 }
 
 class RailAnimation extends CurvedAnimation {

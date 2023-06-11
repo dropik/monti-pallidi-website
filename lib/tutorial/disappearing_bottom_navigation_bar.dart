@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:monti_pallidi_website/tutorial/animations.dart';
+import 'package:monti_pallidi_website/animations.dart';
 import 'package:monti_pallidi_website/tutorial/destinations.dart';
 import 'package:monti_pallidi_website/tutorial/transitions/bottom_bar_transition.dart';
 

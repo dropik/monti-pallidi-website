@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:monti_pallidi_website/tutorial/animations.dart';
+import 'package:monti_pallidi_website/animations.dart';
 
 class NavRailTransition extends StatefulWidget {
   final Animation<double> animation;
@@ -25,7 +25,7 @@ class _NavRailTransitionState extends State<NavRailTransition> {
   late final Animation<Offset> offsetAnimation = Tween<Offset>(
     begin: ltr ? const Offset(-1, 0) : const Offset(1, 0),
     end: Offset.zero,
-  ).animate(OffsetAnimation(parent: widget.animation));
+  ).animate(ActionsAnimation(parent: widget.animation));
 
   late final Animation<double> widthAnimation = Tween<double>(
     begin: 0,

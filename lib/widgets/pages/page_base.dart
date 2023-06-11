@@ -17,39 +17,65 @@ class PageBase extends StatefulWidget {
   State<StatefulWidget> createState() => _PageBaseState();
 }
 
-class _PageBaseState extends State<PageBase> {
-  bool mobileOpen = false;
+class _PageBaseState extends State<PageBase>
+    with SingleTickerProviderStateMixin {
+  late AnimationController controller;
+
+  @override
+  void initState() {
+    super.initState();
+
+    controller = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      reverseDuration: const Duration(milliseconds: 200),
+      value: 0,
+      vsync: this,
+    );
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  _toggleAnimation() {
+    if (controller.status == AnimationStatus.dismissed ||
+        controller.status == AnimationStatus.reverse) {
+      controller.forward();
+    } else {
+      controller.reverse();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final isMobile = MediaQuery.of(context).size.width <= 1100;
-    return Scaffold(
-      appBar: WebsiteAppBar(
-        state: widget.state,
-        isMobile: isMobile,
-        mobileOpen: mobileOpen,
-        onMobileToggle: () {
-          setState(() {
-            mobileOpen = !mobileOpen;
-          });
-        },
-      ),
-      body: Stack(
-        children: [
-          widget.child,
-          if (isMobile) ...[
-            MobileActions(
-              state: widget.state,
-              mobileOpen: mobileOpen,
-              onActionClick: () {
-                setState(() {
-                  mobileOpen = false;
-                });
-              },
-            ),
-          ],
-        ],
-      ),
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, child) {
+        return Scaffold(
+          appBar: WebsiteAppBar(
+            state: widget.state,
+            isMobile: isMobile,
+            isMobileOpen: controller.status == AnimationStatus.forward ||
+                controller.status == AnimationStatus.completed,
+            onMobileToggle: _toggleAnimation,
+          ),
+          body: Stack(
+            children: [
+              widget.child,
+              if (isMobile) ...[
+                MobileActions(
+                  controller: controller,
+                  state: widget.state,
+                  onActionClick: _toggleAnimation,
+                ),
+              ],
+            ],
+          ),
+        );
+      },
     );
   }
 }

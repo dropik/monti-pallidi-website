@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:monti_pallidi_website/tutorial/animations.dart';
+import 'package:monti_pallidi_website/animations.dart';
 import 'package:monti_pallidi_website/tutorial/models/models.dart';
 import 'package:monti_pallidi_website/tutorial/transitions/list_detail_transition.dart';
 import 'package:monti_pallidi_website/tutorial/animated_floating_action_button.dart';

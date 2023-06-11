@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-import 'package:monti_pallidi_website/tutorial/animations.dart';
+import 'package:monti_pallidi_website/animations.dart';
 
 class ListDetailTransition extends StatefulWidget {
   final Animation<double> animation;
@@ -26,7 +26,7 @@ class _ListDetailTransitionState extends State<ListDetailTransition> {
       SizeAnimation(parent: widget.animation);
   late final Animation<Offset> offsetAnimation =
       Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
-          .animate(OffsetAnimation(parent: sizeAnimation));
+          .animate(ActionsAnimation(parent: sizeAnimation));
   double currentFlexFactor = 0;
 
   @override

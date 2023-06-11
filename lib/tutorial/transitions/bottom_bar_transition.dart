@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:monti_pallidi_website/tutorial/animations.dart';
+import 'package:monti_pallidi_website/animations.dart';
 
 class BottomBarTransition extends StatefulWidget {
   final Animation<double> animation;
@@ -21,7 +21,7 @@ class _BottomBarTransition extends State<BottomBarTransition> {
   late final Animation<Offset> offsetAnimation = Tween<Offset>(
     begin: const Offset(0, 1),
     end: Offset.zero,
-  ).animate(OffsetAnimation(parent: widget.animation));
+  ).animate(ActionsAnimation(parent: widget.animation));
 
   late final Animation<double> heightAnimation = Tween<double>(
     begin: 0,
