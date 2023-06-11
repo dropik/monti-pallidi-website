@@ -36,6 +36,7 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       leadingWidth: 400,
       toolbarHeight: preferredSize.height,
+      surfaceTintColor: mobileOpen ? Colors.transparent : null,
       actions: [
         if (!isMobile) ...[
           const HomeButton(),
