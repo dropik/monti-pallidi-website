@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:go_router/go_router.dart';
 
+import 'package:monti_pallidi_website/widgets/app_bar/activities_button.dart';
+import 'package:monti_pallidi_website/widgets/app_bar/book_now_button.dart';
+import 'package:monti_pallidi_website/widgets/app_bar/contact_us_button.dart';
+import 'package:monti_pallidi_website/widgets/app_bar/home_button.dart';
 import 'package:monti_pallidi_website/widgets/app_bar/language_select.dart';
 import 'package:monti_pallidi_website/widgets/app_bar/logo_group.dart';
-import 'package:monti_pallidi_website/widgets/app_bar/navigation_button.dart';
-import 'package:monti_pallidi_website/utils.dart';
+import 'package:monti_pallidi_website/widgets/app_bar/rifugio_button.dart';
 
 class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
   final GoRouterState state;
@@ -32,53 +34,17 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
       toolbarHeight: preferredSize.height,
       actions: [
         if (!isMobile) ...[
-          TextButton(
-            onPressed: () {
-              goToMain(AppLocalizations.of(context).locale);
-            },
-            style: TextButton.styleFrom(
-              fixedSize: const Size.fromHeight(40),
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-            ),
-            child: Text(AppLocalizations.of(context).appbar_actions_home),
-          ),
+          const HomeButton(),
           const SizedBox(width: 16),
-          NavigationButton(
-            isActive: state.location == '/rifugio',
-            navigation: '/rifugio',
-            child: Text(AppLocalizations.of(context).appbar_actions_rifugio),
-          ),
+          RifugioButton(state: state),
           const SizedBox(width: 16),
-          NavigationButton(
-            isActive: state.location == '/activities',
-            navigation: '/activities',
-            child: Text(AppLocalizations.of(context).appbar_actions_activities),
-          ),
+          ActivitiesButton(state: state),
           const SizedBox(width: 16),
-          NavigationButton(
-            isActive: state.location == '/contactus',
-            navigation: '/contactus',
-            child: Text(AppLocalizations.of(context).appbar_actions_contacts),
-          ),
+          ContactUsButton(state: state),
           const SizedBox(width: 16),
           const LanguageSelect(),
           const SizedBox(width: 32),
-          FilledButton(
-            onPressed: () {
-              goToIperbooking(AppLocalizations.of(context).locale);
-            },
-            style: FilledButton.styleFrom(
-              fixedSize: const Size.fromHeight(40),
-              padding: const EdgeInsets.only(left: 16, right: 24),
-            ),
-            child: Row(
-              children: [
-                const Icon(Icons.bookmark_outline),
-                const SizedBox(width: 12),
-                Text(AppLocalizations.of(context).appbar_actions_book),
-              ],
-            ),
-          ),
+          const BookNowButton(),
           const SizedBox(width: 64),
         ] else ...[
           IconButton(

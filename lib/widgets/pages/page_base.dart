@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:monti_pallidi_website/widgets/app_bar/mobile_actions.dart';
 import 'package:monti_pallidi_website/widgets/app_bar/website_app_bar.dart';
 
 class PageBase extends StatelessWidget {
@@ -20,7 +21,14 @@ class PageBase extends StatelessWidget {
         state: state,
         isMobile: isMobile,
       ),
-      body: child,
+      body: Stack(children: [
+        child,
+        if (isMobile) ...[
+          MobileActions(
+            state: state,
+          ),
+        ]
+      ]),
     );
   }
 }
