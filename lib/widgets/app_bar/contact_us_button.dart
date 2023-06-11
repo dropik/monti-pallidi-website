@@ -5,10 +5,12 @@ import 'package:monti_pallidi_website/widgets/app_bar/navigation_button.dart';
 
 class ContactUsButton extends StatelessWidget {
   final GoRouterState state;
+  final Function()? onNavigationClick;
 
   const ContactUsButton({
     super.key,
     required this.state,
+    this.onNavigationClick,
   });
 
   @override
@@ -16,6 +18,7 @@ class ContactUsButton extends StatelessWidget {
     return NavigationButton(
       isActive: state.location == '/contactus',
       navigation: '/contactus',
+      onNavigationClick: onNavigationClick,
       child: Text(AppLocalizations.of(context).appbar_actions_contacts),
     );
   }

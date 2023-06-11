@@ -5,10 +5,12 @@ import 'package:monti_pallidi_website/widgets/app_bar/navigation_button.dart';
 
 class ActivitiesButton extends StatelessWidget {
   final GoRouterState state;
+  final Function()? onNavigationClick;
 
   const ActivitiesButton({
     super.key,
     required this.state,
+    this.onNavigationClick,
   });
 
   @override
@@ -16,6 +18,7 @@ class ActivitiesButton extends StatelessWidget {
     return NavigationButton(
       isActive: state.location == '/activities',
       navigation: '/activities',
+      onNavigationClick: onNavigationClick,
       child: Text(AppLocalizations.of(context).appbar_actions_activities),
     );
   }

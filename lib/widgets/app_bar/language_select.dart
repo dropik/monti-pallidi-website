@@ -3,7 +3,12 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:monti_pallidi_website/main.dart';
 
 class LanguageSelect extends StatelessWidget {
-  const LanguageSelect({super.key});
+  final Function()? onSelected;
+
+  const LanguageSelect({
+    super.key,
+    this.onSelected,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -70,6 +75,7 @@ class LanguageSelect extends StatelessWidget {
       ),
       onSelected: (_Language? language) {
         GlobalStateProvider.of(context).setLocale(language?.code);
+        onSelected?.call();
       },
     );
   }

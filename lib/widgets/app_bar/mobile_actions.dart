@@ -11,10 +11,14 @@ import 'package:monti_pallidi_website/widgets/app_bar/rifugio_button.dart';
 
 class MobileActions extends StatelessWidget {
   final GoRouterState state;
+  final bool mobileOpen;
+  final Function()? onActionClick;
 
   const MobileActions({
     super.key,
     required this.state,
+    required this.mobileOpen,
+    this.onActionClick,
   });
 
   @override
@@ -22,8 +26,8 @@ class MobileActions extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     return Positioned(
       top: 0,
-      left: 0,
-      right: 0,
+      left: mobileOpen ? 0 : -MediaQuery.of(context).size.width,
+      right: mobileOpen ? 0 : MediaQuery.of(context).size.width,
       height: MediaQuery.of(context).size.height - 93,
       child: DecoratedBox(
         decoration: BoxDecoration(color: colorScheme.surface),
@@ -37,13 +41,22 @@ class MobileActions extends StatelessWidget {
                 children: [
                   const HomeButton(),
                   const SizedBox(height: 16),
-                  RifugioButton(state: state),
+                  RifugioButton(
+                    state: state,
+                    onNavigationClick: onActionClick,
+                  ),
                   const SizedBox(height: 16),
-                  ActivitiesButton(state: state),
+                  ActivitiesButton(
+                    state: state,
+                    onNavigationClick: onActionClick,
+                  ),
                   const SizedBox(height: 16),
-                  ContactUsButton(state: state),
+                  ContactUsButton(
+                    state: state,
+                    onNavigationClick: onActionClick,
+                  ),
                   const SizedBox(height: 16),
-                  const LanguageSelect(),
+                  LanguageSelect(onSelected: onActionClick),
                   const SizedBox(height: 16),
                   const BookNowButton(),
                 ],

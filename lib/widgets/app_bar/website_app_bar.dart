@@ -13,10 +13,14 @@ import 'package:monti_pallidi_website/widgets/app_bar/rifugio_button.dart';
 class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
   final GoRouterState state;
   final bool isMobile;
+  final bool mobileOpen;
+  final Function() onMobileToggle;
 
   const WebsiteAppBar({
     super.key,
     required this.state,
+    required this.mobileOpen,
+    required this.onMobileToggle,
     this.isMobile = false,
   });
 
@@ -48,8 +52,10 @@ class WebsiteAppBar extends StatelessWidget implements PreferredSizeWidget {
           const SizedBox(width: 64),
         ] else ...[
           IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.menu_outlined),
+            onPressed: onMobileToggle,
+            icon: mobileOpen
+                ? const Icon(Icons.close_outlined)
+                : const Icon(Icons.menu_outlined),
           ),
           const SizedBox(width: 16),
         ]
