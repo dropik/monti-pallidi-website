@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 class ConstraintedSection extends StatelessWidget {
   final Widget child;
+  final bool isMobile;
 
   const ConstraintedSection({
     super.key,
     required this.child,
+    this.isMobile = false,
   });
 
   @override
@@ -16,7 +18,9 @@ class ConstraintedSection extends StatelessWidget {
             ? MediaQuery.of(context).size.width
             : 2500,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+          padding: !isMobile
+              ? const EdgeInsets.symmetric(horizontal: 32, vertical: 12)
+              : const EdgeInsets.all(12),
           child: child,
         ),
       ),

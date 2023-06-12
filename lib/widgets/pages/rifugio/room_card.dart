@@ -1,6 +1,9 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:monti_pallidi_website/utils.dart';
+import 'package:monti_pallidi_website/widgets/pages/rifugio/adaptive_card_text.dart';
 
 class RoomCard extends StatelessWidget {
   final String imagePath;
@@ -9,6 +12,7 @@ class RoomCard extends StatelessWidget {
   final String personsLine;
   final String description;
   final double imageScreenPercentage;
+  final bool isMobile;
 
   const RoomCard({
     super.key,
@@ -18,6 +22,7 @@ class RoomCard extends StatelessWidget {
     required this.description,
     required this.imageScreenPercentage,
     this.onImageText,
+    this.isMobile = false,
   });
 
   @override
@@ -26,8 +31,9 @@ class RoomCard extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final textTheme =
         theme.textTheme.apply(displayColor: colorScheme.onSurface);
-    final imageHeight =
-        MediaQuery.of(context).size.height * imageScreenPercentage;
+    final imageHeight = min(MediaQuery.of(context).size.height,
+            MediaQuery.of(context).size.width) *
+        imageScreenPercentage;
 
     return Card(
       elevation: 0,
@@ -73,7 +79,8 @@ class RoomCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Expanded(
+            AdaptiveCardText(
+              isMobile: isMobile,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.end,
