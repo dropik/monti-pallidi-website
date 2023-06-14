@@ -16,7 +16,6 @@ class RoomsSection extends StatelessWidget {
     final isMobile = MediaQuery.of(context).size.width <= 1100;
 
     return ConstraintedSection(
-      isMobile: isMobile,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Column(
@@ -32,7 +31,6 @@ class RoomsSection extends StatelessWidget {
               ),
             ),
             AdaptiveRow(
-              isMobile: isMobile,
               children: [
                 Expanded(
                   flex: 2,
@@ -43,7 +41,6 @@ class RoomsSection extends StatelessWidget {
                     personsLine: localization.room_double_occupancy,
                     description: localization.room_double_description,
                     imageScreenPercentage: !isMobile ? 0.5 : 0.6,
-                    isMobile: isMobile,
                   ),
                 ),
                 Expanded(
@@ -54,13 +51,11 @@ class RoomsSection extends StatelessWidget {
                     personsLine: localization.room_economy_occupancy,
                     description: localization.room_economy_description,
                     imageScreenPercentage: !isMobile ? 0.5 : 0.6,
-                    isMobile: isMobile,
                   ),
                 ),
               ],
             ),
             AdaptiveRow(
-              isMobile: isMobile,
               children: [
                 Expanded(
                   flex: 1,
@@ -70,7 +65,6 @@ class RoomsSection extends StatelessWidget {
                     personsLine: localization.room_triple_occupancy,
                     description: localization.room_triple_description,
                     imageScreenPercentage: !isMobile ? 0.4 : 0.6,
-                    isMobile: isMobile,
                   ),
                 ),
                 Expanded(
@@ -81,7 +75,6 @@ class RoomsSection extends StatelessWidget {
                     personsLine: localization.room_triple_alpine_occupancy,
                     description: localization.room_triple_alpine_description,
                     imageScreenPercentage: !isMobile ? 0.4 : 0.6,
-                    isMobile: isMobile,
                   ),
                 ),
                 Expanded(
@@ -92,7 +85,6 @@ class RoomsSection extends StatelessWidget {
                     personsLine: localization.room_apartment_occupancy,
                     description: localization.room_apartment_description,
                     imageScreenPercentage: !isMobile ? 0.4 : 0.6,
-                    isMobile: isMobile,
                   ),
                 ),
               ],

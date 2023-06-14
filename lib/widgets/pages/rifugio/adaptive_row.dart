@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:monti_pallidi_website/media_query_helper.dart';
 
 class AdaptiveRow extends StatelessWidget {
   final List<Widget> children;
-  final bool isMobile;
 
   const AdaptiveRow({
     super.key,
     required this.children,
-    required this.isMobile,
   });
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).isMobile;
+
     if (!isMobile) {
       return IntrinsicHeight(
         child: Row(

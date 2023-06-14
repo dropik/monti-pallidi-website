@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:monti_pallidi_website/media_query_helper.dart';
 
 class AdaptiveCardText extends StatelessWidget {
-  final bool isMobile;
   final Widget child;
 
   const AdaptiveCardText({
     super.key,
-    required this.isMobile,
     required this.child,
   });
 
   @override
   Widget build(BuildContext context) {
-    if (!isMobile) {
+    if (!MediaQuery.of(context).isMobile) {
       return Expanded(child: child);
     } else {
       return child;

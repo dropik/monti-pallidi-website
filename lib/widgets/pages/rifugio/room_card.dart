@@ -12,7 +12,6 @@ class RoomCard extends StatelessWidget {
   final String personsLine;
   final String description;
   final double imageScreenPercentage;
-  final bool isMobile;
 
   const RoomCard({
     super.key,
@@ -22,7 +21,6 @@ class RoomCard extends StatelessWidget {
     required this.description,
     required this.imageScreenPercentage,
     this.onImageText,
-    this.isMobile = false,
   });
 
   @override
@@ -31,8 +29,8 @@ class RoomCard extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final textTheme =
         theme.textTheme.apply(displayColor: colorScheme.onSurface);
-    final imageHeight = min(MediaQuery.of(context).size.height,
-            MediaQuery.of(context).size.width) *
+    final mediaQuery = MediaQuery.of(context);
+    final imageHeight = min(mediaQuery.size.height, mediaQuery.size.width) *
         imageScreenPercentage;
 
     return Card(
@@ -80,7 +78,6 @@ class RoomCard extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             AdaptiveCardText(
-              isMobile: isMobile,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.end,

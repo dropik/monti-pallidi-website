@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:monti_pallidi_website/media_query_helper.dart';
 import 'package:monti_pallidi_website/widgets/app_bar/mobile_actions.dart';
 import 'package:monti_pallidi_website/widgets/app_bar/website_app_bar.dart';
 
@@ -50,7 +51,7 @@ class _PageBaseState extends State<PageBase>
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width <= 1100;
+    final isMobile = MediaQuery.of(context).isMobile;
     return AnimatedBuilder(
       animation: controller,
       builder: (context, child) {
