@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:monti_pallidi_website/widgets/pages/constrainted_section.dart';
@@ -13,12 +15,13 @@ class ShuttleServiceSection extends StatelessWidget {
       bodyColor: theme.colorScheme.onSurface,
     );
     final localization = AppLocalizations.of(context);
+    final mediaQuery = MediaQuery.of(context);
 
     return ConstraintedSection(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 32, 32, 112),
+        padding: const EdgeInsets.fromLTRB(0, 32, 0, 112),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
@@ -28,9 +31,14 @@ class ShuttleServiceSection extends StatelessWidget {
               ),
             ),
             Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.max,
               children: [
                 Container(
-                  width: 657,
+                  width: min(
+                    657,
+                    mediaQuery.size.width * 0.4,
+                  ),
                   height: 388,
                   clipBehavior: Clip.antiAlias,
                   decoration: const BoxDecoration(
@@ -44,10 +52,10 @@ class ShuttleServiceSection extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 64),
-                Expanded(
-                  child: FractionallySizedBox(
-                    alignment: Alignment.centerLeft,
-                    widthFactor: 0.65,
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                      maxWidth: min(430, mediaQuery.size.width * 0.4)),
+                  child: SizedBox(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
