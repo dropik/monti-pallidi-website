@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:monti_pallidi_website/media_query_helper.dart';
 import 'package:monti_pallidi_website/widgets/pages/constrainted_section.dart';
 
 class ShuttleServiceSection extends StatelessWidget {
@@ -19,26 +20,30 @@ class ShuttleServiceSection extends StatelessWidget {
 
     return ConstraintedSection(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(0, 32, 0, 112),
+        padding: !mediaQuery.isMobile
+            ? const EdgeInsets.fromLTRB(0, 32, 0, 112)
+            : const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+              padding: !mediaQuery.isMobile
+                  ? const EdgeInsets.fromLTRB(16, 0, 16, 48)
+                  : const EdgeInsets.only(bottom: 32),
               child: Text(
                 localization.shuttle_title,
                 style: textTheme.displayMedium,
               ),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.max,
+            AdaptiveShuttleRow(
               children: [
                 Container(
-                  width: min(
-                    657,
-                    mediaQuery.size.width * 0.4,
-                  ),
+                  width: !mediaQuery.isMobile
+                      ? min(
+                          657,
+                          mediaQuery.size.width * 0.4,
+                        )
+                      : double.infinity,
                   height: 388,
                   clipBehavior: Clip.antiAlias,
                   decoration: const BoxDecoration(
@@ -51,10 +56,12 @@ class ShuttleServiceSection extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
                 ),
-                const SizedBox(width: 64),
+                const SizedBox(width: 64, height: 16),
                 ConstrainedBox(
                   constraints: BoxConstraints(
-                      maxWidth: min(430, mediaQuery.size.width * 0.4)),
+                      maxWidth: !mediaQuery.isMobile
+                          ? min(430, mediaQuery.size.width * 0.4)
+                          : double.infinity),
                   child: SizedBox(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,13 +120,14 @@ class ShuttleServiceSection extends StatelessWidget {
                                 Icons.circle,
                                 size: 6,
                               ),
-                              title: Row(
+                              title: AdaptiveShuttleRow(
+                                rowAlignment: MainAxisAlignment.start,
                                 children: [
                                   Text(
                                     localization.shuttle_step_3,
                                     style: textTheme.titleMedium,
                                   ),
-                                  const SizedBox(width: 4),
+                                  const SizedBox(width: 4, height: 4),
                                   Image.asset(
                                     'icons/ski.png',
                                     width: 24,
@@ -140,5 +148,33 @@ class ShuttleServiceSection extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class AdaptiveShuttleRow extends StatelessWidget {
+  final List<Widget> children;
+  final MainAxisAlignment rowAlignment;
+
+  const AdaptiveShuttleRow({
+    super.key,
+    required this.children,
+    this.rowAlignment = MainAxisAlignment.center,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).isMobile;
+    if (!isMobile) {
+      return Row(
+        mainAxisAlignment: rowAlignment,
+        mainAxisSize: MainAxisSize.max,
+        children: children,
+      );
+    } else {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: children,
+      );
+    }
   }
 }

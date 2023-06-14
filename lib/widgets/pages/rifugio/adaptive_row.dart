@@ -3,10 +3,12 @@ import 'package:monti_pallidi_website/media_query_helper.dart';
 
 class AdaptiveRow extends StatelessWidget {
   final List<Widget> children;
+  final MainAxisAlignment rowAlignment;
 
   const AdaptiveRow({
     super.key,
     required this.children,
+    this.rowAlignment = MainAxisAlignment.start,
   });
 
   @override
@@ -17,6 +19,7 @@ class AdaptiveRow extends StatelessWidget {
       return IntrinsicHeight(
         child: Row(
           mainAxisSize: MainAxisSize.max,
+          mainAxisAlignment: rowAlignment,
           children: children,
         ),
       );
