@@ -1,13 +1,14 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/gestures.dart';
 
-class SmoothScrol extends StatelessWidget {
+class SmoothScroll extends StatelessWidget {
   final ScrollPhysics mobilePhysics;
   final int durationMS;
   final Function(BuildContext, ScrollController, ScrollPhysics) builder;
 
-  const SmoothScrol({
+  const SmoothScroll({
     super.key,
     this.mobilePhysics = _kMobilePhysics,
     this.durationMS = 150,
@@ -39,6 +40,7 @@ class _ScrollState with ChangeNotifier {
   final ScrollController controller = ScrollController();
   ScrollPhysics physics = _kDesktopPhysics;
   double futurePosition = 0;
+  double prevDY = 0;
 
   final ScrollPhysics mobilePhysics;
   final int durationMS;
@@ -53,23 +55,24 @@ class _ScrollState with ChangeNotifier {
       return;
     }
     if (event is PointerScrollEvent) {
-      // Return if limit is reached in either direction.
-      if (controller.position.atEdge) {
-        final dy = event.scrollDelta.dy;
-        // Return if bounds exceeded.
-        if (controller.position.pixels == 0) {
-          if (dy < 0) return;
-        } else {
-          if (dy > 0) return;
-        }
+      if ((event.scrollDelta.dy - prevDY).abs() < 70) {
+        futurePosition += event.scrollDelta.dy;
+        controller.jumpTo(futurePosition);
+        prevDY = event.scrollDelta.dy;
+      } else {
+        futurePosition += event.scrollDelta.dy * 1.5;
+        controller.animateTo(
+          futurePosition,
+          duration: Duration(milliseconds: durationMS),
+          curve: Curves.easeOut,
+        );
+        prevDY = 0;
       }
-      futurePosition += event.scrollDelta.dy * 1.5;
 
-      controller.animateTo(
-        futurePosition,
-        duration: Duration(milliseconds: durationMS),
-        curve: Curves.easeOut,
-      );
+      futurePosition = clampDouble(
+          futurePosition,
+          controller.position.minScrollExtent,
+          controller.position.maxScrollExtent);
     }
   }
 

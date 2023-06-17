@@ -10,7 +10,7 @@ class RifugioPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SmoothScrol(
+    return SmoothScroll(
       builder: (context, controller, physics) {
         return ListView(
           controller: controller,
