@@ -39,7 +39,6 @@ const _kDesktopPhysics = NeverScrollableScrollPhysics();
 class _ScrollState with ChangeNotifier {
   final ScrollController controller = ScrollController();
   ScrollPhysics physics = _kDesktopPhysics;
-  double futurePosition = 0;
   double prevDY = 0;
 
   final ScrollPhysics mobilePhysics;
@@ -56,11 +55,20 @@ class _ScrollState with ChangeNotifier {
     }
     if (event is PointerScrollEvent) {
       if ((event.scrollDelta.dy - prevDY).abs() < 70) {
-        futurePosition += event.scrollDelta.dy;
+        var futurePosition = controller.position.pixels + event.scrollDelta.dy;
+        futurePosition = clampDouble(
+            futurePosition,
+            controller.position.minScrollExtent,
+            controller.position.maxScrollExtent);
         controller.jumpTo(futurePosition);
         prevDY = event.scrollDelta.dy;
       } else {
-        futurePosition += event.scrollDelta.dy * 1.5;
+        var futurePosition =
+            controller.position.pixels + event.scrollDelta.dy * 1.5;
+        futurePosition = clampDouble(
+            futurePosition,
+            controller.position.minScrollExtent,
+            controller.position.maxScrollExtent);
         controller.animateTo(
           futurePosition,
           duration: Duration(milliseconds: durationMS),
@@ -68,11 +76,6 @@ class _ScrollState with ChangeNotifier {
         );
         prevDY = 0;
       }
-
-      futurePosition = clampDouble(
-          futurePosition,
-          controller.position.minScrollExtent,
-          controller.position.maxScrollExtent);
     }
   }
 
