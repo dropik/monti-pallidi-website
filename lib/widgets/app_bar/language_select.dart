@@ -97,7 +97,7 @@ class LanguageSelect extends StatelessWidget {
 enum _Language {
   italian('it', 'Italiano'),
   german('de', 'Deutsch'),
-  english('gb', 'English'),
+  english('en', 'English'),
   russian('ru', 'Русский');
 
   final String code;

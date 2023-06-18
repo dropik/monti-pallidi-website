@@ -1665,6 +1665,15 @@
       </section>
     </footer>
     <script>
+      window.onload = function() {
+        var currentLocale = localStorage.getItem("locale");
+        if (currentLocale) {
+          window.location.replace(window.location.href.replace("/en", `/${currentLocale}`));
+        } else {
+          localStorage.setItem("locale", "en");
+        }
+      }
+
       window.addEventListener("DOMContentLoaded", () => {
         init();
       });
