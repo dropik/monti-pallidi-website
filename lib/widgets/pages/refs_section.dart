@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:monti_pallidi_website/media_query_helper.dart';
 import 'package:monti_pallidi_website/widgets/pages/constrainted_section.dart';
 import 'package:monti_pallidi_website/utils.dart';
 
@@ -19,10 +20,10 @@ class RefsSection extends StatelessWidget {
         child: ConstraintedSection(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: _AdaptiveRow(
+              rowMainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
+                _AdaptiveRow(
                   children: [
                     IconButton(
                       onPressed: () {
@@ -39,7 +40,7 @@ class RefsSection extends StatelessWidget {
                         height: 80,
                       ),
                     ),
-                    const SizedBox(width: 64),
+                    const SizedBox(width: 64, height: 32),
                     IconButton(
                       onPressed: () {
                         goToExternal('https://www.visittrentino.info/');
@@ -55,7 +56,7 @@ class RefsSection extends StatelessWidget {
                         height: 40,
                       ),
                     ),
-                    const SizedBox(width: 64),
+                    const SizedBox(width: 64, height: 32),
                     IconButton(
                       onPressed: () {
                         goToExternal('https://www.dolomitisuperski.com/');
@@ -73,6 +74,7 @@ class RefsSection extends StatelessWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: 64),
                 IconButton(
                   onPressed: () {
                     goToExternal(
@@ -89,5 +91,32 @@ class RefsSection extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _AdaptiveRow extends StatelessWidget {
+  final MainAxisAlignment rowMainAxisAlignment;
+  final List<Widget> children;
+
+  const _AdaptiveRow({
+    this.rowMainAxisAlignment = MainAxisAlignment.start,
+    required this.children,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).isMobile;
+
+    if (!isMobile) {
+      return Row(
+        mainAxisAlignment: rowMainAxisAlignment,
+        children: children,
+      );
+    } else {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: children,
+      );
+    }
   }
 }
