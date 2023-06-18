@@ -12,7 +12,9 @@
                 "-d",
                 "chrome",
                 "--web-renderer",
-                "canvaskit"
+                "canvaskit",
+                "--web-port",
+                "8686"
             ]
         },
         {

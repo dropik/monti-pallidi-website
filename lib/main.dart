@@ -1,3 +1,5 @@
+import 'dart:html';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
@@ -41,9 +43,21 @@ class _MainAppState extends State<MainApp> {
 
   _setLocale(String? localeCode) {
     setState(() {
-      if (localeCode == null) return;
-      currentLocale = Locale(localeCode);
+      if (localeCode == null) {
+        window.localStorage.remove('locale');
+      } else {
+        currentLocale = Locale(localeCode);
+        window.localStorage['locale'] = localeCode;
+      }
     });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final storageLocale = window.localStorage['locale'];
+    if (storageLocale == null) return;
+    currentLocale = Locale(storageLocale);
   }
 
   @override
