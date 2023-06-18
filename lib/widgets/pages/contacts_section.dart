@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:monti_pallidi_website/media_query_helper.dart';
 import 'package:monti_pallidi_website/widgets/pages/constrainted_section.dart';
 import 'package:monti_pallidi_website/utils.dart';
 
@@ -15,6 +16,7 @@ class ContactsSection extends StatelessWidget {
       bodyColor: colorScheme.onSurfaceVariant,
     );
     final localization = AppLocalizations.of(context);
+    final isMobile = MediaQuery.of(context).isMobile;
 
     return SizedBox(
       width: double.infinity,
@@ -26,7 +28,9 @@ class ContactsSection extends StatelessWidget {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 32),
+                padding: !isMobile
+                    ? const EdgeInsets.symmetric(vertical: 32)
+                    : const EdgeInsets.fromLTRB(0, 32, 0, 16),
                 child: Text(
                   localization.footer_contacts_title,
                   style: textTheme.headlineLarge,
@@ -35,14 +39,15 @@ class ContactsSection extends StatelessWidget {
               const SizedBox(height: 8),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                child: _AdaptiveRow(
+                  mobileBottomPadding: 16,
                   children: [
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 64),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
+                        padding: !isMobile
+                            ? const EdgeInsets.symmetric(horizontal: 64)
+                            : const EdgeInsets.symmetric(horizontal: 16),
+                        child: _AdaptiveRow(
                           children: [
                             TextButton(
                               onPressed: () {
@@ -65,7 +70,7 @@ class ContactsSection extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            const SizedBox(width: 16),
+                            const SizedBox(width: 16, height: 8),
                             TextButton(
                               onPressed: () {
                                 call();
@@ -88,18 +93,23 @@ class ContactsSection extends StatelessWidget {
                         ),
                       ),
                     ),
+                    const SizedBox(height: 16),
                     Image.asset(
                       'images/logo_dark.png',
-                      width: 74,
-                      height: 60,
+                      width: !isMobile ? 74 : 173,
+                      height: !isMobile ? 60 : 140,
                       fit: BoxFit.cover,
                     ),
+                    const SizedBox(height: 16),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 64),
+                        padding: !isMobile
+                            ? const EdgeInsets.symmetric(horizontal: 64)
+                            : const EdgeInsets.symmetric(horizontal: 16),
                         child: SelectableText(
                           localization.address,
                           style: textTheme.labelLarge,
+                          textAlign: TextAlign.center,
                         ),
                       ),
                     ),
@@ -111,5 +121,41 @@ class ContactsSection extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _AdaptiveRow extends StatelessWidget {
+  final List<Widget> children;
+  final double mobileBottomPadding;
+
+  const _AdaptiveRow({
+    required this.children,
+    this.mobileBottomPadding = 0,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).isMobile;
+
+    if (!isMobile) {
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: children,
+      );
+    } else {
+      return Padding(
+        padding: EdgeInsets.only(bottom: mobileBottomPadding),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: children
+              .map((e) => Row(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [e],
+                  ))
+              .toList(),
+        ),
+      );
+    }
   }
 }
