@@ -51,7 +51,6 @@ class LanguageSelect extends StatelessWidget {
             ),
           ],
         ),
-        enabled: language == _Language.english || language == _Language.italian,
       ));
     }
 
