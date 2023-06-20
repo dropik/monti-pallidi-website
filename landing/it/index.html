@@ -1668,7 +1668,7 @@
     <script>
       window.onload = function() {
         var currentLocale = localStorage.getItem("locale");
-        if (currentLocale) {
+        if (currentLocale && currentLocale !== "it") {
           window.location.replace(window.location.href.replace("/it", `/${currentLocale}`));
         } else {
           localStorage.setItem("locale", "it");
