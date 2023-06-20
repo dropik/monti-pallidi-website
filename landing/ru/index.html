@@ -1331,7 +1331,7 @@
             <div class="languages-menu">
               <ul>
                 <li>
-                  <a href="../it/" class="button">
+                  <a href="../it/" class="button" data-locale="it">
                     <div class="state-layer">
                       <img
                         src="../images/italy.png"
@@ -1344,7 +1344,7 @@
                   </a>
                 </li>
                 <li>
-                  <a href="../de/" class="button">
+                  <a href="../de/" class="button" data-locale="de">
                     <div class="state-layer">
                       <img
                         src="../images/germany.png"
@@ -1357,7 +1357,7 @@
                   </a>
                 </li>
                 <li>
-                  <a href="../en/" class="button">
+                  <a href="../en/" class="button" data-locale="en">
                     <div class="state-layer">
                       <img
                         src="../images/uk.png"
@@ -1977,6 +1977,16 @@
         const backdrop = document.querySelector(".backdrop");
         backdrop.addEventListener("click", (_) => {
           languagesMenuState.update(false);
+        });
+
+        const languageSelectButtons = document.querySelectorAll(".languages-menu .button");
+        languageSelectButtons.forEach((button) => {
+          if (button.dataset === undefined || button.dataset.locale === undefined) {
+            return;
+          }
+          button.addEventListener("click", (_) => {
+            localStorage.setItem("locale", button.dataset.locale);
+          });
         });
       }
 
