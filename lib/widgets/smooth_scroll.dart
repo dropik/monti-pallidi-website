@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -40,6 +42,8 @@ class _ScrollState with ChangeNotifier {
   final ScrollController controller = ScrollController();
   ScrollPhysics physics = _kDesktopPhysics;
   double prevDY = 0;
+  double futurePosition = 0;
+  Timer? timer;
 
   final ScrollPhysics mobilePhysics;
   final int durationMS;
@@ -54,8 +58,11 @@ class _ScrollState with ChangeNotifier {
       return;
     }
     if (event is PointerScrollEvent) {
+      if (timer != null) {
+        timer!.cancel();
+      }
       if ((event.scrollDelta.dy - prevDY).abs() < 70) {
-        var futurePosition = controller.position.pixels + event.scrollDelta.dy;
+        futurePosition = controller.position.pixels + event.scrollDelta.dy;
         futurePosition = clampDouble(
             futurePosition,
             controller.position.minScrollExtent,
@@ -63,8 +70,7 @@ class _ScrollState with ChangeNotifier {
         controller.jumpTo(futurePosition);
         prevDY = event.scrollDelta.dy;
       } else {
-        var futurePosition =
-            controller.position.pixels + event.scrollDelta.dy * 1.5;
+        futurePosition += event.scrollDelta.dy * 1.5;
         futurePosition = clampDouble(
             futurePosition,
             controller.position.minScrollExtent,
@@ -72,10 +78,14 @@ class _ScrollState with ChangeNotifier {
         controller.animateTo(
           futurePosition,
           duration: Duration(milliseconds: durationMS),
-          curve: Curves.easeOut,
+          curve: Curves.easeOutSine,
         );
         prevDY = 0;
       }
+
+      timer = Timer(const Duration(milliseconds: 100), () {
+        futurePosition = controller.position.pixels;
+      });
     }
   }
 
