@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:monti_pallidi_website/media_query_helper.dart';
 import 'package:monti_pallidi_website/widgets/pages/constrainted_section.dart';
-import 'package:monti_pallidi_website/widgets/pages/rifugio/adaptive_row.dart';
 import 'package:monti_pallidi_website/widgets/pages/rifugio/room_card.dart';
 
 class RoomsSection extends StatelessWidget {
@@ -30,7 +30,7 @@ class RoomsSection extends StatelessWidget {
                 style: textTheme.displayMedium,
               ),
             ),
-            AdaptiveRow(
+            _AdaptiveRoomsRow(
               children: [
                 Expanded(
                   flex: 2,
@@ -55,7 +55,7 @@ class RoomsSection extends StatelessWidget {
                 ),
               ],
             ),
-            AdaptiveRow(
+            _AdaptiveRoomsRow(
               children: [
                 Expanded(
                   flex: 1,
@@ -93,5 +93,38 @@ class RoomsSection extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _AdaptiveRoomsRow extends StatelessWidget {
+  final List<Widget> children;
+
+  const _AdaptiveRoomsRow({
+    required this.children,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).isMobile;
+
+    if (!isMobile) {
+      return IntrinsicHeight(
+        child: Row(
+          mainAxisSize: MainAxisSize.max,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: children,
+        ),
+      );
+    } else {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: children
+            .map((e) => Row(
+                  mainAxisSize: MainAxisSize.max,
+                  children: [e],
+                ))
+            .toList(),
+      );
+    }
   }
 }

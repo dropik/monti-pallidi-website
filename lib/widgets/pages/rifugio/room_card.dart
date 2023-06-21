@@ -2,8 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:monti_pallidi_website/media_query_helper.dart';
 import 'package:monti_pallidi_website/utils.dart';
-import 'package:monti_pallidi_website/widgets/pages/rifugio/adaptive_card_text.dart';
 
 class RoomCard extends StatelessWidget {
   final String imagePath;
@@ -77,7 +77,7 @@ class RoomCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            AdaptiveCardText(
+            _AdaptiveRoomCardText(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -115,5 +115,22 @@ class RoomCard extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _AdaptiveRoomCardText extends StatelessWidget {
+  final Widget child;
+
+  const _AdaptiveRoomCardText({
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    if (!MediaQuery.of(context).isMobile) {
+      return Expanded(child: child);
+    } else {
+      return child;
+    }
   }
 }

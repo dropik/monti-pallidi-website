@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:monti_pallidi_website/media_query_helper.dart';
 import 'package:monti_pallidi_website/widgets/pages/constrainted_section.dart';
-import 'package:monti_pallidi_website/widgets/pages/rifugio/adaptive_gallery.dart';
 
 class RestaurantSection extends StatelessWidget {
   const RestaurantSection({super.key});
@@ -23,7 +22,7 @@ class RestaurantSection extends StatelessWidget {
         height: min(mediaQuery.size.height, mediaQuery.size.width) * 0.9,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
-          child: AdaptiveGallery(
+          child: _AdaptiveRestaurantGallery(
             child1: SizedBox(
               width: !mediaQuery.isMobile
                   ? double.infinity
@@ -117,5 +116,61 @@ class RestaurantSection extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _AdaptiveRestaurantGallery extends StatelessWidget {
+  final Widget child1;
+  final Widget child2;
+  final Widget child3;
+
+  const _AdaptiveRestaurantGallery({
+    required this.child1,
+    required this.child2,
+    required this.child3,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).isMobile;
+    if (!isMobile) {
+      return Row(
+        mainAxisSize: MainAxisSize.max,
+        children: [
+          Expanded(
+            flex: 2,
+            child: child1,
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            flex: 1,
+            child: Column(
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: child2,
+                ),
+                const SizedBox(height: 8),
+                Expanded(
+                  flex: 1,
+                  child: child3,
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    } else {
+      return ListView(
+        scrollDirection: Axis.horizontal,
+        children: [
+          child1,
+          const SizedBox(width: 8),
+          child2,
+          const SizedBox(width: 8),
+          child3,
+        ],
+      );
+    }
   }
 }
