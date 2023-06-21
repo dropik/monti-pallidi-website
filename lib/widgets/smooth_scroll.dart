@@ -43,6 +43,7 @@ class _ScrollState with ChangeNotifier {
   ScrollPhysics physics = _kDesktopPhysics;
   double prevDY = 0;
   double futurePosition = 0;
+  bool syncWithControllerPosition = true;
   Timer? timer;
 
   final ScrollPhysics mobilePhysics;
@@ -61,8 +62,15 @@ class _ScrollState with ChangeNotifier {
       if (timer != null) {
         timer!.cancel();
       }
+
       if ((event.scrollDelta.dy - prevDY).abs() < 70) {
-        futurePosition = controller.position.pixels + event.scrollDelta.dy;
+        final dy = event.scrollDelta.dy;
+        if (syncWithControllerPosition) {
+          futurePosition = controller.position.pixels + dy;
+          syncWithControllerPosition = false;
+        } else {
+          futurePosition += dy;
+        }
         futurePosition = clampDouble(
             futurePosition,
             controller.position.minScrollExtent,
@@ -70,7 +78,13 @@ class _ScrollState with ChangeNotifier {
         controller.jumpTo(futurePosition);
         prevDY = event.scrollDelta.dy;
       } else {
-        futurePosition += event.scrollDelta.dy * 1.5;
+        final dy = event.scrollDelta.dy * 1.5;
+        if (syncWithControllerPosition) {
+          futurePosition = controller.position.pixels + dy;
+          syncWithControllerPosition = false;
+        } else {
+          futurePosition += dy;
+        }
         futurePosition = clampDouble(
             futurePosition,
             controller.position.minScrollExtent,
@@ -84,7 +98,7 @@ class _ScrollState with ChangeNotifier {
       }
 
       timer = Timer(const Duration(milliseconds: 100), () {
-        futurePosition = controller.position.pixels;
+        syncWithControllerPosition = true;
       });
     }
   }
