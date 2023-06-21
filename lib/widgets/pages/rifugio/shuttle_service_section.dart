@@ -35,7 +35,7 @@ class ShuttleServiceSection extends StatelessWidget {
                 style: textTheme.displayMedium,
               ),
             ),
-            AdaptiveShuttleRow(
+            _AdaptiveShuttleRow(
               children: [
                 Container(
                   width: !mediaQuery.isMobile
@@ -120,20 +120,9 @@ class ShuttleServiceSection extends StatelessWidget {
                                 Icons.circle,
                                 size: 6,
                               ),
-                              title: AdaptiveShuttleRow(
-                                rowAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    localization.shuttle_step_3,
-                                    style: textTheme.titleMedium,
-                                  ),
-                                  const SizedBox(width: 4, height: 4),
-                                  Image.asset(
-                                    'icons/ski.png',
-                                    width: 24,
-                                    height: 24,
-                                  ),
-                                ],
+                              title: Text(
+                                localization.shuttle_step_3,
+                                style: textTheme.titleMedium,
                               ),
                             ),
                           ],
@@ -151,14 +140,11 @@ class ShuttleServiceSection extends StatelessWidget {
   }
 }
 
-class AdaptiveShuttleRow extends StatelessWidget {
+class _AdaptiveShuttleRow extends StatelessWidget {
   final List<Widget> children;
-  final MainAxisAlignment rowAlignment;
 
-  const AdaptiveShuttleRow({
-    super.key,
+  const _AdaptiveShuttleRow({
     required this.children,
-    this.rowAlignment = MainAxisAlignment.center,
   });
 
   @override
@@ -166,7 +152,7 @@ class AdaptiveShuttleRow extends StatelessWidget {
     final isMobile = MediaQuery.of(context).isMobile;
     if (!isMobile) {
       return Row(
-        mainAxisAlignment: rowAlignment,
+        mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.max,
         children: children,
       );

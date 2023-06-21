@@ -57,7 +57,7 @@ class LanguageSelect extends StatelessWidget {
     return DropdownMenu(
       dropdownMenuEntries: languageEntries,
       controller: controller,
-      width: 150,
+      width: 165,
       inputDecorationTheme:
           const InputDecorationTheme(border: InputBorder.none),
       trailingIcon: Row(
