@@ -32,7 +32,7 @@ class WebsiteAppBar extends StatelessWidget {
       handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
       sliver: SliverAppBar(
         backgroundColor: colorScheme.surface,
-        expandedHeight: !isMobile ? 200 : 150,
+        expandedHeight: !isMobile ? 220 : 150,
         collapsedHeight: !isMobile ? 137 : 93,
         floating: false,
         pinned: true,
