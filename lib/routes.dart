@@ -1,8 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
-import 'package:monti_pallidi_website/widgets/pages/activities/activities_page.dart';
-import 'package:monti_pallidi_website/widgets/pages/contact_us/contact_us_page.dart';
 import 'package:monti_pallidi_website/widgets/pages/page_base.dart';
-import 'package:monti_pallidi_website/widgets/pages/rifugio/rifugio_page.dart';
 
 final routes = GoRouter(
   initialLocation: '/rifugio',
@@ -12,15 +10,15 @@ final routes = GoRouter(
       routes: <RouteBase>[
         GoRoute(
           path: '/rifugio',
-          builder: (context, state) => const RifugioPage(),
+          builder: (context, state) => Container(),
         ),
         GoRoute(
           path: '/activities',
-          builder: (context, state) => const ActivitiesPage(),
+          builder: (context, state) => Container(),
         ),
         GoRoute(
           path: '/contactus',
-          builder: (context, state) => const ContactUsPage(),
+          builder: (context, state) => Container(),
         ),
       ],
     ),

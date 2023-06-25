@@ -17,6 +17,7 @@ class BookNowButton extends StatelessWidget {
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
           const Icon(Icons.bookmark_outline),
           const SizedBox(width: 12),

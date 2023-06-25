@@ -1,8 +1,15 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+
 import 'package:go_router/go_router.dart';
+
 import 'package:monti_pallidi_website/media_query_helper.dart';
 import 'package:monti_pallidi_website/widgets/app_bar/mobile_actions.dart';
 import 'package:monti_pallidi_website/widgets/app_bar/website_app_bar.dart';
+import 'package:monti_pallidi_website/widgets/pages/activities/activities_page.dart';
+import 'package:monti_pallidi_website/widgets/pages/contact_us/contact_us_page.dart';
+import 'package:monti_pallidi_website/widgets/pages/rifugio/rifugio_page.dart';
 
 class PageBase extends StatefulWidget {
   final GoRouterState state;
@@ -20,63 +27,56 @@ class PageBase extends StatefulWidget {
 
 class _PageBaseState extends State<PageBase>
     with SingleTickerProviderStateMixin {
-  late AnimationController controller;
+  late TabController tabController;
 
   @override
   void initState() {
     super.initState();
 
-    controller = AnimationController(
-      duration: const Duration(milliseconds: 500),
-      reverseDuration: const Duration(milliseconds: 200),
-      value: 0,
-      vsync: this,
-    );
-  }
-
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
-  _toggleAnimation() {
-    if (controller.status == AnimationStatus.dismissed ||
-        controller.status == AnimationStatus.reverse) {
-      controller.forward();
-    } else {
-      controller.reverse();
-    }
+    tabController = TabController(
+        length: 3,
+        vsync: this,
+        initialIndex: widget.state.fullPath == '/rifugio'
+            ? 0
+            : widget.state.fullPath == '/activities'
+                ? 1
+                : 2);
   }
 
   @override
   Widget build(BuildContext context) {
     final isMobile = MediaQuery.of(context).isMobile;
-    return AnimatedBuilder(
-      animation: controller,
-      builder: (context, child) {
-        return Scaffold(
-          appBar: WebsiteAppBar(
+    return Scaffold(
+      body: NestedScrollView(
+        headerSliverBuilder: (context, innerBoxIsScrolled) => [
+          WebsiteAppBar(
             state: widget.state,
             isMobile: isMobile,
-            isMobileOpen: controller.status == AnimationStatus.forward ||
-                controller.status == AnimationStatus.completed,
-            onMobileToggle: _toggleAnimation,
+            innerBoxIsScrolled: innerBoxIsScrolled,
+            tabController: tabController,
           ),
-          body: Stack(
-            children: [
-              widget.child,
-              if (isMobile) ...[
-                MobileActions(
-                  controller: controller,
-                  state: widget.state,
-                  onActionClick: _toggleAnimation,
-                ),
-              ],
-            ],
+        ],
+        body: TabBarView(
+          controller: tabController,
+          children: const [
+            RifugioPage(),
+            ActivitiesPage(),
+            ContactUsPage(),
+          ],
+        ),
+      ),
+      endDrawer: Drawer(
+        width: min(MediaQuery.of(context).size.width, 304),
+        child: Builder(
+          builder: (context) => MobileActions(
+            state: widget.state,
+            onActionClick: () {
+              Scaffold.of(context).closeEndDrawer();
+            },
+            tabController: tabController,
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

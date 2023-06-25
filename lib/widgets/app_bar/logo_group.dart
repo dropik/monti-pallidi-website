@@ -1,27 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:monti_pallidi_website/media_query_helper.dart';
 import 'package:monti_pallidi_website/utils.dart';
 
 class LogoGroup extends StatelessWidget {
-  final bool isMobile;
-
   const LogoGroup({
     super.key,
-    this.isMobile = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).isMobile;
+
     return Padding(
       padding: !isMobile
-          ? const EdgeInsets.all(32)
+          ? const EdgeInsets.symmetric(
+              horizontal: 32,
+              vertical: 16,
+            )
           : const EdgeInsets.symmetric(
               horizontal: 16,
-              vertical: 16,
+              vertical: 0,
             ),
-      child: FittedBox(
-        fit: BoxFit.fitHeight,
-        alignment: Alignment.centerLeft,
+      child: SizedBox(
+        height: !isMobile ? 90 : 73,
         child: IconButton(
           onPressed: () => goToMain(AppLocalizations.of(context).locale),
           hoverColor: Colors.transparent,
