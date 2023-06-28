@@ -55,6 +55,7 @@ class _PageBaseState extends State<PageBase>
         ],
         body: TabBarView(
           controller: tabController,
+          physics: const NeverScrollableScrollPhysics(),
           children: const [
             RifugioPage(),
             ActivitiesPage(),

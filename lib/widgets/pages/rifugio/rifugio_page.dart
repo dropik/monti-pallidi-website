@@ -9,29 +9,25 @@ class RifugioPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Builder(
-      builder: (context) {
-        return CustomScrollView(
-          slivers: [
-            SliverOverlapInjector(
-              handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
-            ),
-            SliverList.list(
-              children: const [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    RoomsSection(),
-                    RestaurantSection(),
-                    ShuttleServiceSection(),
-                    Footer(),
-                  ],
-                ),
+    return CustomScrollView(
+      slivers: [
+        SliverOverlapInjector(
+          handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
+        ),
+        SliverList.list(
+          children: const [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                RoomsSection(),
+                RestaurantSection(),
+                ShuttleServiceSection(),
+                Footer(),
               ],
             ),
           ],
-        );
-      },
+        ),
+      ],
     );
   }
 }
