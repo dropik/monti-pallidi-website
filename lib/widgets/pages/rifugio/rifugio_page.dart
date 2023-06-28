@@ -3,7 +3,6 @@ import 'package:monti_pallidi_website/widgets/pages/footer.dart';
 import 'package:monti_pallidi_website/widgets/pages/rifugio/restaurant_section.dart';
 import 'package:monti_pallidi_website/widgets/pages/rifugio/rooms_section.dart';
 import 'package:monti_pallidi_website/widgets/pages/rifugio/shuttle_service_section.dart';
-import 'package:monti_pallidi_website/widgets/smooth_scroll.dart';
 
 class RifugioPage extends StatelessWidget {
   const RifugioPage({super.key});
