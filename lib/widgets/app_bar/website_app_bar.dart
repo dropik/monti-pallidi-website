@@ -60,16 +60,22 @@ class _WebsiteAppBarState extends State<WebsiteAppBar>
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final isMobile = MediaQuery.of(context).isMobile;
+    final mediaQuery = MediaQuery.of(context);
+    final isMobile = mediaQuery.isMobile;
+    final expandedHeight = mediaQuery.expandedAppBarHeight;
+    final collapsedHeight = mediaQuery.collapsedAppBarHeight;
 
     return AnimatedBuilder(
       animation: _animationController,
       builder: (context, _) => SliverOverlapAbsorber(
         handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
         sliver: SliverAppBar(
-          backgroundColor: colorScheme.surface,
-          expandedHeight: !isMobile ? 220 : 150,
-          collapsedHeight: !isMobile ? 137 : 93,
+          backgroundColor: widget.state.fullPath == '/activities' &&
+                  !widget.innerBoxIsScrolled
+              ? Colors.transparent
+              : colorScheme.surface,
+          expandedHeight: expandedHeight,
+          collapsedHeight: collapsedHeight,
           floating: false,
           pinned: true,
           forceElevated: true,
