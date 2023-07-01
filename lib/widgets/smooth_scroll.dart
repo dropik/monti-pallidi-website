@@ -9,18 +9,21 @@ class SmoothScroll extends StatelessWidget {
   final ScrollPhysics mobilePhysics;
   final int durationMS;
   final Function(BuildContext, ScrollController, ScrollPhysics) builder;
+  final Function(bool innerBoxIsScrolled) onInnerBoxIsScrolledChanged;
 
   const SmoothScroll({
     super.key,
     this.mobilePhysics = _kMobilePhysics,
     this.durationMS = 150,
     required this.builder,
+    required this.onInnerBoxIsScrolledChanged,
   });
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<_ScrollState>(
-      create: (context) => _ScrollState(mobilePhysics, durationMS),
+      create: (context) =>
+          _ScrollState(mobilePhysics, durationMS, onInnerBoxIsScrolledChanged),
       builder: (context, _) {
         final scrollState = context.read<_ScrollState>();
         final controller = scrollState.controller;
@@ -48,8 +51,14 @@ class _ScrollState with ChangeNotifier {
 
   final ScrollPhysics mobilePhysics;
   final int durationMS;
+  final Function(bool innerBoxIsScrolled) onInnerBoxIsScrolledChanged;
 
-  _ScrollState(this.mobilePhysics, this.durationMS);
+  _ScrollState(
+      this.mobilePhysics, this.durationMS, this.onInnerBoxIsScrolledChanged) {
+    controller.addListener(() {
+      onInnerBoxIsScrolledChanged(controller.position.pixels > 0);
+    });
+  }
 
   void handleDesktopScroll(PointerSignalEvent event) {
     // Ensure desktop physics is being used.

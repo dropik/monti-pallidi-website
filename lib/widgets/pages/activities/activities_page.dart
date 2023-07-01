@@ -7,17 +7,13 @@ class ActivitiesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverList.list(
-          children: const [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                HeaderSection(),
-                Footer(),
-              ],
-            ),
+    return ListView(
+      children: const [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            HeaderSection(),
+            Footer(),
           ],
         ),
       ],

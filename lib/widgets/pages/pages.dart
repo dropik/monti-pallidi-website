@@ -10,28 +10,29 @@ import 'package:monti_pallidi_website/widgets/pages/activities/activities_page.d
 import 'package:monti_pallidi_website/widgets/pages/contact_us/contact_us_page.dart';
 import 'package:monti_pallidi_website/widgets/pages/rifugio/rifugio_page.dart';
 
-class PageBase extends StatefulWidget {
+class Pages extends StatefulWidget {
   final GoRouterState state;
   final Widget child;
 
-  const PageBase({
+  const Pages({
     super.key,
     required this.state,
     required this.child,
   });
 
   @override
-  State<StatefulWidget> createState() => _PageBaseState();
+  State<StatefulWidget> createState() => _PagesState();
 }
 
-class _PageBaseState extends State<PageBase>
-    with SingleTickerProviderStateMixin {
+class _PagesState extends State<Pages> with SingleTickerProviderStateMixin {
   late TabController tabController;
+  late bool innerBoxIsScrolled;
 
   @override
   void initState() {
     super.initState();
 
+    innerBoxIsScrolled = false;
     tabController = TabController(
         length: 3,
         vsync: this,
@@ -40,28 +41,40 @@ class _PageBaseState extends State<PageBase>
             : widget.state.fullPath == '/activities'
                 ? 1
                 : 2);
+
+    tabController.addListener(() {
+      setState(() {
+        innerBoxIsScrolled = false;
+      });
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: NestedScrollView(
-        headerSliverBuilder: (context, innerBoxIsScrolled) => [
+      body: Stack(
+        children: [
+          TabBarView(
+            controller: tabController,
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              RifugioPage(
+                onInnerBoxIsScrolledChanged: (innerBoxIsScrolled) {
+                  setState(() {
+                    this.innerBoxIsScrolled = innerBoxIsScrolled;
+                  });
+                },
+              ),
+              ActivitiesPage(),
+              ContactUsPage(),
+            ],
+          ),
           WebsiteAppBar(
             state: widget.state,
             innerBoxIsScrolled: innerBoxIsScrolled,
             tabController: tabController,
           ),
         ],
-        body: TabBarView(
-          controller: tabController,
-          physics: const NeverScrollableScrollPhysics(),
-          children: const [
-            RifugioPage(),
-            ActivitiesPage(),
-            ContactUsPage(),
-          ],
-        ),
       ),
       endDrawer: Drawer(
         width: min(MediaQuery.of(context).size.width, 304),

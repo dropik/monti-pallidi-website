@@ -62,97 +62,76 @@ class _WebsiteAppBarState extends State<WebsiteAppBar>
     final colorScheme = Theme.of(context).colorScheme;
     final mediaQuery = MediaQuery.of(context);
     final isMobile = mediaQuery.isMobile;
-    final expandedHeight = mediaQuery.expandedAppBarHeight;
-    final collapsedHeight = mediaQuery.collapsedAppBarHeight;
 
     return AnimatedBuilder(
       animation: _animationController,
-      builder: (context, _) => SliverOverlapAbsorber(
-        handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
-        sliver: SliverAppBar(
-          backgroundColor: widget.state.fullPath == '/activities' &&
+      builder: (context, _) => Container(
+        decoration: BoxDecoration(
+          color: widget.state.fullPath == '/activities' &&
                   !widget.innerBoxIsScrolled
               ? Colors.transparent
-              : colorScheme.surface,
-          expandedHeight: expandedHeight,
-          collapsedHeight: collapsedHeight,
-          floating: false,
-          pinned: true,
-          forceElevated: true,
-          surfaceTintColor: Color.lerp(colorScheme.surface,
-              colorScheme.surfaceTint, _surfaceTintAnimation.value),
-          automaticallyImplyLeading: false,
-          leading: Container(),
-          title: Container(),
-          excludeHeaderSemantics: true,
-          actions: [Builder(builder: (context) => Container())],
-          centerTitle: true,
-          flexibleSpace: FlexibleSpaceBar(
-            centerTitle: true,
-            expandedTitleScale: 1,
-            title: Padding(
-              padding: const EdgeInsets.only(top: 16),
-              child: Column(
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const LogoGroup(),
-                        ConstrainedBox(
-                          constraints: BoxConstraints(
-                              maxWidth: MediaQuery.of(context).size.width -
-                                  (!isMobile ? 400 : 0)),
-                          child: Wrap(
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              if (!isMobile) ...[
-                                const HomeButton(),
-                                const SizedBox(width: 16),
-                                RifugioButton(
-                                  state: widget.state,
-                                  onNavigationClick: () {
-                                    widget.tabController.animateTo(0);
-                                  },
-                                ),
-                                const SizedBox(width: 16),
-                                ActivitiesButton(
-                                  state: widget.state,
-                                  onNavigationClick: () {
-                                    widget.tabController.animateTo(1);
-                                  },
-                                ),
-                                const SizedBox(width: 16),
-                                ContactUsButton(
-                                  state: widget.state,
-                                  onNavigationClick: () {
-                                    widget.tabController.animateTo(2);
-                                  },
-                                ),
-                                const SizedBox(width: 16),
-                                const LanguageSelect(),
-                                const SizedBox(width: 32),
-                                const BookNowButton(),
-                                const SizedBox(width: 64),
-                              ] else ...[
-                                DrawerButton(
-                                  onPressed: () {
-                                    Scaffold.of(context).openEndDrawer();
-                                  },
-                                ),
-                                const SizedBox(width: 16),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+              : ElevationOverlay.applySurfaceTint(
+                  colorScheme.surface,
+                  colorScheme.surfaceTint,
+                  _surfaceTintAnimation.value * 2,
+                ),
+        ),
+        width: double.infinity,
+        height: mediaQuery.collapsedAppBarHeight,
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const LogoGroup(),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                    maxWidth: MediaQuery.of(context).size.width -
+                        (!isMobile ? 400 : 0)),
+                child: Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    if (!isMobile) ...[
+                      const HomeButton(),
+                      const SizedBox(width: 16),
+                      RifugioButton(
+                        state: widget.state,
+                        onNavigationClick: () {
+                          widget.tabController.animateTo(0);
+                        },
+                      ),
+                      const SizedBox(width: 16),
+                      ActivitiesButton(
+                        state: widget.state,
+                        onNavigationClick: () {
+                          widget.tabController.animateTo(1);
+                        },
+                      ),
+                      const SizedBox(width: 16),
+                      ContactUsButton(
+                        state: widget.state,
+                        onNavigationClick: () {
+                          widget.tabController.animateTo(2);
+                        },
+                      ),
+                      const SizedBox(width: 16),
+                      const LanguageSelect(),
+                      const SizedBox(width: 32),
+                      const BookNowButton(),
+                      const SizedBox(width: 64),
+                    ] else ...[
+                      DrawerButton(
+                        onPressed: () {
+                          Scaffold.of(context).openEndDrawer();
+                        },
+                      ),
+                      const SizedBox(width: 16),
+                    ],
+                  ],
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),

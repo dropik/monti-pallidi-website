@@ -13,7 +13,7 @@ class HeaderSection extends StatelessWidget {
       constraints: BoxConstraints.tightFor(height: min(1080, minHeight)),
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage('images/restaurant.jpg'),
+          image: AssetImage('images/IMG20220804063414.jpg'),
           fit: BoxFit.cover,
           colorFilter: ColorFilter.mode(
             Color.fromARGB(255, 90, 90, 90),
