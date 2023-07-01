@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:monti_pallidi_website/widgets/pages/pages.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/gestures.dart';
 
@@ -9,21 +10,25 @@ class SmoothScroll extends StatelessWidget {
   final ScrollPhysics mobilePhysics;
   final int durationMS;
   final Function(BuildContext, ScrollController, ScrollPhysics) builder;
-  final Function(bool innerBoxIsScrolled) onInnerBoxIsScrolledChanged;
+  final Function(AppBarState appBarState) onAppBarStateChanged;
 
   const SmoothScroll({
     super.key,
     this.mobilePhysics = _kMobilePhysics,
     this.durationMS = 150,
     required this.builder,
-    required this.onInnerBoxIsScrolledChanged,
+    required this.onAppBarStateChanged,
   });
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<_ScrollState>(
-      create: (context) =>
-          _ScrollState(mobilePhysics, durationMS, onInnerBoxIsScrolledChanged),
+      create: (context) => _ScrollState(
+        mobilePhysics,
+        durationMS,
+        onAppBarStateChanged,
+        context,
+      ),
       builder: (context, _) {
         final scrollState = context.read<_ScrollState>();
         final controller = scrollState.controller;
@@ -51,12 +56,24 @@ class _ScrollState with ChangeNotifier {
 
   final ScrollPhysics mobilePhysics;
   final int durationMS;
-  final Function(bool innerBoxIsScrolled) onInnerBoxIsScrolledChanged;
+  final Function(AppBarState appBarState) onAppBarStateChanged;
 
   _ScrollState(
-      this.mobilePhysics, this.durationMS, this.onInnerBoxIsScrolledChanged) {
+    this.mobilePhysics,
+    this.durationMS,
+    this.onAppBarStateChanged,
+    BuildContext context,
+  ) {
     controller.addListener(() {
-      onInnerBoxIsScrolledChanged(controller.position.pixels > 0);
+      final mediaQuery = MediaQuery.of(context);
+      final pixels = controller.position.pixels;
+      if (pixels < 20) {
+        onAppBarStateChanged(AppBarState.Expanded);
+      } else if (pixels >= 20 && pixels < mediaQuery.size.height) {
+        onAppBarStateChanged(AppBarState.Hidden);
+      } else {
+        onAppBarStateChanged(AppBarState.Collapsed);
+      }
     });
   }
 

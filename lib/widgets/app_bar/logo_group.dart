@@ -22,15 +22,18 @@ class LogoGroup extends StatelessWidget {
               horizontal: 16,
               vertical: 0,
             ),
-      child: IconButton(
-        onPressed: () => goToMain(AppLocalizations.of(context).locale),
-        hoverColor: Colors.transparent,
-        focusColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-        splashColor: Colors.transparent,
-        disabledColor: Colors.transparent,
-        icon: Image.asset(
-          AppLocalizations.of(context).appbar_logo_icon_path,
+      child: SizedBox(
+        height: !isMobile ? 90 : 73,
+        child: IconButton(
+          onPressed: () => goToMain(AppLocalizations.of(context).locale),
+          hoverColor: Colors.transparent,
+          focusColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          splashColor: Colors.transparent,
+          disabledColor: Colors.transparent,
+          icon: Image.asset(
+            AppLocalizations.of(context).appbar_logo_icon_path,
+          ),
         ),
       ),
     );

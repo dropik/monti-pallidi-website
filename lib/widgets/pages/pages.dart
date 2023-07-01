@@ -26,13 +26,13 @@ class Pages extends StatefulWidget {
 
 class _PagesState extends State<Pages> with SingleTickerProviderStateMixin {
   late TabController tabController;
-  late bool innerBoxIsScrolled;
+  late AppBarState appBarState;
 
   @override
   void initState() {
     super.initState();
 
-    innerBoxIsScrolled = false;
+    appBarState = AppBarState.Expanded;
     tabController = TabController(
         length: 3,
         vsync: this,
@@ -44,8 +44,14 @@ class _PagesState extends State<Pages> with SingleTickerProviderStateMixin {
 
     tabController.addListener(() {
       setState(() {
-        innerBoxIsScrolled = false;
+        appBarState = AppBarState.Expanded;
       });
+    });
+  }
+
+  void updateAbbBarState(AppBarState appBarState) {
+    setState(() {
+      this.appBarState = appBarState;
     });
   }
 
@@ -58,20 +64,14 @@ class _PagesState extends State<Pages> with SingleTickerProviderStateMixin {
             controller: tabController,
             physics: const NeverScrollableScrollPhysics(),
             children: [
-              RifugioPage(
-                onInnerBoxIsScrolledChanged: (innerBoxIsScrolled) {
-                  setState(() {
-                    this.innerBoxIsScrolled = innerBoxIsScrolled;
-                  });
-                },
-              ),
-              ActivitiesPage(),
-              ContactUsPage(),
+              RifugioPage(onAppBarStateChanged: updateAbbBarState),
+              ActivitiesPage(onAppBarStateChanged: updateAbbBarState),
+              const ContactUsPage(),
             ],
           ),
           WebsiteAppBar(
             state: widget.state,
-            innerBoxIsScrolled: innerBoxIsScrolled,
+            appBarState: appBarState,
             tabController: tabController,
           ),
         ],
@@ -90,4 +90,10 @@ class _PagesState extends State<Pages> with SingleTickerProviderStateMixin {
       ),
     );
   }
+}
+
+enum AppBarState {
+  Expanded,
+  Hidden,
+  Collapsed,
 }
