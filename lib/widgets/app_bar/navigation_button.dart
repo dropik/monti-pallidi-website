@@ -6,6 +6,7 @@ class NavigationButton extends StatelessWidget {
   final String navigation;
   final Widget child;
   final Function()? onNavigationClick;
+  final bool isDark;
 
   const NavigationButton({
     super.key,
@@ -13,17 +14,26 @@ class NavigationButton extends StatelessWidget {
     required this.navigation,
     required this.child,
     this.onNavigationClick,
+    this.isDark = false,
   });
 
   @override
   Widget build(BuildContext context) {
     if (isActive) {
+      final theme = Theme.of(context);
       return OutlinedButton(
         onPressed: () {
           context.go(navigation);
           onNavigationClick?.call();
         },
-        style: OutlinedButton.styleFrom(fixedSize: const Size.fromHeight(40)),
+        style: OutlinedButton.styleFrom(
+          fixedSize: const Size.fromHeight(40),
+          side: BorderSide(
+            color: isDark
+                ? theme.colorScheme.outlineVariant
+                : theme.colorScheme.outline,
+          ),
+        ),
         child: child,
       );
     } else {

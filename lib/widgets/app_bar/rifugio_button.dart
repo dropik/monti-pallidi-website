@@ -6,20 +6,33 @@ import 'package:monti_pallidi_website/widgets/app_bar/navigation_button.dart';
 class RifugioButton extends StatelessWidget {
   final GoRouterState state;
   final Function()? onNavigationClick;
+  final bool isDark;
 
   const RifugioButton({
     super.key,
     required this.state,
     this.onNavigationClick,
+    this.isDark = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final textStyle = theme.textTheme.labelLarge!.copyWith(
+      color: isDark ? theme.colorScheme.onPrimary : theme.colorScheme.primary,
+    );
     return NavigationButton(
       isActive: state.location == '/rifugio',
       navigation: '/rifugio',
       onNavigationClick: onNavigationClick,
-      child: Text(AppLocalizations.of(context).appbar_actions_rifugio),
+      child: AnimatedDefaultTextStyle(
+        style: textStyle,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+        child: Text(
+          AppLocalizations.of(context).appbar_actions_rifugio,
+        ),
+      ),
     );
   }
 }

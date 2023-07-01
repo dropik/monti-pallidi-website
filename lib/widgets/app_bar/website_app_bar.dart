@@ -62,13 +62,14 @@ class _WebsiteAppBarState extends State<WebsiteAppBar>
     final colorScheme = Theme.of(context).colorScheme;
     final mediaQuery = MediaQuery.of(context);
     final isMobile = mediaQuery.isMobile;
+    final isDark =
+        widget.state.fullPath == '/activities' && !widget.innerBoxIsScrolled;
 
     return AnimatedBuilder(
       animation: _animationController,
       builder: (context, _) => Container(
         decoration: BoxDecoration(
-          color: widget.state.fullPath == '/activities' &&
-                  !widget.innerBoxIsScrolled
+          color: isDark
               ? Colors.transparent
               : ElevationOverlay.applySurfaceTint(
                   colorScheme.surface,
@@ -93,10 +94,11 @@ class _WebsiteAppBarState extends State<WebsiteAppBar>
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     if (!isMobile) ...[
-                      const HomeButton(),
+                      HomeButton(isDark: isDark),
                       const SizedBox(width: 16),
                       RifugioButton(
                         state: widget.state,
+                        isDark: isDark,
                         onNavigationClick: () {
                           widget.tabController.animateTo(0);
                         },
@@ -104,6 +106,7 @@ class _WebsiteAppBarState extends State<WebsiteAppBar>
                       const SizedBox(width: 16),
                       ActivitiesButton(
                         state: widget.state,
+                        isDark: isDark,
                         onNavigationClick: () {
                           widget.tabController.animateTo(1);
                         },
@@ -111,6 +114,7 @@ class _WebsiteAppBarState extends State<WebsiteAppBar>
                       const SizedBox(width: 16),
                       ContactUsButton(
                         state: widget.state,
+                        isDark: isDark,
                         onNavigationClick: () {
                           widget.tabController.animateTo(2);
                         },
@@ -118,10 +122,14 @@ class _WebsiteAppBarState extends State<WebsiteAppBar>
                       const SizedBox(width: 16),
                       const LanguageSelect(),
                       const SizedBox(width: 32),
-                      const BookNowButton(),
+                      BookNowButton(isDark: isDark),
                       const SizedBox(width: 64),
                     ] else ...[
                       DrawerButton(
+                        style: isDark
+                            ? TextButton.styleFrom(
+                                foregroundColor: colorScheme.onPrimary)
+                            : null,
                         onPressed: () {
                           Scaffold.of(context).openEndDrawer();
                         },

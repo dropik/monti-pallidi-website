@@ -3,10 +3,17 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:monti_pallidi_website/utils.dart';
 
 class BookNowButton extends StatelessWidget {
-  const BookNowButton({super.key});
+  final bool isDark;
+
+  const BookNowButton({
+    super.key,
+    this.isDark = false,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return FilledButton(
       onPressed: () {
         goToIperbooking(AppLocalizations.of(context).locale);
@@ -14,6 +21,12 @@ class BookNowButton extends StatelessWidget {
       style: FilledButton.styleFrom(
         fixedSize: const Size.fromHeight(40),
         padding: const EdgeInsets.only(left: 16, right: 24),
+        backgroundColor: isDark
+            ? theme.colorScheme.primaryContainer
+            : theme.colorScheme.primary,
+        foregroundColor: isDark
+            ? theme.colorScheme.onPrimaryContainer
+            : theme.colorScheme.onPrimary,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
