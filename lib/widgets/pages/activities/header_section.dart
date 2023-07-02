@@ -40,7 +40,10 @@ class HeaderSection extends StatelessWidget {
           Expanded(
             child: Center(
               child: Container(
-                padding: const EdgeInsets.all(32),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 32,
+                  horizontal: 64,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,

@@ -13,9 +13,11 @@ class ConstraintedSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context);
 
-    return UnconstrainedBox(
-      child: SizedBox(
-        width: mediaQuery.size.width <= 2500 ? mediaQuery.size.width : 2500,
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: 2500,
+        ),
         child: Padding(
           padding: !mediaQuery.isMobile
               ? const EdgeInsets.symmetric(horizontal: 32, vertical: 12)
