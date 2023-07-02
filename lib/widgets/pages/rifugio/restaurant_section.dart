@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:monti_pallidi_website/media_query_helper.dart';
+import 'package:monti_pallidi_website/theme_extensions.dart';
 import 'package:monti_pallidi_website/widgets/pages/constrainted_section.dart';
 
 class RestaurantSection extends StatelessWidget {
@@ -29,16 +30,16 @@ class RestaurantSection extends StatelessWidget {
                   : mediaQuery.size.width * 0.8,
               height: double.infinity,
               child: DecoratedBox(
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   image: DecorationImage(
-                    image: AssetImage(
+                    image: const AssetImage(
                       'images/restaurant.jpg',
                     ),
                     fit: BoxFit.cover,
                     colorFilter: ColorFilter.mode(
-                        Color.fromARGB(255, 69, 69, 69), BlendMode.hardLight),
+                        colorScheme.overlay, BlendMode.hardLight),
                   ),
-                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                  borderRadius: const BorderRadius.all(Radius.circular(12)),
                 ),
                 child: Padding(
                   padding: !mediaQuery.isMobile
@@ -90,7 +91,7 @@ class RestaurantSection extends StatelessWidget {
               child: Image.asset(
                 'images/polenta.jpg',
                 fit: BoxFit.cover,
-                color: const Color.fromARGB(255, 69, 69, 69),
+                color: colorScheme.overlay,
                 colorBlendMode: BlendMode.hardLight,
               ),
             ),
@@ -108,7 +109,7 @@ class RestaurantSection extends StatelessWidget {
               child: Image.asset(
                 'images/kaiser.jpg',
                 fit: BoxFit.cover,
-                color: const Color.fromARGB(255, 69, 69, 69),
+                color: colorScheme.overlay,
                 colorBlendMode: BlendMode.hardLight,
               ),
             ),

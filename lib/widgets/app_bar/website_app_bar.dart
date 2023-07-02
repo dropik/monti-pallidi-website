@@ -49,7 +49,7 @@ class _WebsiteAppBarState extends State<WebsiteAppBar>
   @override
   void didUpdateWidget(covariant WebsiteAppBar oldWidget) {
     if (widget.appBarState != oldWidget.appBarState) {
-      if (widget.appBarState == AppBarState.Hidden) {
+      if (widget.appBarState == AppBarState.hidden) {
         _animationController.forward();
       } else {
         _animationController.reverse();
@@ -70,7 +70,7 @@ class _WebsiteAppBarState extends State<WebsiteAppBar>
     final mediaQuery = MediaQuery.of(context);
     final isMobile = mediaQuery.isMobile;
     final isDark = widget.state.fullPath == '/activities' &&
-        widget.appBarState != AppBarState.Collapsed;
+        widget.appBarState != AppBarState.collapsed;
 
     return AnimatedBuilder(
       animation: _animationController,
@@ -85,11 +85,11 @@ class _WebsiteAppBarState extends State<WebsiteAppBar>
                 : ElevationOverlay.applySurfaceTint(
                     colorScheme.surface,
                     colorScheme.surfaceTint,
-                    widget.appBarState == AppBarState.Collapsed ? 2 : 0,
+                    widget.appBarState == AppBarState.collapsed ? 2 : 0,
                   ),
           ),
           width: double.infinity,
-          height: widget.appBarState != AppBarState.Expanded
+          height: widget.appBarState != AppBarState.expanded
               ? mediaQuery.collapsedAppBarHeight
               : mediaQuery.expandedAppBarHeight,
           child: Container(

@@ -32,7 +32,7 @@ class _PagesState extends State<Pages> with SingleTickerProviderStateMixin {
   void initState() {
     super.initState();
 
-    appBarState = AppBarState.Expanded;
+    appBarState = AppBarState.expanded;
     tabController = TabController(
         length: 3,
         vsync: this,
@@ -44,7 +44,7 @@ class _PagesState extends State<Pages> with SingleTickerProviderStateMixin {
 
     tabController.addListener(() {
       setState(() {
-        appBarState = AppBarState.Expanded;
+        appBarState = AppBarState.expanded;
       });
     });
   }
@@ -93,7 +93,7 @@ class _PagesState extends State<Pages> with SingleTickerProviderStateMixin {
 }
 
 enum AppBarState {
-  Expanded,
-  Hidden,
-  Collapsed,
+  expanded,
+  hidden,
+  collapsed,
 }

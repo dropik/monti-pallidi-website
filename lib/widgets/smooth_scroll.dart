@@ -68,11 +68,11 @@ class _ScrollState with ChangeNotifier {
       final mediaQuery = MediaQuery.of(context);
       final pixels = controller.position.pixels;
       if (pixels < 20) {
-        onAppBarStateChanged(AppBarState.Expanded);
+        onAppBarStateChanged(AppBarState.expanded);
       } else if (pixels >= 20 && pixels < mediaQuery.size.height) {
-        onAppBarStateChanged(AppBarState.Hidden);
+        onAppBarStateChanged(AppBarState.hidden);
       } else {
-        onAppBarStateChanged(AppBarState.Collapsed);
+        onAppBarStateChanged(AppBarState.collapsed);
       }
     });
   }
@@ -104,7 +104,7 @@ class _ScrollState with ChangeNotifier {
         controller.jumpTo(futurePosition);
         prevDY = event.scrollDelta.dy;
       } else {
-        final dy = event.scrollDelta.dy * 1.5;
+        final dy = event.scrollDelta.dy * 1;
         if (syncWithControllerPosition) {
           futurePosition = controller.position.pixels + dy;
           syncWithControllerPosition = false;
