@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:monti_pallidi_website/widgets/pages/activities/header_section.dart';
 import 'package:monti_pallidi_website/widgets/pages/footer.dart';
 import 'package:monti_pallidi_website/widgets/pages/pages.dart';
 import 'package:monti_pallidi_website/widgets/smooth_scroll.dart';
+
+import 'activities_section.dart';
+import 'header_section.dart';
 
 class ActivitiesPage extends StatelessWidget {
   final Function(AppBarState appBarState) onAppBarStateChanged;
@@ -24,6 +26,7 @@ class ActivitiesPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               HeaderSection(),
+              ActivitiesSection(),
               Footer(),
             ],
           ),
