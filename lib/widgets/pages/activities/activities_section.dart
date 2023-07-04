@@ -25,20 +25,82 @@ class ActivitiesSection extends StatelessWidget {
                         appLocalizations.activities_trekking_description,
                     externalUrl:
                         'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate',
-                  )
+                  ),
+                  ActivityCard(
+                    title: appLocalizations.activities_cycling_title,
+                    image: 'images/cycling.webp',
+                    description:
+                        appLocalizations.activities_cycling_description,
+                    externalUrl:
+                        'https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-bici-da-corsa',
+                  ),
+                  ActivityCard(
+                    title: appLocalizations.activities_ferratata_title,
+                    image: 'images/ferrate.webp',
+                    description:
+                        appLocalizations.activities_ferratata_description,
+                    externalUrl:
+                        'https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori',
+                  ),
                 ],
               ),
             ),
-            const SizedBox(width: 8),
             Expanded(
               child: Column(
-                children: [],
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ActivityCard(
+                    title: appLocalizations.activities_climging_title,
+                    image: 'images/climbing.jpg',
+                    description:
+                        appLocalizations.activities_climging_description,
+                    externalUrl:
+                        'https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori',
+                  ),
+                  ActivityCard(
+                    title: appLocalizations.activities_mountainbike_title,
+                    image: 'images/mountain_bike.webp',
+                    description:
+                        appLocalizations.activities_mountainbike_description,
+                    externalUrl:
+                        'https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-mountain-bike',
+                  ),
+                  ActivityCard(
+                    title: appLocalizations.activities_marmots_title,
+                    image: 'images/marmots.png',
+                    description:
+                        appLocalizations.activities_marmots_description,
+                    externalUrl:
+                        'https://www.viaggiosenzascalo.it/dove-incontrare-le-marmotte-in-val-di-fassa-e-vivere-unesperienza-incredibile/',
+                  ),
+                ],
               ),
             ),
-            const SizedBox(width: 8),
             Expanded(
               child: Column(
-                children: [],
+                children: [
+                  ActivityCard(
+                    title: appLocalizations.activities_ski_title,
+                    image: 'images/ski.jpg',
+                    description: appLocalizations.activities_ski_description,
+                    externalUrl:
+                        'https://www.fassa.com/it/piste-e-impianti/skiarea',
+                  ),
+                  ActivityCard(
+                    title: appLocalizations.activities_walks_title,
+                    image: 'images/walks.jpg',
+                    description: appLocalizations.activities_walks_description,
+                    externalUrl:
+                        'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate/percorsi-a-piedi',
+                  ),
+                  ActivityCard(
+                    title: appLocalizations.activities_paraglide_title,
+                    image: 'images/paragliding.jpg',
+                    description:
+                        appLocalizations.activities_paraglide_description,
+                    externalUrl: 'https://fassafly.com/',
+                  ),
+                ],
               ),
             ),
           ],
