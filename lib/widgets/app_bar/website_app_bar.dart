@@ -85,7 +85,7 @@ class _WebsiteAppBarState extends State<WebsiteAppBar>
                 : ElevationOverlay.applySurfaceTint(
                     colorScheme.surface,
                     colorScheme.surfaceTint,
-                    widget.appBarState == AppBarState.collapsed ? 2 : 0,
+                    widget.appBarState == AppBarState.collapsed ? 5 : 0,
                   ),
           ),
           width: double.infinity,
