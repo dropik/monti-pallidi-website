@@ -43,7 +43,7 @@ class ActivitiesSection extends StatelessWidget {
                             appLocalizations.activities_trekking_description,
                         externalUrl:
                             'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate',
-                        imageAspectRatio: 4,
+                        columnSpan: 3,
                       ),
                     ),
                   ],
@@ -61,7 +61,7 @@ class ActivitiesSection extends StatelessWidget {
                             appLocalizations.activities_cycling_description,
                         externalUrl:
                             'https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-bici-da-corsa',
-                        imageAspectRatio: 2.6666,
+                        columnSpan: 2,
                         cardContentHeight: 215,
                       ),
                     ),
@@ -74,7 +74,7 @@ class ActivitiesSection extends StatelessWidget {
                             appLocalizations.activities_ferratata_description,
                         externalUrl:
                             'https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori',
-                        imageAspectRatio: 1.3333,
+                        columnSpan: 1,
                         cardContentHeight: 215,
                       ),
                     ),
@@ -93,7 +93,7 @@ class ActivitiesSection extends StatelessWidget {
                             appLocalizations.activities_climging_description,
                         externalUrl:
                             'https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori',
-                        imageAspectRatio: 4 / 3,
+                        columnSpan: 1,
                       ),
                     ),
                     Expanded(
@@ -105,7 +105,7 @@ class ActivitiesSection extends StatelessWidget {
                             .activities_mountainbike_description,
                         externalUrl:
                             'https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-mountain-bike',
-                        imageAspectRatio: 8 / 3,
+                        columnSpan: 2,
                       ),
                     ),
                   ],
@@ -123,7 +123,7 @@ class ActivitiesSection extends StatelessWidget {
                             appLocalizations.activities_marmots_description,
                         externalUrl:
                             'https://www.viaggiosenzascalo.it/dove-incontrare-le-marmotte-in-val-di-fassa-e-vivere-unesperienza-incredibile/',
-                        imageAspectRatio: 8 / 3,
+                        columnSpan: 2,
                       ),
                     ),
                     Expanded(
@@ -135,7 +135,7 @@ class ActivitiesSection extends StatelessWidget {
                             appLocalizations.activities_ski_description,
                         externalUrl:
                             'https://www.fassa.com/it/piste-e-impianti/skiarea',
-                        imageAspectRatio: 4 / 3,
+                        columnSpan: 1,
                       ),
                     ),
                   ],
@@ -153,7 +153,7 @@ class ActivitiesSection extends StatelessWidget {
                             appLocalizations.activities_walks_description,
                         externalUrl:
                             'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate/percorsi-a-piedi',
-                        imageAspectRatio: 4 / 3,
+                        columnSpan: 1,
                       ),
                     ),
                     Expanded(
@@ -164,7 +164,7 @@ class ActivitiesSection extends StatelessWidget {
                         description:
                             appLocalizations.activities_paraglide_description,
                         externalUrl: 'https://fassafly.com/',
-                        imageAspectRatio: 8 / 3,
+                        columnSpan: 2,
                       ),
                     ),
                   ],
@@ -185,7 +185,7 @@ class ActivityCard extends StatelessWidget {
     required this.image,
     required this.description,
     required this.externalUrl,
-    required this.imageAspectRatio,
+    required this.columnSpan,
     this.cardContentHeight,
   }) : super(key: key);
 
@@ -193,7 +193,7 @@ class ActivityCard extends StatelessWidget {
   final String image;
   final String description;
   final String externalUrl;
-  final double imageAspectRatio;
+  final int columnSpan;
   final double? cardContentHeight;
 
   @override
@@ -242,12 +242,22 @@ class ActivityCard extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
             ),
-            child: AspectRatio(
-              aspectRatio: imageAspectRatio,
-              child: Image.asset(
-                image,
-                fit: BoxFit.cover,
-              ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final givenWidth = constraints.maxWidth;
+                final columnWidth = givenWidth / columnSpan;
+                final stepLength = columnWidth / 4;
+                double height = (stepLength * 3).floor() as double;
+
+                return SizedBox(
+                  width: givenWidth,
+                  height: height,
+                  child: Image.asset(
+                    image,
+                    fit: BoxFit.cover,
+                  ),
+                );
+              },
             ),
           ),
           Container(
