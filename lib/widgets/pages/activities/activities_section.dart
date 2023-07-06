@@ -61,7 +61,8 @@ class ActivitiesSection extends StatelessWidget {
                             appLocalizations.activities_cycling_description,
                         externalUrl:
                             'https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-bici-da-corsa',
-                        imageAspectRatio: 8 / 3,
+                        imageAspectRatio: 2.6666,
+                        cardContentHeight: 215,
                       ),
                     ),
                     Expanded(
@@ -73,7 +74,8 @@ class ActivitiesSection extends StatelessWidget {
                             appLocalizations.activities_ferratata_description,
                         externalUrl:
                             'https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori',
-                        imageAspectRatio: 4 / 3,
+                        imageAspectRatio: 1.3333,
+                        cardContentHeight: 215,
                       ),
                     ),
                   ],
@@ -184,6 +186,7 @@ class ActivityCard extends StatelessWidget {
     required this.description,
     required this.externalUrl,
     required this.imageAspectRatio,
+    this.cardContentHeight,
   }) : super(key: key);
 
   final String title;
@@ -191,6 +194,7 @@ class ActivityCard extends StatelessWidget {
   final String description;
   final String externalUrl;
   final double imageAspectRatio;
+  final double? cardContentHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -256,9 +260,15 @@ class ActivityCard extends StatelessWidget {
                   style: headlineMedium,
                 ),
                 const SizedBox(height: 32),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: cardBodyWidgets,
+                Container(
+                  constraints: cardContentHeight != null
+                      ? BoxConstraints(maxHeight: cardContentHeight!)
+                      : null,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: cardBodyWidgets,
+                  ),
                 ),
               ],
             ),
