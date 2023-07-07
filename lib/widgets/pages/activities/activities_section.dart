@@ -16,7 +16,7 @@ class ActivitiesSection extends StatelessWidget {
 
     return ConstraintedSection(
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 96),
+        padding: const EdgeInsets.only(top: 96, bottom: 16),
         constraints: const BoxConstraints(maxWidth: 1500),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -69,7 +69,7 @@ class ActivitiesSection extends StatelessWidget {
                             externalUrl:
                                 'https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-bici-da-corsa',
                             imageHeight: imageHeight,
-                            cardContentHeight: 215,
+                            cardContentHeight: 240,
                           ),
                         ),
                         Expanded(
@@ -82,7 +82,7 @@ class ActivitiesSection extends StatelessWidget {
                             externalUrl:
                                 'https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori',
                             imageHeight: imageHeight,
-                            cardContentHeight: 215,
+                            cardContentHeight: 240,
                           ),
                         ),
                       ],
@@ -101,6 +101,7 @@ class ActivitiesSection extends StatelessWidget {
                             externalUrl:
                                 'https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori',
                             imageHeight: imageHeight,
+                            cardContentHeight: 180,
                           ),
                         ),
                         Expanded(
@@ -114,6 +115,7 @@ class ActivitiesSection extends StatelessWidget {
                             externalUrl:
                                 'https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-mountain-bike',
                             imageHeight: imageHeight,
+                            cardContentHeight: 180,
                           ),
                         ),
                       ],
@@ -132,6 +134,7 @@ class ActivitiesSection extends StatelessWidget {
                             externalUrl:
                                 'https://www.viaggiosenzascalo.it/dove-incontrare-le-marmotte-in-val-di-fassa-e-vivere-unesperienza-incredibile/',
                             imageHeight: imageHeight,
+                            cardContentHeight: 180,
                           ),
                         ),
                         Expanded(
@@ -144,6 +147,7 @@ class ActivitiesSection extends StatelessWidget {
                             externalUrl:
                                 'https://www.fassa.com/it/piste-e-impianti/skiarea',
                             imageHeight: imageHeight,
+                            cardContentHeight: 180,
                           ),
                         ),
                       ],
@@ -162,6 +166,7 @@ class ActivitiesSection extends StatelessWidget {
                             externalUrl:
                                 'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate/percorsi-a-piedi',
                             imageHeight: imageHeight,
+                            cardContentHeight: 160,
                           ),
                         ),
                         Expanded(
@@ -173,6 +178,7 @@ class ActivitiesSection extends StatelessWidget {
                                 .activities_paraglide_description,
                             externalUrl: 'https://fassafly.com/',
                             imageHeight: imageHeight,
+                            cardContentHeight: 160,
                           ),
                         ),
                       ],
@@ -225,10 +231,7 @@ class ActivityCard extends StatelessWidget {
           style: bodyMedium,
         ),
       ),
-      const SizedBox(
-        height: 32,
-        width: 32,
-      ),
+      const SizedBox(width: 8, height: 8),
       Align(
         alignment: Alignment.centerRight,
         child: FilledButton(
