@@ -127,19 +127,6 @@ class ActivitiesSection extends StatelessWidget {
                         Expanded(
                           flex: 2,
                           child: ActivityCard(
-                            title: appLocalizations.activities_marmots_title,
-                            image: 'images/marmots.png',
-                            description:
-                                appLocalizations.activities_marmots_description,
-                            externalUrl:
-                                'https://www.viaggiosenzascalo.it/dove-incontrare-le-marmotte-in-val-di-fassa-e-vivere-unesperienza-incredibile/',
-                            imageHeight: imageHeight,
-                            cardContentHeight: 180,
-                          ),
-                        ),
-                        Expanded(
-                          flex: 1,
-                          child: ActivityCard(
                             title: appLocalizations.activities_ski_title,
                             image: 'images/ski.jpg',
                             description:
@@ -147,7 +134,20 @@ class ActivitiesSection extends StatelessWidget {
                             externalUrl:
                                 'https://www.fassa.com/it/piste-e-impianti/skiarea',
                             imageHeight: imageHeight,
-                            cardContentHeight: 180,
+                            cardContentHeight: 160,
+                          ),
+                        ),
+                        Expanded(
+                          flex: 1,
+                          child: ActivityCard(
+                            title: appLocalizations.activities_marmots_title,
+                            image: 'images/marmots.png',
+                            description:
+                                appLocalizations.activities_marmots_description,
+                            externalUrl:
+                                'https://www.viaggiosenzascalo.it/dove-incontrare-le-marmotte-in-val-di-fassa-e-vivere-unesperienza-incredibile/',
+                            imageHeight: imageHeight,
+                            cardContentHeight: 160,
                           ),
                         ),
                       ],
@@ -159,12 +159,11 @@ class ActivitiesSection extends StatelessWidget {
                         Expanded(
                           flex: 1,
                           child: ActivityCard(
-                            title: appLocalizations.activities_walks_title,
-                            image: 'images/walks.jpg',
-                            description:
-                                appLocalizations.activities_walks_description,
-                            externalUrl:
-                                'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate/percorsi-a-piedi',
+                            title: appLocalizations.activities_paraglide_title,
+                            image: 'images/paragliding.jpg',
+                            description: appLocalizations
+                                .activities_paraglide_description,
+                            externalUrl: 'https://fassafly.com/',
                             imageHeight: imageHeight,
                             cardContentHeight: 160,
                           ),
@@ -172,11 +171,12 @@ class ActivitiesSection extends StatelessWidget {
                         Expanded(
                           flex: 2,
                           child: ActivityCard(
-                            title: appLocalizations.activities_paraglide_title,
-                            image: 'images/paragliding.jpg',
-                            description: appLocalizations
-                                .activities_paraglide_description,
-                            externalUrl: 'https://fassafly.com/',
+                            title: appLocalizations.activities_walks_title,
+                            image: 'images/walks.jpg',
+                            description:
+                                appLocalizations.activities_walks_description,
+                            externalUrl:
+                                'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate/percorsi-a-piedi',
                             imageHeight: imageHeight,
                             cardContentHeight: 160,
                           ),
