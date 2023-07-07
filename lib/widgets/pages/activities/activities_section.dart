@@ -50,7 +50,7 @@ class ActivitiesSection extends StatelessWidget {
                                 .activities_trekking_description,
                             externalUrl:
                                 'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate',
-                            imageHeight: imageHeight,
+                            imageHeight: imageHeight * 1.5,
                           ),
                         ),
                       ],
@@ -234,20 +234,29 @@ class ActivityCard extends StatelessWidget {
       const SizedBox(width: 8, height: 8),
       Align(
         alignment: Alignment.centerRight,
-        child: FilledButton(
+        child: TextButton(
           onPressed: () {
             goToExternal(externalUrl);
           },
-          style: FilledButton.styleFrom(
+          style: TextButton.styleFrom(
             fixedSize: const Size.fromHeight(40),
+            padding: const EdgeInsets.only(left: 16, right: 24),
           ),
-          child: Text(appLocalizations.activities_goto_text),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.open_in_new_outlined, size: 18),
+              const SizedBox(width: 12),
+              Text(appLocalizations.activities_goto_text),
+            ],
+          ),
         ),
       ),
     ];
 
     return Card(
       clipBehavior: Clip.hardEdge,
+      shadowColor: Colors.transparent,
       child: Column(
         children: [
           Container(
