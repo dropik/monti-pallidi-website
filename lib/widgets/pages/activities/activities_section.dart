@@ -30,146 +30,156 @@ class ActivitiesSection extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 96),
-            Column(
-              children: [
-                Row(
-                  mainAxisSize: MainAxisSize.max,
+            LayoutBuilder(
+              builder: (context, constraints) {
+                var givenWidth = constraints.maxWidth;
+                var columnCount = 3;
+                var columnWidth = givenWidth / columnCount;
+                var imageHeight = columnWidth / 4 * 3;
+
+                return Column(
                   children: [
-                    Expanded(
-                      child: ActivityCard(
-                        title: appLocalizations.activities_trekking_title,
-                        image: 'images/trekking.jpg',
-                        description:
-                            appLocalizations.activities_trekking_description,
-                        externalUrl:
-                            'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate',
-                        columnSpan: 3,
-                      ),
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      children: [
+                        Expanded(
+                          child: ActivityCard(
+                            title: appLocalizations.activities_trekking_title,
+                            image: 'images/trekking.jpg',
+                            description: appLocalizations
+                                .activities_trekking_description,
+                            externalUrl:
+                                'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate',
+                            imageHeight: imageHeight,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: ActivityCard(
+                            title: appLocalizations.activities_cycling_title,
+                            image: 'images/cycling.webp',
+                            description:
+                                appLocalizations.activities_cycling_description,
+                            externalUrl:
+                                'https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-bici-da-corsa',
+                            imageHeight: imageHeight,
+                            cardContentHeight: 215,
+                          ),
+                        ),
+                        Expanded(
+                          flex: 1,
+                          child: ActivityCard(
+                            title: appLocalizations.activities_ferratata_title,
+                            image: 'images/ferrate.webp',
+                            description: appLocalizations
+                                .activities_ferratata_description,
+                            externalUrl:
+                                'https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori',
+                            imageHeight: imageHeight,
+                            cardContentHeight: 215,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 1,
+                          child: ActivityCard(
+                            title: appLocalizations.activities_climging_title,
+                            image: 'images/climbing.jpg',
+                            description: appLocalizations
+                                .activities_climging_description,
+                            externalUrl:
+                                'https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori',
+                            imageHeight: imageHeight,
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: ActivityCard(
+                            title:
+                                appLocalizations.activities_mountainbike_title,
+                            image: 'images/mountain_bike.webp',
+                            description: appLocalizations
+                                .activities_mountainbike_description,
+                            externalUrl:
+                                'https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-mountain-bike',
+                            imageHeight: imageHeight,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: ActivityCard(
+                            title: appLocalizations.activities_marmots_title,
+                            image: 'images/marmots.png',
+                            description:
+                                appLocalizations.activities_marmots_description,
+                            externalUrl:
+                                'https://www.viaggiosenzascalo.it/dove-incontrare-le-marmotte-in-val-di-fassa-e-vivere-unesperienza-incredibile/',
+                            imageHeight: imageHeight,
+                          ),
+                        ),
+                        Expanded(
+                          flex: 1,
+                          child: ActivityCard(
+                            title: appLocalizations.activities_ski_title,
+                            image: 'images/ski.jpg',
+                            description:
+                                appLocalizations.activities_ski_description,
+                            externalUrl:
+                                'https://www.fassa.com/it/piste-e-impianti/skiarea',
+                            imageHeight: imageHeight,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 1,
+                          child: ActivityCard(
+                            title: appLocalizations.activities_walks_title,
+                            image: 'images/walks.jpg',
+                            description:
+                                appLocalizations.activities_walks_description,
+                            externalUrl:
+                                'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate/percorsi-a-piedi',
+                            imageHeight: imageHeight,
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: ActivityCard(
+                            title: appLocalizations.activities_paraglide_title,
+                            image: 'images/paragliding.jpg',
+                            description: appLocalizations
+                                .activities_paraglide_description,
+                            externalUrl: 'https://fassafly.com/',
+                            imageHeight: imageHeight,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.max,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      flex: 2,
-                      child: ActivityCard(
-                        title: appLocalizations.activities_cycling_title,
-                        image: 'images/cycling.webp',
-                        description:
-                            appLocalizations.activities_cycling_description,
-                        externalUrl:
-                            'https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-bici-da-corsa',
-                        columnSpan: 2,
-                        cardContentHeight: 215,
-                      ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: ActivityCard(
-                        title: appLocalizations.activities_ferratata_title,
-                        image: 'images/ferrate.webp',
-                        description:
-                            appLocalizations.activities_ferratata_description,
-                        externalUrl:
-                            'https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori',
-                        columnSpan: 1,
-                        cardContentHeight: 215,
-                      ),
-                    ),
-                  ],
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.max,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      flex: 1,
-                      child: ActivityCard(
-                        title: appLocalizations.activities_climging_title,
-                        image: 'images/climbing.jpg',
-                        description:
-                            appLocalizations.activities_climging_description,
-                        externalUrl:
-                            'https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori',
-                        columnSpan: 1,
-                      ),
-                    ),
-                    Expanded(
-                      flex: 2,
-                      child: ActivityCard(
-                        title: appLocalizations.activities_mountainbike_title,
-                        image: 'images/mountain_bike.webp',
-                        description: appLocalizations
-                            .activities_mountainbike_description,
-                        externalUrl:
-                            'https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-mountain-bike',
-                        columnSpan: 2,
-                      ),
-                    ),
-                  ],
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.max,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      flex: 2,
-                      child: ActivityCard(
-                        title: appLocalizations.activities_marmots_title,
-                        image: 'images/marmots.png',
-                        description:
-                            appLocalizations.activities_marmots_description,
-                        externalUrl:
-                            'https://www.viaggiosenzascalo.it/dove-incontrare-le-marmotte-in-val-di-fassa-e-vivere-unesperienza-incredibile/',
-                        columnSpan: 2,
-                      ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: ActivityCard(
-                        title: appLocalizations.activities_ski_title,
-                        image: 'images/ski.jpg',
-                        description:
-                            appLocalizations.activities_ski_description,
-                        externalUrl:
-                            'https://www.fassa.com/it/piste-e-impianti/skiarea',
-                        columnSpan: 1,
-                      ),
-                    ),
-                  ],
-                ),
-                Row(
-                  mainAxisSize: MainAxisSize.max,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      flex: 1,
-                      child: ActivityCard(
-                        title: appLocalizations.activities_walks_title,
-                        image: 'images/walks.jpg',
-                        description:
-                            appLocalizations.activities_walks_description,
-                        externalUrl:
-                            'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate/percorsi-a-piedi',
-                        columnSpan: 1,
-                      ),
-                    ),
-                    Expanded(
-                      flex: 2,
-                      child: ActivityCard(
-                        title: appLocalizations.activities_paraglide_title,
-                        image: 'images/paragliding.jpg',
-                        description:
-                            appLocalizations.activities_paraglide_description,
-                        externalUrl: 'https://fassafly.com/',
-                        columnSpan: 2,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                );
+              },
             ),
           ],
         ),
@@ -185,7 +195,7 @@ class ActivityCard extends StatelessWidget {
     required this.image,
     required this.description,
     required this.externalUrl,
-    required this.columnSpan,
+    required this.imageHeight,
     this.cardContentHeight,
   }) : super(key: key);
 
@@ -193,7 +203,7 @@ class ActivityCard extends StatelessWidget {
   final String image;
   final String description;
   final String externalUrl;
-  final int columnSpan;
+  final double imageHeight;
   final double? cardContentHeight;
 
   @override
@@ -243,21 +253,14 @@ class ActivityCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             child: LayoutBuilder(
-              builder: (context, constraints) {
-                final givenWidth = constraints.maxWidth;
-                final columnWidth = givenWidth / columnSpan;
-                final stepLength = columnWidth / 4;
-                double height = (stepLength * 3).floor() as double;
-
-                return SizedBox(
-                  width: givenWidth,
-                  height: height,
-                  child: Image.asset(
-                    image,
-                    fit: BoxFit.cover,
-                  ),
-                );
-              },
+              builder: (context, constraints) => SizedBox(
+                width: constraints.maxWidth,
+                height: imageHeight,
+                child: Image.asset(
+                  image,
+                  fit: BoxFit.cover,
+                ),
+              ),
             ),
           ),
           Container(
