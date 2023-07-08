@@ -14,7 +14,8 @@ class ActivitiesSection extends StatelessWidget {
     final displaySmall = theme.textTheme.displaySmall?.copyWith(
       color: theme.colorScheme.onSurface,
     );
-    final isMobile = MediaQuery.of(context).isMobile;
+    final mediaQuery = MediaQuery.of(context);
+    final isMobile = mediaQuery.isMobile;
 
     return ConstraintedSection(
       child: Container(
@@ -35,7 +36,9 @@ class ActivitiesSection extends StatelessWidget {
             LayoutBuilder(
               builder: (context, constraints) {
                 var givenWidth = constraints.maxWidth;
-                var columnCount = !isMobile ? 3 : 1;
+                var columnCount = !isMobile
+                    ? 3
+                    : (mediaQuery.size.width >= mediaQuery.size.height ? 2 : 1);
                 var columnWidth = givenWidth / columnCount;
                 var imageHeight = columnWidth / 4 * 3;
 
