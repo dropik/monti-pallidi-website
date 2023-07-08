@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:monti_pallidi_website/media_query_helper.dart';
 import 'package:monti_pallidi_website/utils.dart';
 import 'package:monti_pallidi_website/widgets/pages/constrainted_section.dart';
 
@@ -13,10 +14,11 @@ class ActivitiesSection extends StatelessWidget {
     final displaySmall = theme.textTheme.displaySmall?.copyWith(
       color: theme.colorScheme.onSurface,
     );
+    final isMobile = MediaQuery.of(context).isMobile;
 
     return ConstraintedSection(
       child: Container(
-        padding: const EdgeInsets.only(top: 96, bottom: 16),
+        padding: EdgeInsets.only(top: 96, bottom: !isMobile ? 16 : 0),
         constraints: const BoxConstraints(maxWidth: 1500),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -33,14 +35,13 @@ class ActivitiesSection extends StatelessWidget {
             LayoutBuilder(
               builder: (context, constraints) {
                 var givenWidth = constraints.maxWidth;
-                var columnCount = 3;
+                var columnCount = !isMobile ? 3 : 1;
                 var columnWidth = givenWidth / columnCount;
                 var imageHeight = columnWidth / 4 * 3;
 
                 return Column(
                   children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.max,
+                    _AdaptiveRow(
                       children: [
                         Expanded(
                           child: ActivityCard(
@@ -50,14 +51,12 @@ class ActivitiesSection extends StatelessWidget {
                                 .activities_trekking_description,
                             externalUrl:
                                 'https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate',
-                            imageHeight: imageHeight * 1.5,
+                            imageHeight: imageHeight * (!isMobile ? 1.5 : 1),
                           ),
                         ),
                       ],
                     ),
-                    Row(
-                      mainAxisSize: MainAxisSize.max,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    _AdaptiveRow(
                       children: [
                         Expanded(
                           flex: 2,
@@ -87,9 +86,7 @@ class ActivitiesSection extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Row(
-                      mainAxisSize: MainAxisSize.max,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    _AdaptiveRow(
                       children: [
                         Expanded(
                           flex: 1,
@@ -120,9 +117,7 @@ class ActivitiesSection extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Row(
-                      mainAxisSize: MainAxisSize.max,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    _AdaptiveRow(
                       children: [
                         Expanded(
                           flex: 2,
@@ -152,9 +147,7 @@ class ActivitiesSection extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Row(
-                      mainAxisSize: MainAxisSize.max,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    _AdaptiveRow(
                       children: [
                         Expanded(
                           flex: 1,
@@ -222,6 +215,7 @@ class ActivityCard extends StatelessWidget {
       color: theme.colorScheme.onSurface,
     );
     final appLocalizations = AppLocalizations.of(context);
+    final isMobile = MediaQuery.of(context).isMobile;
 
     final cardBodyWidgets = <Widget>[
       Container(
@@ -231,7 +225,11 @@ class ActivityCard extends StatelessWidget {
           style: bodyMedium,
         ),
       ),
-      const SizedBox(width: 8, height: 8),
+      if (!isMobile) ...[
+        const SizedBox(height: 8),
+      ] else ...[
+        const SizedBox(height: 32),
+      ],
       Align(
         alignment: Alignment.centerRight,
         child: TextButton(
@@ -286,7 +284,7 @@ class ActivityCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
                 Container(
-                  constraints: cardContentHeight != null
+                  constraints: !isMobile && cardContentHeight != null
                       ? BoxConstraints(maxHeight: cardContentHeight!)
                       : null,
                   child: Column(
@@ -301,5 +299,33 @@ class ActivityCard extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class _AdaptiveRow extends StatelessWidget {
+  const _AdaptiveRow({
+    Key? key,
+    required this.children,
+  }) : super(key: key);
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final isMobile = MediaQuery.of(context).isMobile;
+
+    if (!isMobile) {
+      return Row(
+        mainAxisSize: MainAxisSize.max,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: children,
+      );
+    } else {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: children.map((e) => Row(children: [e])).toList(),
+      );
+    }
   }
 }

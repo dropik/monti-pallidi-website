@@ -22,7 +22,7 @@ class HeaderSection extends StatelessWidget {
     final appLocalizations = AppLocalizations.of(context);
 
     return Container(
-      constraints: BoxConstraints.tightFor(height: min(1100, minHeight)),
+      constraints: BoxConstraints.tightFor(height: min(1300, minHeight)),
       decoration: BoxDecoration(
         image: DecorationImage(
           image: const AssetImage('images/activities_main.jpg'),
