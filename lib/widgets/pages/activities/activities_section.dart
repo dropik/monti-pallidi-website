@@ -22,14 +22,14 @@ class ActivitiesSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 800),
+              constraints: const BoxConstraints(maxWidth: 1000),
               child: Text(
-                'Scegli una fra le numerose attivita montanare che fa per te!',
+                appLocalizations.activities_section_headline,
                 style: displaySmall,
                 textAlign: TextAlign.center,
               ),
             ),
-            const SizedBox(height: 96),
+            const SizedBox(height: 140),
             LayoutBuilder(
               builder: (context, constraints) {
                 var givenWidth = constraints.maxWidth;
