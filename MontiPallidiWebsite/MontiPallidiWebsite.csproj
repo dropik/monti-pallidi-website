@@ -140,8 +140,52 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="favicon.ico" />
+    <Content Include="favicon.png" />
+    <Content Include="Images\background_main.jpg" />
+    <Content Include="Images\background_main_mobile.jpg" />
+    <Content Include="Images\bike.jpg" />
+    <Content Include="Images\climbing.jpg" />
+    <Content Include="Images\dolomiti_superski.png" />
+    <Content Include="Images\elf.png" />
+    <Content Include="Images\germany.png" />
+    <Content Include="Images\italy.png" />
+    <Content Include="Images\logo_dark.png" />
+    <Content Include="Images\logo_main.png" />
+    <Content Include="Images\logo_shrinked.png" />
+    <Content Include="Images\logo_shrinked_light.png" />
+    <Content Include="Images\monti-pallidi-og-image.jpg" />
+    <Content Include="Images\mountain.png" />
+    <Content Include="Images\russia.png" />
+    <Content Include="Images\section2.jpg" />
+    <Content Include="Images\section3_slide1.jpg" />
+    <Content Include="Images\section3_slide2.jpg" />
+    <Content Include="Images\ski.jpg" />
+    <Content Include="Images\trekking.jpg" />
+    <Content Include="Images\trentino.png" />
+    <Content Include="Images\uk.png" />
+    <Content Include="Images\val_di_fassa.png" />
+    <Content Include="robots.txt" />
+    <Content Include="Styles\fontawesome\css\all.css" />
+    <Content Include="Styles\fontawesome\css\all.min.css" />
+    <Content Include="Styles\fontawesome\css\brands.css" />
+    <Content Include="Styles\fontawesome\css\brands.min.css" />
+    <Content Include="Styles\fontawesome\css\fontawesome.css" />
+    <Content Include="Styles\fontawesome\css\fontawesome.min.css" />
+    <Content Include="Styles\fontawesome\css\regular.css" />
+    <Content Include="Styles\fontawesome\css\regular.min.css" />
+    <Content Include="Styles\fontawesome\css\solid.css" />
+    <Content Include="Styles\fontawesome\css\solid.min.css" />
+    <Content Include="Styles\fontawesome\css\svg-with-js.css" />
+    <Content Include="Styles\fontawesome\css\svg-with-js.min.css" />
+    <Content Include="Styles\fontawesome\css\v4-font-face.css" />
+    <Content Include="Styles\fontawesome\css\v4-font-face.min.css" />
+    <Content Include="Styles\fontawesome\css\v4-shims.css" />
+    <Content Include="Styles\fontawesome\css\v4-shims.min.css" />
+    <Content Include="Styles\fontawesome\css\v5-font-face.css" />
+    <Content Include="Styles\fontawesome\css\v5-font-face.min.css" />
     <Content Include="Global.asax" />
+    <Content Include="Scripts\script.js" />
+    <Content Include="Styles\style.css" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -158,10 +202,20 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
-    <Folder Include="Scripts\" />
-    <Folder Include="Styles\" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Fonts\Roboto\Roboto-Medium-webfont.ttf" />
+    <Content Include="Fonts\Roboto\Roboto-Medium-webfont.woff" />
+    <Content Include="Fonts\Roboto\Roboto-Regular-webfont.ttf" />
+    <Content Include="Fonts\Roboto\Roboto-Regular-webfont.woff" />
+    <Content Include="Styles\fontawesome\webfonts\fa-brands-400.ttf" />
+    <Content Include="Styles\fontawesome\webfonts\fa-brands-400.woff2" />
+    <Content Include="Styles\fontawesome\webfonts\fa-regular-400.ttf" />
+    <Content Include="Styles\fontawesome\webfonts\fa-regular-400.woff2" />
+    <Content Include="Styles\fontawesome\webfonts\fa-solid-900.ttf" />
+    <Content Include="Styles\fontawesome\webfonts\fa-solid-900.woff2" />
+    <Content Include="Styles\fontawesome\webfonts\fa-v4compatibility.ttf" />
+    <Content Include="Styles\fontawesome\webfonts\fa-v4compatibility.woff2" />
     <None Include="packages.config" />
   </ItemGroup>
   <PropertyGroup>

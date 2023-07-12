@@ -1,33 +1,348 @@
-﻿@{
-    ViewBag.Title = "Home Page";
-}
-
-<main>
-    <section class="row" aria-labelledby="aspnetTitle">
-        <h1 id="title">ASP.NET</h1>
-        <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
-        <p><a href="https://asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
-    </section>
-
-    <div class="row">
-        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-            <h2 id="gettingStartedTitle">Getting started</h2>
-            <p>
-                ASP.NET MVC gives you a powerful, patterns-based way to build dynamic websites that
-                enables a clean separation of concerns and gives you full control over markup
-                for enjoyable, agile development.
-            </p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301865">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="librariesTitle">
-            <h2 id="librariesTitle">Get more libraries</h2>
-            <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301866">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="hostingTitle">
-            <h2 id="hostingTitle">Web Hosting</h2>
-            <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
-        </section>
+﻿<header>
+    <a title="Monti Pallidi" class="logo-container" href="/"></a>
+    <div class="actions">
+        <div class="backdrop"></div>
+        <a class="button button-outlined-dark no-icon" href="/">
+            <div class="state-layer">
+                <span>Home</span>
+            </div>
+        </a>
+        <a class="button button-text-dark no-icon" href="/app/rifugio/">
+            <div class="state-layer">
+                <span>Rifugio</span>
+            </div>
+        </a>
+        <a class="button button-text-dark no-icon" href="/app/activities/">
+            <div class="state-layer">
+                <span>Attività</span>
+            </div>
+        </a>
+        <a class="button button-text-dark no-icon" href="/app/contactus/">
+            <div class="state-layer">
+                <span>Contattaci</span>
+            </div>
+        </a>
+        <div class="primary-actions">
+            <div>
+                <div id="languagesMenuButton"
+                     class="button button-tonal-dark with-leading-icon">
+                    <div class="state-layer">
+                        <img src="/images/italy.png"
+                             alt="italiano"
+                             width="20"
+                             height="20" />
+                        <span>Italiano</span>
+                        <i class="fa-solid fa-caret-down leading-icon"></i>
+                    </div>
+                </div>
+                <div class="languages-menu">
+                    <ul>
+                        <li>
+                            <a href="/it/" class="button active">
+                                <div class="state-layer">
+                                    <img src="/images/italy.png"
+                                         alt="italiano"
+                                         width="20"
+                                         height="20" />
+                                    <span>Italiano</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/de/" class="button" data-locale="de">
+                                <div class="state-layer">
+                                    <img src="/images/germany.png"
+                                         alt="Deutsch"
+                                         width="20"
+                                         height="20" />
+                                    <span>Deutsch</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/en/" class="button" data-locale="en">
+                                <div class="state-layer">
+                                    <img src="/images/uk.png"
+                                         alt="english"
+                                         width="20"
+                                         height="20" />
+                                    <span>English</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/ru/" class="button" data-locale="ru">
+                                <div class="state-layer">
+                                    <img src="/images/russia.png"
+                                         alt="русский"
+                                         width="20"
+                                         height="20" />
+                                    <span>Русский</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <a class="button button-filled-dark"
+               href="https://secure.iperbooking.net/be/it/rifugio-monti-pallidi/"
+               target="_blank"
+               rel="noopener noreferrer">
+                <div class="state-layer">
+                    <i class="fa-regular fa-bookmark"></i>
+                    <span>Prenota ora</span>
+                </div>
+            </a>
+        </div>
     </div>
+    <div id="showAppBar" class="button button-text-dark icon-button">
+        <div class="state-layer">
+            <i class="toggle-button-icon fa-solid fa-bars"></i>
+        </div>
+    </div>
+</header>
+<main>
+    <section id="section1">
+        <div class="background-container">
+            <div class="overlay"></div>
+        </div>
+        <div class="headline-container">
+            <div class="free-space-half"></div>
+            <div class="headline-vertical-align">
+                <div class="headline-horizontal-align">
+                    <h1>
+                        Il tuo rifugio nelle Alpi
+                        <img src="/images/mountain.png"
+                             alt="montagna"
+                             width="57"
+                             height="57" />
+                    </h1>
+                </div>
+            </div>
+        </div>
+        <div class="secondary-container">
+            <div class="center-container">
+                <h2>
+                    Rifugio escursionistico in Val di Fassa. Offre un ottimo punto di
+                    partenza per trekking, sci o arrampicata. Ed è un posto tranquillo
+                    per una vacanza con la famiglia.
+                </h2>
+            </div>
+            <div class="center-container button-container">
+                <a class="button button-filled-dark"
+                   href="https://secure.iperbooking.net/be/it/rifugio-monti-pallidi/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <div class="state-layer">
+                        <i class="fa-regular fa-bookmark"></i>
+                        <span>Prenota ora</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section id="section2">
+        <div class="image-container"></div>
+        <div class="text-container">
+            <h2>Prenditi il tempo per una favola</h2>
+            <p>
+                Il posto magico ideale per passare una vacanza nelle Alpi insieme
+                con tutta la tua famiglia. L&apos;ambiente rustico e tradizionale
+                ladino del Rifugio ti farà sentire a casa per tutta la permanenza. E
+                non perdere l&apos;occasione di assaggiare i nostri piatti tipici
+                della Val di Fassa e Trentino.
+            </p>
+            <a class="button button-outlined" href="/app/rifugio/">
+                <div class="state-layer">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>Scopri le stanze</span>
+                </div>
+            </a>
+        </div>
+        <img src="/images/elf.png" alt="nano" class="elf-image" />
+    </section>
+    <section id="section3">
+        <div class="background-container slider">
+            <div class="background-container slide active" data-slide="0"></div>
+            <div class="background-container slide" data-slide="1"></div>
+            <div class="overlay"></div>
+            <div class="controls">
+                <div class="slider-control active" data-slide="0">
+                    <div class="state-layer"></div>
+                </div>
+                <div class="slider-control" data-slide="1"></div>
+            </div>
+        </div>
+        <div class="center-container">
+            <div class="text-container">
+                <h2>Goditi la natura in tranquilità</h2>
+                <p>
+                    Noi a Monti Pallidi sappiamo quanto è importante ritrovarti da
+                    solo fra la bellezza di questi luoghi per apprezzare davvero le
+                    montagne, boschi, cascate e fiumi. Ed a Monti Pallidi essendo
+                    all'altezza di 1850m, poco fuori dal comune di Canazei, siamo in
+                    un posto perfetto per farti dimenticare per un istante delle città
+                    e godere la natura così com&apos;è.
+                </p>
+            </div>
+        </div>
+        <div class="free-space-half"></div>
+    </section>
+    <section id="section4">
+        <h2>Scopri le attività sportive da fare nelle nostre zone.</h2>
+        <div class="activity-tabs">
+            <div class="button button-outlined tab-left active" data-tab="0">
+                <div class="state-layer">
+                    <i class="fa-solid fa-person-hiking"></i>
+                    <span>Trekking</span>
+                </div>
+            </div>
+            <div class="button button-outlined tab-middle" data-tab="1">
+                <div class="state-layer">
+                    <i class="fa-solid fa-person-biking"></i>
+                    <span>Bici</span>
+                </div>
+            </div>
+            <div class="button button-outlined tab-middle" data-tab="2">
+                <div class="state-layer">
+                    <i class="fa-solid fa-mountain-sun"></i>
+                    <span>Arrampicata</span>
+                </div>
+            </div>
+            <div class="button button-outlined tab-right" data-tab="3">
+                <div class="state-layer">
+                    <i class="fa-solid fa-person-skiing"></i>
+                    <span>Sci</span>
+                </div>
+            </div>
+        </div>
+        <div class="tab-container">
+            <div class="tab active" data-tab="0">
+                <div class="image-container"></div>
+                <div class="text-container">
+                    <h3>Trekking</h3>
+                    <p>
+                        Numerosi percorsi nel Gruppo del Sella che puoi iniziare senza
+                        toccare neanche il volante della tua macchina partendo
+                        direttamente dal Rifugio Monti Pallidi. Raggiungi facilmente il
+                        Passo Sella o il Passo Pordoi e tutti i sentieri collegati.
+                    </p>
+                    <a class="button button-outlined" href="/app/activities/">
+                        <div class="state-layer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>Scopri attività</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="tab" data-tab="1">
+                <div class="image-container"></div>
+                <div class="text-container">
+                    <h3>Bici</h3>
+                    <p>
+                        Fai i famosi e spettacolari quattro passi del Gruppo del Sella
+                        in bici. O trova i percorsi di mountain bike. Per un intenditore
+                        di bici è un posto perfetto.
+                    </p>
+                    <a class="button button-outlined" href="/app/activities/">
+                        <div class="state-layer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>Scopri attività</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="tab" data-tab="2">
+                <div class="image-container"></div>
+                <div class="text-container">
+                    <h3>Arrampicata</h3>
+                    <p>
+                        Come sarebbe una vacanza nelle Alpi senza un&apos;attività
+                        alpinistica? Sia in palestra che all&apos;aperto in Val di Fassa
+                        trovi la via perfetta per te.
+                    </p>
+                    <a class="button button-outlined" href="/app/activities/">
+                        <div class="state-layer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>Scopri attività</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="tab" data-tab="3">
+                <div class="image-container"></div>
+                <div class="text-container">
+                    <h3>Sci</h3>
+                    <p>
+                        Il Dolomiti Superski è in immediata vicinanza dal Rifugio Monti
+                        Pallidi. Puoi iniziare partendo dal Pian Frataces o Pecol. E non
+                        dimenticare la Marmolada, la cima più alta delle Dolomiti, che è
+                        anche accessibile con soli sci.
+                    </p>
+                    <a class="button button-outlined" href="/app/activities/">
+                        <div class="state-layer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>Scopri attività</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
+<footer>
+    <section id="contacts">
+        <h2>Ti aspettiamo da noi</h2>
+        <div class="bottom-container">
+            <div class="contacts-container">
+                <a class="button button-text" href="mailto:rifugio@montipallidi.it">
+                    <div class="state-layer">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>rifugio@montipallidi.it</span>
+                    </div>
+                </a>
+                <a class="button button-text" href="tel:+390462602288">
+                    <div class="state-layer">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+39 0462 602288</span>
+                    </div>
+                </a>
+            </div>
+            <div class="logo-container"></div>
+            <h4>Strada del Sella, 2, Canazei (TN), 38032, Italia</h4>
+        </div>
+    </section>
+    <section id="refs">
+        <div class="external">
+            <a id="fassa"
+               class="logo-container"
+               title="Val di Fassa"
+               href="https://www.fassa.com/"
+               target="_blank"
+               rel="noopener noreferrer"></a>
+            <a id="trentino"
+               class="logo-container"
+               title="Trentino"
+               href="https://www.visittrentino.info/"
+               target="_blank"
+               rel="noopener noreferrer"></a>
+            <a id="superski"
+               class="logo-container"
+               title="Dolomiti Superski"
+               href="https://www.dolomitisuperski.com/"
+               target="_blank"
+               rel="noopener noreferrer"></a>
+        </div>
+        <div class="social">
+            <a class="button button-text-dark icon-button"
+               title="facebook"
+               href="https://www.facebook.com/rifugiomontipallidi/"
+               target="_blank"
+               rel="noopener noreferrer">
+                <div class="state-layer">
+                    <i class="fa-brands fa-facebook"></i>
+                </div>
+            </a>
+        </div>
+    </section>
+</footer>
