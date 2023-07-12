@@ -1,4 +1,8 @@
-﻿<header>
+﻿@using MontiPallidiWebsite.Models
+@{ 
+    var localization = (AppLocalization)ViewBag.Localization;
+}
+<header>
     <a title="Monti Pallidi" class="logo-container" href="/"></a>
     <div class="actions">
         <div class="backdrop"></div>
@@ -111,7 +115,7 @@
             <div class="headline-vertical-align">
                 <div class="headline-horizontal-align">
                     <h1>
-                        Il tuo rifugio nelle Alpi
+                        @localization.MainSection.Title
                         <img src="/images/mountain.png"
                              alt="montagna"
                              width="57"

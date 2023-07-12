@@ -137,6 +137,7 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\AppLocalization.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -199,10 +200,7 @@
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="App_Data\" />
-    <Folder Include="Models\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Content Include="Fonts\Roboto\Roboto-Medium-webfont.ttf" />
     <Content Include="Fonts\Roboto\Roboto-Medium-webfont.woff" />
@@ -216,6 +214,8 @@
     <Content Include="Styles\fontawesome\webfonts\fa-solid-900.woff2" />
     <Content Include="Styles\fontawesome\webfonts\fa-v4compatibility.ttf" />
     <Content Include="Styles\fontawesome\webfonts\fa-v4compatibility.woff2" />
+    <Content Include="l10n\it.json" />
+    <Content Include="l10n\en.json" />
     <None Include="packages.config" />
   </ItemGroup>
   <PropertyGroup>

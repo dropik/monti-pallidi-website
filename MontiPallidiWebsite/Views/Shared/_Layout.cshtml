@@ -1,5 +1,10 @@
 ﻿<!DOCTYPE html>
-<html lang="it">
+@using MontiPallidiWebsite.Models
+
+@{
+    var localization = (AppLocalization)ViewBag.Localization;
+}
+<html lang="@localization.Locale">
 <head>
     <meta charset="utf-8" />
     <link rel="icon" href="favicon.png" />
