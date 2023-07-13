@@ -1,4 +1,6 @@
 ﻿using MontiPallidiWebsite.Models;
+using System.Globalization;
+using System.Linq;
 using System.Web.Mvc;
 
 namespace MontiPallidiWebsite.Controllers
@@ -11,33 +13,50 @@ namespace MontiPallidiWebsite.Controllers
             var locale = "it";
             if (acceptLanguage != null)
             {
-                locale = acceptLanguage.Split(',')[0].Split(';')[0];
+                var foundLocales = acceptLanguage.Split(',')
+                    .Select(g =>
+                    {
+                        var groupSplit = g.Split(new string[] { ";q=" }, System.StringSplitOptions.RemoveEmptyEntries);
+                        return new
+                        {
+                            Locale = groupSplit[0],
+                            Quality = groupSplit.Length > 1 ? double.Parse(groupSplit[1], CultureInfo.InvariantCulture) : 1,
+                        };
+                    })
+                    .OrderByDescending(l => l.Quality);
 
-                try
+                foreach (var foundLocale in foundLocales)
                 {
-                    var culture = new System.Globalization.CultureInfo(locale);
-                    locale = culture.TwoLetterISOLanguageName;
-                }
-                catch (System.Exception)
-                {
-                    locale = "it";
+
+                    try
+                    {
+                        var culture = new CultureInfo(foundLocale.Locale);
+                        locale = culture.TwoLetterISOLanguageName;
+                        if (System.IO.File.Exists(Server.MapPath($"~/l10n/{locale}.json")))
+                        {
+                            break;
+                        }
+                        else
+                        {
+                            locale = "it";
+                        }
+                    }
+                    catch (System.Exception)
+                    {
+                        locale = "it";
+                    }
                 }
             }
 
-            var appLocalization = new AppLocalization();
-
-            if (!System.IO.File.Exists(Server.MapPath($"~/l10n/{locale}.json")))
-            {
-                locale = "it";
-            }
+            var localization = new Localization();
 
             using (var sr = System.IO.File.OpenText(Server.MapPath($"~/l10n/{locale}.json")))
             {
                 var json = sr.ReadToEnd();
-                appLocalization = Newtonsoft.Json.JsonConvert.DeserializeObject<AppLocalization>(json);
+                localization = Newtonsoft.Json.JsonConvert.DeserializeObject<Localization>(json);
             }
 
-            ViewBag.Localization = appLocalization;
+            ViewBag.Localization = localization;
 
             return View();
         }

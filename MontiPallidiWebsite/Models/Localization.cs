@@ -1,6 +1,6 @@
 ﻿namespace MontiPallidiWebsite.Models
 {
-    public class AppLocalization
+    public class Localization
     {
         public string Locale { get; set; } = "";
         public MainSection MainSection { get; set; } = new MainSection();
