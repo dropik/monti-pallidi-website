@@ -1,7 +1,72 @@
 ﻿@using MontiPallidiWebsite.Models
-@{ 
+@{
     var localization = (Localization)ViewBag.Localization;
 }
+
+@functions {
+        public string GetLocaleImage(string locale)
+        {
+            switch (locale)
+            {
+                case "it":
+                    return "italy.png";
+                case "de":
+                    return "germany.png";
+                case "en":
+                    return "uk.png";
+                case "ru":
+                    return "russia.png";
+                default:
+                    return "italy.png";
+            }
+        }
+
+        public string GetLocaleImageAlt(string locale)
+        {
+            switch (locale)
+            {
+                case "it":
+                    return "italiano";
+                case "de":
+                    return "Deutsch";
+                case "en":
+                    return "english";
+                case "ru":
+                    return "русский";
+                default:
+                    return "italiano";
+            }
+        }
+
+        public string GetLocaleName(string locale)
+        {
+            switch (locale)
+            {
+                case "it":
+                    return "Italiano";
+                case "de":
+                    return "Deutsch";
+                case "en":
+                    return "English";
+                case "ru":
+                    return "Русский";
+                default:
+                    return "Italiano";
+            }
+        }
+
+        public string GetLocalizationButtonClass(Localization localization, string locale)
+        {
+            if (localization.Locale == locale)
+            {
+                return "button active";
+            }
+            else
+            {
+                return "button";
+            }
+        }
+    }
 <header>
     <a title="Monti Pallidi" class="logo-container" href="/"></a>
     <div class="actions">
@@ -31,18 +96,18 @@
                 <div id="languagesMenuButton"
                      class="button button-tonal-dark with-leading-icon">
                     <div class="state-layer">
-                        <img src="/images/italy.png"
-                             alt="italiano"
+                        <img src="/images/@GetLocaleImage(localization.Locale)"
+                             alt="@GetLocaleImageAlt(localization.Locale)"
                              width="20"
                              height="20" />
-                        <span>Italiano</span>
+                        <span>@GetLocaleName(localization.Locale)</span>
                         <i class="fa-solid fa-caret-down leading-icon"></i>
                     </div>
                 </div>
                 <div class="languages-menu">
                     <ul>
                         <li>
-                            <a href="/it/" class="button active">
+                            <a href="/?locale=it" class="@GetLocalizationButtonClass(localization, "it")">
                                 <div class="state-layer">
                                     <img src="/images/italy.png"
                                          alt="italiano"
@@ -53,7 +118,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/de/" class="button" data-locale="de">
+                            <a href="/?locale=de" class="@GetLocalizationButtonClass(localization, "de")">
                                 <div class="state-layer">
                                     <img src="/images/germany.png"
                                          alt="Deutsch"
@@ -64,7 +129,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/en/" class="button" data-locale="en">
+                            <a href="/?locale=en" class="@GetLocalizationButtonClass(localization, "en")">
                                 <div class="state-layer">
                                     <img src="/images/uk.png"
                                          alt="english"
@@ -75,7 +140,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/ru/" class="button" data-locale="ru">
+                            <a href="/?locale=ru" class="@GetLocalizationButtonClass(localization, "ru")">
                                 <div class="state-layer">
                                     <img src="/images/russia.png"
                                          alt="русский"

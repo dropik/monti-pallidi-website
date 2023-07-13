@@ -7,10 +7,42 @@ namespace MontiPallidiWebsite.Controllers
 {
     public class HomeController : Controller
     {
-        public ActionResult Index()
+        private const string LOCALE_PATH = "~/l10n/{0}.json";
+        private const string DEFAULT_LOCALE = "it";
+        private const string LOCALE_COOKIE = "locale";
+
+        public ActionResult Index(string locale)
         {
+
+            locale = DeduceLocale(locale);
+            HttpContext.Response.SetCookie(new System.Web.HttpCookie(LOCALE_COOKIE, locale));
+
+            var localization = new Localization();
+            using (var sr = System.IO.File.OpenText(Server.MapPath(string.Format(LOCALE_PATH, locale))))
+            {
+                var json = sr.ReadToEnd();
+                localization = Newtonsoft.Json.JsonConvert.DeserializeObject<Localization>(json);
+            }
+
+            ViewBag.Localization = localization;
+
+            return View();
+        }
+
+        private string DeduceLocale(string locale)
+        {
+            if (IsLocaleValid(locale))
+            {
+                return locale;
+            }
+
+            locale = HttpContext.Request.Cookies[LOCALE_COOKIE]?.Value;
+            if (IsLocaleValid(locale))
+            {
+                return locale;
+            }
+
             var acceptLanguage = HttpContext.Request.Headers["Accept-Language"];
-            var locale = "it";
             if (acceptLanguage != null)
             {
                 var foundLocales = acceptLanguage.Split(',')
@@ -27,38 +59,25 @@ namespace MontiPallidiWebsite.Controllers
 
                 foreach (var foundLocale in foundLocales)
                 {
-
                     try
                     {
                         var culture = new CultureInfo(foundLocale.Locale);
                         locale = culture.TwoLetterISOLanguageName;
-                        if (System.IO.File.Exists(Server.MapPath($"~/l10n/{locale}.json")))
+                        if (IsLocaleValid(locale))
                         {
-                            break;
-                        }
-                        else
-                        {
-                            locale = "it";
+                            return locale;
                         }
                     }
-                    catch (System.Exception)
-                    {
-                        locale = "it";
-                    }
+                    catch (System.Exception) { }
                 }
             }
 
-            var localization = new Localization();
+            return DEFAULT_LOCALE;
+        }
 
-            using (var sr = System.IO.File.OpenText(Server.MapPath($"~/l10n/{locale}.json")))
-            {
-                var json = sr.ReadToEnd();
-                localization = Newtonsoft.Json.JsonConvert.DeserializeObject<Localization>(json);
-            }
-
-            ViewBag.Localization = localization;
-
-            return View();
+        private bool IsLocaleValid(string locale)
+        {
+            return locale != null && System.IO.File.Exists(Server.MapPath(string.Format(LOCALE_PATH, locale)));
         }
     }
 }

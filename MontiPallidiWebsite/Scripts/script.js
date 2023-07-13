@@ -1,9 +1,6 @@
 ﻿window.onload = function () {
-    var currentLocale = localStorage.getItem("locale");
-    if (currentLocale && currentLocale !== "it") {
-        window.location.replace(window.location.href.replace("/it", `/${currentLocale}`));
-    } else {
-        localStorage.setItem("locale", "it");
+    if (window.location.href.includes("?locale")) {
+        window.location.replace(window.location.origin + window.location.pathname);
     }
 }
 
@@ -314,16 +311,6 @@ function initLanguagesMenu() {
     const backdrop = document.querySelector(".backdrop");
     backdrop.addEventListener("click", (_) => {
         languagesMenuState.update(false);
-    });
-
-    const languageSelectButtons = document.querySelectorAll(".languages-menu .button");
-    languageSelectButtons.forEach((button) => {
-        if (button.dataset === undefined || button.dataset.locale === undefined) {
-            return;
-        }
-        button.addEventListener("click", (_) => {
-            localStorage.setItem("locale", button.dataset.locale);
-        });
     });
 }
 
