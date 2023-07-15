@@ -23,5 +23,17 @@
   "natureSection": {
     "title": "Goditi la natura in tranquilità",
     "description": "Noi a Monti Pallidi sappiamo quanto è importante ritrovarti da solo fra la bellezza di questi luoghi per apprezzare davvero le montagne, boschi, cascate e fiumi. Ed a Monti Pallidi essendo all'altezza di 1850m, poco fuori dal comune di Canazei, siamo in un posto perfetto per farti dimenticare per un istante delle città e godere la natura così com'è."
+  },
+  "activitiesSection": {
+    "title": "Scopri le attività sportive da fare nelle nostre zone.",
+    "trekkingTitle": "Trekking",
+    "trekkingDescription": "Numerosi percorsi nel Gruppo del Sella che puoi iniziare senza toccare neanche il volante della tua macchina partendo direttamente dal Rifugio Monti Pallidi. Raggiungi facilmente il Passo Sella o il Passo Pordoi e tutti i sentieri collegati.",
+    "cyclingTitle": "Bici",
+    "cyclingDescription": "Fai i famosi e spettacolari quattro passi del Gruppo del Sella in bici. O trova i percorsi di mountain bike. Per un intenditore di bici è un posto perfetto.",
+    "climbingTitle": "Arrampicata",
+    "climbingDescription": "Come sarebbe una vacanza nelle Alpi senza un'attività alpinistica? Sia in palestra che all'aperto in Val di Fassa trovi la via perfetta per te.",
+    "skiingTitle": "Sci",
+    "skiingDescription": "Il Dolomiti Superski è in immediata vicinanza dal Rifugio Monti Pallidi. Puoi iniziare partendo dal Pian Frataces o Pecol. E non dimenticare la Marmolada, la cima più alta delle Dolomiti, che è anche accessibile con soli sci.",
+    "goToActivities": "Scopri attività"
   }
 }

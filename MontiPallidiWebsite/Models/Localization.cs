@@ -8,6 +8,7 @@
         public MainSection MainSection { get; set; } = new MainSection();
         public RoomsSection RoomsSection { get; set; } = new RoomsSection();
         public NatureSection NatureSection { get; set; } = new NatureSection();
+        public ActivitiesSection ActivitiesSection { get; set; } = new ActivitiesSection();
     }
 
     public class Head
@@ -40,7 +41,21 @@
 
     public class NatureSection
     {
-        public string Title { get; set; }
-        public string Description { get; set; }
+        public string Title { get; set; } = "";
+        public string Description { get; set; } = "";
+    }
+
+    public class ActivitiesSection
+    {
+        public string Title { get; set; } = "";
+        public string TrekkingTitle { get; set; } = "";
+        public string TrekkingDescription { get; set; } = "";
+        public string CyclingTitle { get; set; } = "";
+        public string CyclingDescription { get; set; } = "";
+        public string ClimbingTitle { get; set; } = "";
+        public string ClimbingDescription { get; set; } = "";
+        public string SkiingTitle { get; set; } = "";
+        public string SkiingDescription { get; set; } = "";
+        public string GoToActivities { get; set; } = "";
     }
 }

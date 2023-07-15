@@ -23,5 +23,17 @@
   "natureSection": {
     "title": "Genieße die Natur in Ruhe",
     "description": "Wir bei Monti Pallidi wissen, wie wichtig es ist, sich inmitten der Schönheit dieser Orte allein wiederzufinden, um die Berge, Wälder, Wasserfälle und Flüsse wirklich zu schätzen. Und in Monti Pallidi, auf einer Höhe von 1850m, etwas außerhalb von Canazei, sind wir an einem perfekten Ort, um dich für einen Moment von der Stadt zu vergessen und die Natur so zu genießen, wie sie ist."
+  },
+  "activitiesSection": {
+    "title": "Entdecke die Sportaktivitäten, die du in unserer Region unternehmen kannst.",
+    "trekkingTitle": "Wandern",
+    "trekkingDescription": "Es gibt zahlreiche Wege in der Sella-Gruppe, die du direkt von der Hütte Monti Pallidi aus starten kannst, ohne einmal das Lenkrad deines Autos zu berühren. Du erreichst problemlos den Sella Pass oder den Pordoi Pass sowie alle verbundenen Wanderwege.",
+    "cyclingTitle": "Radfahren",
+    "cyclingDescription": "Mache die berühmten und spektakulären vier Pässe der Sella-Gruppe mit dem Fahrrad. Oder finde Mountainbike-Strecken. Für einen Fahrradliebhaber ist es ein perfekter Ort.",
+    "climbingTitle": "Klettern",
+    "climbingDescription": "Wie wäre ein Urlaub in den Alpen ohne alpine Aktivitäten? Egal ob in der Halle oder im Freien, im Fassatal findest du den perfekten Klettersteig für dich.",
+    "skiingTitle": "Skifahren",
+    "skiingDescription": "Das Dolomiti Superski liegt unmittelbar in der Nähe der Hütte Monti Pallidi. Du kannst vom Pian Frataces oder Pecol aus starten. Und vergiss nicht die Marmolada, den höchsten Gipfel der Dolomiten, der auch nur mit Skiern erreichbar ist.",
+    "goToActivities": "Entdecke Aktivitäten"
   }
 }
