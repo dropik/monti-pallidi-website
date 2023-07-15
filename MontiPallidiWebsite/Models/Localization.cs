@@ -20,10 +20,9 @@
 
     public class Header
     {
-        public string Home { get; set; } = "";
+        public string Rooms { get; set; } = "";
         public string Rifugio { get; set; } = "";
         public string Activities { get; set; } = "";
-        public string ContactUs { get; set; } = "";
         public string BookNow { get; set; } = "";
     }
 

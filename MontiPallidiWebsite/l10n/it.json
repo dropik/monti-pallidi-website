@@ -5,10 +5,9 @@
     "description": "Rifugio escursionistico in Val di Fassa. Offre un ottimo punto di partenza per trekking, sci o arrampicata. Ed è un posto tranquillo per una vacanza con la famiglia."
   },
   "header": {
-    "home": "Home",
+    "rooms": "Stanze",
     "rifugio": "Rifugio",
     "activities": "Attività",
-    "contactUs": "Contattaci",
     "bookNow": "Prenota ora"
   },
   "mainSection": {

@@ -5,10 +5,9 @@
     "description": "Hiking chalet in Val di Fassa. It offers an excellent starting point for hiking, skiing, or climbing. And it's a peaceful place for a family vacation."
   },
   "header": {
-    "home": "Home",
+    "rooms": "Rooms",
     "rifugio": "Chalet",
     "activities": "Activities",
-    "contactUs": "Contact Us",
     "bookNow": "Book now"
   },
   "mainSection": {

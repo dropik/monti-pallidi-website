@@ -214,6 +214,14 @@ header.shrinked {
         padding-top: 0;
     }
 
+    header.shrinked .primary-actions {
+        gap: 0;
+    }
+
+    header.shrinked #languagesMenuButton {
+        display: none;
+    }
+
 .languages-menu {
     position: relative;
     z-index: 9999;
@@ -1058,7 +1066,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
             bottom: 1rem;
             flex-direction: column;
             width: calc(100% - 2rem);
-            gap: 1rem;
+            gap: 1rem !important;
             max-width: 400px;
         }
 
@@ -1095,6 +1103,10 @@ header.show-actions .button-outlined-dark:active .state-layer {
                 header.show-actions .logo-container.ru,
                 header.shrinked .logo-container.ru {
                     background-image: url("/images/ru/logo_shrinked.png");
+                }
+
+                header.shrinked #languagesMenuButton {
+                    display: block;
                 }
 
     #showAppBar {
