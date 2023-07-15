@@ -9,6 +9,7 @@
         public RoomsSection RoomsSection { get; set; } = new RoomsSection();
         public NatureSection NatureSection { get; set; } = new NatureSection();
         public ActivitiesSection ActivitiesSection { get; set; } = new ActivitiesSection();
+        public Footer Footer { get; set; } = new Footer();
     }
 
     public class Head
@@ -57,5 +58,11 @@
         public string SkiingTitle { get; set; } = "";
         public string SkiingDescription { get; set; } = "";
         public string GoToActivities { get; set; } = "";
+    }
+
+    public class Footer
+    {
+        public string Title { get; set; } = "";
+        public string Address { get; set; } = "";
     }
 }
