@@ -216,6 +216,8 @@
     <Content Include="Styles\fontawesome\webfonts\fa-v4compatibility.woff2" />
     <Content Include="l10n\it.json" />
     <Content Include="l10n\en.json" />
+    <Content Include="l10n\de.json" />
+    <Content Include="l10n\ru.json" />
     <None Include="packages.config" />
   </ItemGroup>
   <PropertyGroup>
