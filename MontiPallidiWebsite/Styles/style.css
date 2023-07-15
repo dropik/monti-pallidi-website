@@ -79,12 +79,27 @@ header {
 }
 
     header .logo-container {
-        background-image: url("/images/logo_main.png");
         width: 272px;
         height: 174px;
         flex-shrink: 0;
         margin-right: 2rem;
     }
+
+        header .logo-container.it {
+            background-image: url("/images/it/logo_main.png");
+        }
+
+        header .logo-container.en {
+            background-image: url("/images/en/logo_main.png");
+        }
+
+        header .logo-container.de {
+            background-image: url("/images/de/logo_main.png");
+        }
+
+        header .logo-container.ru {
+            background-image: url("/images/ru/logo_main.png");
+        }
 
     header .actions {
         display: flex;
@@ -109,11 +124,26 @@ header.show-actions {
 }
 
     header.show-actions .logo-container {
-        background-image: url("/images/logo_shrinked.png");
         width: 314px;
         height: 73px;
         z-index: 9999;
     }
+
+        header.show-actions .logo-container.it {
+            background-image: url("/images/it/logo_shrinked.png");
+        }
+
+        header.show-actions .logo-container.en {
+            background-image: url("/images/en/logo_shrinked.png");
+        }
+
+        header.show-actions .logo-container.de {
+            background-image: url("/images/de/logo_shrinked.png");
+        }
+
+        header.show-actions .logo-container.ru {
+            background-image: url("/images/ru/logo_shrinked.png");
+        }
 
     header.show-actions #showAppBar {
         display: block;
@@ -160,10 +190,25 @@ header.shrinked {
 }
 
     header.shrinked .logo-container {
-        background-image: url("/images/logo_shrinked.png");
         width: 314px;
         height: 73px;
     }
+
+        header.shrinked .logo-container.it {
+            background-image: url("/images/it/logo_shrinked.png");
+        }
+
+        header.shrinked .logo-container.en {
+            background-image: url("/images/en/logo_shrinked.png");
+        }
+
+        header.shrinked .logo-container.de {
+            background-image: url("/images/de/logo_shrinked.png");
+        }
+
+        header.shrinked .logo-container.ru {
+            background-image: url("/images/ru/logo_shrinked.png");
+        }
 
     header.shrinked .actions {
         padding-top: 0;
@@ -971,11 +1016,26 @@ header.show-actions .button-outlined-dark:active .state-layer {
     }
 
         header .logo-container {
-            background-image: url("/images/logo_shrinked_light.png");
             width: 260px;
             height: 61px;
             z-index: 9999;
         }
+
+            header .logo-container.it {
+                background-image: url("/images/it/logo_shrinked_light.png");
+            }
+
+            header .logo-container.en {
+                background-image: url("/images/en/logo_shrinked_light.png");
+            }
+
+            header .logo-container.de {
+                background-image: url("/images/de/logo_shrinked_light.png");
+            }
+
+            header .logo-container.ru {
+                background-image: url("/images/ru/logo_shrinked_light.png");
+            }
 
         header .actions {
             position: fixed;
@@ -1013,10 +1073,29 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
             header.show-actions .logo-container,
             header.shrinked .logo-container {
-                background-image: url("/images/logo_shrinked.png");
                 width: 260px;
                 height: 61px;
             }
+
+                header.show-actions .logo-container.it,
+                header.shrinked .logo-container.it {
+                    background-image: url("/images/it/logo_shrinked.png");
+                }
+
+                header.show-actions .logo-container.en,
+                header.shrinked .logo-container.en {
+                    background-image: url("/images/en/logo_shrinked.png");
+                }
+
+                header.show-actions .logo-container.de,
+                header.shrinked .logo-container.de {
+                    background-image: url("/images/de/logo_shrinked.png");
+                }
+
+                header.show-actions .logo-container.ru,
+                header.shrinked .logo-container.ru {
+                    background-image: url("/images/ru/logo_shrinked.png");
+                }
 
     #showAppBar {
         display: block;
