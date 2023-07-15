@@ -4,6 +4,13 @@
     "title": "Rifugio nelle Alpi (1850m)",
     "description": "Rifugio escursionistico in Val di Fassa. Offre un ottimo punto di partenza per trekking, sci o arrampicata. Ed è un posto tranquillo per una vacanza con la famiglia."
   },
+  "header": {
+    "home": "Home",
+    "rifugio": "Rifugio",
+    "activities": "Attività",
+    "contactUs": "Contattaci",
+    "bookNow": "Prenota ora"
+  },
   "mainSection": {
     "title": "Il tuo rifugio nelle Alpi"
   }
