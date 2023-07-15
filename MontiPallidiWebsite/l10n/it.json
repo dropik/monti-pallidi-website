@@ -14,5 +14,10 @@
   "mainSection": {
     "title": "Il tuo rifugio nelle Alpi",
     "description": "Rifugio escursionistico in Val di Fassa. Offre un ottimo punto di partenza per trekking, sci o arrampicata. Ed è un posto tranquillo per una vacanza con la famiglia."
+  },
+  "roomsSection": {
+    "title": "Prenditi il tempo per una favola",
+    "description": "Il posto magico ideale per passare una vacanza nelle Alpi insieme con tutta la tua famiglia. L'ambiente rustico e tradizionale ladino del Rifugio ti farà sentire a casa per tutta la permanenza. E non perdere l'occasione di assaggiare i nostri piatti tipici della Val di Fassa e Trentino.",
+    "goToRooms": "Scopri le stanze"
   }
 }

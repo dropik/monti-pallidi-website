@@ -14,5 +14,10 @@
   "mainSection": {
     "title": "Ihre Hütte in den Alpen",
     "description": "Wanderhütte im Fassatal. Bietet einen hervorragenden Ausgangspunkt für Wanderungen, Skifahren oder Klettern. Und es ist ein ruhiger Ort für einen Familienurlaub."
+  },
+  "roomsSection": {
+    "title": "Nimm dir Zeit für ein Märchen",
+    "description": "Der ideale magische Ort, um einen Urlaub in den Alpen mit deiner ganzen Familie zu verbringen. Die rustikale und traditionelle ladinische Umgebung der Hütte lässt dich während deines Aufenthalts wie zu Hause fühlen. Und verpasse nicht die Gelegenheit, unsere typischen Gerichte aus dem Fassatal und dem Trentino zu probieren.",
+    "goToRooms": "Entdecke die Zimmer"
   }
 }
