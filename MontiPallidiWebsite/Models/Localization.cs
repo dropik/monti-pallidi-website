@@ -7,6 +7,7 @@
         public Header Header { get; set; } = new Header();
         public MainSection MainSection { get; set; } = new MainSection();
         public RoomsSection RoomsSection { get; set; } = new RoomsSection();
+        public NatureSection NatureSection { get; set; } = new NatureSection();
     }
 
     public class Head
@@ -35,5 +36,11 @@
         public string Title { get; set; } = "";
         public string Description { get; set; } = "";
         public string GoToRooms { get; set; } = "";
+    }
+
+    public class NatureSection
+    {
+        public string Title { get; set; }
+        public string Description { get; set; }
     }
 }
