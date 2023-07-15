@@ -4,69 +4,69 @@
 }
 
 @functions {
-        public string GetLocaleImage(string locale)
+    public string GetLocaleImage(string locale)
+    {
+        switch (locale)
         {
-            switch (locale)
-            {
-                case "it":
-                    return "italy.png";
-                case "de":
-                    return "germany.png";
-                case "en":
-                    return "uk.png";
-                case "ru":
-                    return "russia.png";
-                default:
-                    return "italy.png";
-            }
-        }
-
-        public string GetLocaleImageAlt(string locale)
-        {
-            switch (locale)
-            {
-                case "it":
-                    return "italiano";
-                case "de":
-                    return "Deutsch";
-                case "en":
-                    return "english";
-                case "ru":
-                    return "русский";
-                default:
-                    return "italiano";
-            }
-        }
-
-        public string GetLocaleName(string locale)
-        {
-            switch (locale)
-            {
-                case "it":
-                    return "Italiano";
-                case "de":
-                    return "Deutsch";
-                case "en":
-                    return "English";
-                case "ru":
-                    return "Русский";
-                default:
-                    return "Italiano";
-            }
-        }
-
-        public string GetLocalizationButtonClass(Localization localization, string locale)
-        {
-            if (localization.Locale == locale)
-            {
-                return "button active";
-            }
-            else
-            {
-                return "button";
-            }
+            case "it":
+                return "italy.png";
+            case "de":
+                return "germany.png";
+            case "en":
+                return "uk.png";
+            case "ru":
+                return "russia.png";
+            default:
+                return "italy.png";
         }
     }
+
+    public string GetLocaleImageAlt(string locale)
+    {
+        switch (locale)
+        {
+            case "it":
+                return "italiano";
+            case "de":
+                return "Deutsch";
+            case "en":
+                return "english";
+            case "ru":
+                return "русский";
+            default:
+                return "italiano";
+        }
+    }
+
+    public string GetLocaleName(string locale)
+    {
+        switch (locale)
+        {
+            case "it":
+                return "Italiano";
+            case "de":
+                return "Deutsch";
+            case "en":
+                return "English";
+            case "ru":
+                return "Русский";
+            default:
+                return "Italiano";
+        }
+    }
+
+    public string GetLocalizationButtonClass(Localization localization, string locale)
+    {
+        if (localization.Locale == locale)
+        {
+            return "button active";
+        }
+        else
+        {
+            return "button";
+        }
+    }
+}
 <header>
     <a title="Monti Pallidi" class="logo-container @localization.Locale" href="/"></a>
     <div class="actions">

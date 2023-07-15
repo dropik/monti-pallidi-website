@@ -54,6 +54,24 @@ body {
     background-color: var(--surface);
 }
 
+    body::-webkit-scrollbar {
+        width: 16px;
+        background-color: var(--inverseOnSurface);
+    }
+
+    body::-webkit-scrollbar-thumb {
+        height: 56px;
+        border-radius: 8px;
+        border: 4px solid transparent;
+        background-clip: content-box;
+        background-color: var(--darkInverseOnSurface);
+        transition: background-color 0.2s ease-in-out;
+    }
+
+        body::-webkit-scrollbar-thumb:hover {
+            background-color: var(--surfaceVariant);
+        }
+
 p {
     margin: 0;
     font-size: 1rem;
@@ -1105,9 +1123,9 @@ header.show-actions .button-outlined-dark:active .state-layer {
                     background-image: url("/images/ru/logo_shrinked.png");
                 }
 
-                header.shrinked #languagesMenuButton {
-                    display: block;
-                }
+        header.shrinked #languagesMenuButton {
+            display: block;
+        }
 
     #showAppBar {
         display: block;
