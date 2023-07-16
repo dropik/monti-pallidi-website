@@ -35,6 +35,7 @@
     public class RoomsSection
     {
         public string Title { get; set; } = "";
+        public string Headline { get; set; } = "";
         public string Description { get; set; } = "";
         public string GoToRooms { get; set; } = "";
     }

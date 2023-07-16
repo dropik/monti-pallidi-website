@@ -629,6 +629,17 @@ header.show-actions .button-outlined-dark:active .state-layer {
     justify-content: center;
 }
 
+.section-container {
+    width: 100%;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1500px;
+}
+
+.row {
+    display: flex;
+}
+
 .free-space-half {
     flex: 1;
 }
@@ -684,8 +695,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
 #section2 {
     justify-content: center;
-    padding-top: 16rem;
-    padding-bottom: 16rem;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
     color: var(--onSurface);
 }
 
@@ -697,16 +708,26 @@ header.show-actions .button-outlined-dark:active .state-layer {
         text-align: left;
     }
 
+    #section2 h3 {
+        font-size: 2rem;
+        font-weight: normal;
+        line-height: 2.5rem;
+    }
+
     #section2 h2 {
+        margin-left: 2rem;
+        margin-bottom: 6rem;
         color: var(--onSurface);
     }
 
-    #section2 .image-container {
-        background-image: url("/images/section2.jpg");
-        width: 47rem;
-        height: 35rem;
-        flex-shrink: 0;
-        margin-right: 8rem;
+    #section2 .row {
+        justify-content: space-between;
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+
+    #section2 .elf-image {
+        width: 186px;
     }
 
     #section2 .text-container {
@@ -714,7 +735,9 @@ header.show-actions .button-outlined-dark:active .state-layer {
         flex-direction: column;
         justify-content: flex-end;
         padding-bottom: 2rem;
-        width: 27rem;
+        padding-left: 4rem;
+        padding-right: 4rem;
+        width: 32rem;
         margin-right: 6rem;
     }
 
@@ -722,12 +745,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
             margin-bottom: 2rem;
         }
 
-    #section2 .elf-image {
-        position: absolute;
-        top: 1rem;
-        right: calc(100vw / 2 - 51rem);
-        width: 11rem;
-        z-index: -1;
+    #section2 .free-space {
+        width: 186px;
     }
 
 #section3 {
