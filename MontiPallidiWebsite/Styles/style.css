@@ -370,6 +370,10 @@ h3 {
     line-height: 3.25rem;
 }
 
+i {
+    font-size: 1rem;
+}
+
 .background-container {
     position: absolute;
     top: 0;
@@ -393,11 +397,14 @@ h3 {
     }
 
 .image-container {
+    position: relative;
     overflow: hidden;
     background-repeat: no-repeat;
     background-size: auto;
     background-position: center;
     border-radius: 12px;
+    height: calc(100vw / 4);
+    max-height: 375px;
 }
 
 .logo-container {
@@ -420,6 +427,7 @@ h3 {
     letter-spacing: 0.1px;
     transition: box-shadow 0.2s;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
     .button .state-layer {
@@ -489,6 +497,11 @@ h3 {
     .button-text-dark:hover {
         box-shadow: none;
     }
+
+.button-filled {
+    background-color: var(--primary);
+    color: var(--onPrimary);
+}
 
 .button-filled-dark {
     background-color: var(--darkPrimary);
@@ -638,6 +651,15 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
 .row {
     display: flex;
+    gap: 0.5rem;
+}
+
+.col-span-1 {
+    flex: 1;
+}
+
+.col-span-2 {
+    flex: 2;
 }
 
 .free-space-half {
@@ -720,7 +742,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         color: var(--onSurface);
     }
 
-    #section2 .row {
+    #section2 .row.heading-row {
         justify-content: space-between;
         padding-left: 4rem;
         padding-right: 4rem;
@@ -735,9 +757,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
         flex-direction: column;
         justify-content: flex-end;
         padding-bottom: 2rem;
-        padding-left: 4rem;
-        padding-right: 4rem;
-        width: 32rem;
+        padding-left: 6rem;
+        padding-right: 6rem;
         margin-right: 6rem;
     }
 
@@ -747,6 +768,62 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     #section2 .free-space {
         width: 186px;
+    }
+
+    #section2 .rooms-container {
+        padding-top: 6rem;
+    }
+
+    #section2 .image-container {
+        background-size: cover;
+    }
+
+        #section2 .image-container span {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            color: var(--onPrimary);
+        }
+
+    #section2 .room-card .row {
+        width: 100%;
+        justify-content: space-between;
+        padding-right: 0.5rem;
+        padding-left: 0.5rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        align-items: flex-end;
+        box-sizing: border-box;
+    }
+
+    #section2 .room-card h4 {
+        font-size: 1.75rem;
+        font-weight: normal;
+        line-height: 2.25rem;
+        margin: 0;
+    }
+
+    #section2 .room-card span {
+        font-size: 0.875rem;
+        font-family: 'Roboto Medium';
+        font-weight: normal;
+        line-height: 1.25rem;
+        letter-spacing: 0.1px;
+    }
+
+    #section2 p {
+        font-size: 0.875rem;
+        font-weight: normal;
+        line-height: 1.25rem;
+        letter-spacing: 0.25px;
+    }
+
+    #section2 #doubleRoom .image-container {
+        background-image: url('/images/matrimoniale.jpg');
+    }
+
+    #section2 #economyRoom .image-container {
+        background-image: url('/images/economy.jpg');
     }
 
 #section3 {
@@ -1042,12 +1119,6 @@ header.show-actions .button-outlined-dark:active .state-layer {
     }
 
 @media only screen and (max-width: 1756px) {
-    #section2 .image-container {
-        width: 42rem;
-        height: 32rem;
-        margin-right: 4rem;
-    }
-
     #section2 .text-container {
         margin-right: 2rem;
     }

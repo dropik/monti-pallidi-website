@@ -146,6 +146,7 @@
     <Content Include="Images\de\logo_shrinked.png" />
     <Content Include="Images\de\logo_shrinked_light.png" />
     <Content Include="Images\dolomiti_superski.png" />
+    <Content Include="Images\economy.jpg" />
     <Content Include="Images\elf.png" />
     <Content Include="Images\en\logo_main.png" />
     <Content Include="Images\en\logo_shrinked.png" />
@@ -156,6 +157,7 @@
     <Content Include="Images\it\logo_main.png" />
     <Content Include="Images\it\logo_shrinked.png" />
     <Content Include="Images\it\logo_shrinked_light.png" />
+    <Content Include="Images\matrimoniale.jpg" />
     <Content Include="Images\monti-pallidi-og-image.jpg" />
     <Content Include="Images\mountain.png" />
     <Content Include="Images\russia.png" />
