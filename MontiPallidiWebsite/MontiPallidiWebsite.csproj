@@ -138,6 +138,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="favicon.png" />
+    <Content Include="Images\alpine.jpg" />
+    <Content Include="Images\apartment.jpg" />
     <Content Include="Images\background_main.jpg" />
     <Content Include="Images\background_main_mobile.jpg" />
     <Content Include="Images\bike.jpg" />
@@ -170,6 +172,7 @@
     <Content Include="Images\ski.jpg" />
     <Content Include="Images\trekking.jpg" />
     <Content Include="Images\trentino.png" />
+    <Content Include="Images\triple.jpg" />
     <Content Include="Images\uk.png" />
     <Content Include="Images\val_di_fassa.png" />
     <Content Include="robots.txt" />

@@ -833,6 +833,18 @@ header.show-actions .button-outlined-dark:active .state-layer {
         background-image: url('/images/economy.jpg');
     }
 
+    #section2 #tripleRoom .image-container {
+        background-image: url('/images/triple.jpg');
+    }
+
+    #section2 #alpineRoom .image-container {
+        background-image: url('/images/alpine.jpg');
+    }
+
+    #section2 #apartment .image-container {
+        background-image: url('/images/apartment.jpg');
+    }
+
 #section3 {
     align-items: center;
     height: calc(100vh - 2rem);

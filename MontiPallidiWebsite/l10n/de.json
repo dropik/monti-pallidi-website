@@ -31,6 +31,21 @@
     "occupancy": "1 - 2 Personen",
     "description": "Die Variante des Doppelzimmers ohne Balkon."
   },
+  "tripleRoom": {
+    "name": "Dreibettzimmer",
+    "occupancy": "2 - 3 Personen",
+    "description": "Ein Dreibettzimmer mit einem Zusatzbett und Blick auf das Sellajoch ist ideal für eine Familie."
+  },
+  "alpineRoom": {
+    "name": "Dreibettzimmer “Alpin”",
+    "occupancy": "2 - 3 Personen",
+    "description": "Ein Zimmer mit einem Einzelbett und einem Etagenbett, das Kinder lieben werden."
+  },
+  "apartment": {
+    "name": "Vierbettzimmer",
+    "occupancy": "3 - 4 Personen",
+    "description": "Unser größtes Zimmer, bestehend aus zwei miteinander verbundenen Doppelzimmern. Perfekt für eine größere Familie oder eine Gruppe."
+  },
   "natureSection": {
     "title": "Genieße die Natur in Ruhe",
     "description": "Wir bei Monti Pallidi wissen, wie wichtig es ist, sich inmitten der Schönheit dieser Orte allein wiederzufinden, um die Berge, Wälder, Wasserfälle und Flüsse wirklich zu schätzen. Und in Monti Pallidi, auf einer Höhe von 1850m, etwas außerhalb von Canazei, sind wir an einem perfekten Ort, um dich für einen Moment von der Stadt zu vergessen und die Natur so zu genießen, wie sie ist."

@@ -9,6 +9,9 @@
         public RoomsSection RoomsSection { get; set; } = new RoomsSection();
         public Room DoubleRoom { get; set; } = new Room();
         public Room EconomyRoom { get; set; } = new Room();
+        public Room TripleRoom { get; set; } = new Room();
+        public Room AlpineRoom { get; set; } = new Room();
+        public Room Apartment { get; set; } = new Room();
         public NatureSection NatureSection { get; set; } = new NatureSection();
         public ActivitiesSection ActivitiesSection { get; set; } = new ActivitiesSection();
         public Footer Footer { get; set; } = new Footer();
