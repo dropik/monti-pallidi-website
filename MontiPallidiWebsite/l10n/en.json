@@ -18,7 +18,18 @@
     "title": "Rooms",
     "headline": "Take your time for a miracle",
     "description": "The ideal magical place to spend a vacation in the Alps together with your entire family. The rustic and traditional Ladin atmosphere of the Chalet will make yourself feel at home throughout your stay. And do not miss the opportunity to taste our tipical dishes of Val di Fassa and Trentino.",
-    "goToRooms": "Show rooms"
+    "goToRooms": "Show rooms",
+    "bestSeller": "Best selling"
+  },
+  "doubleRoom": {
+    "name": "Double room",
+    "occupancy": "1 - 2 persons",
+    "description": "A bright room with mountain view and a balcony. Ideal for a couple."
+  },
+  "economyRoom": {
+    "name": "Double economy",
+    "occupancy": "1 - 2 persons",
+    "description": "The variant of the double room without a balcony."
   },
   "natureSection": {
     "title": "Enjoy the nature in peace",

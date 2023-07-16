@@ -18,7 +18,18 @@
     "title": "Zimmer",
     "headline": "Nimm dir Zeit für ein Märchen",
     "description": "Der ideale magische Ort, um einen Urlaub in den Alpen mit deiner ganzen Familie zu verbringen. Die rustikale und traditionelle ladinische Umgebung der Hütte lässt dich während deines Aufenthalts wie zu Hause fühlen. Und verpasse nicht die Gelegenheit, unsere typischen Gerichte aus dem Fassatal und dem Trentino zu probieren.",
-    "goToRooms": "Entdecke die Zimmer"
+    "goToRooms": "Entdecke die Zimmer",
+    "bestSeller": "Bestseller"
+  },
+  "doubleRoom": {
+    "name": "Doppelzimmer",
+    "occupancy": "1 - 2 Personen",
+    "description": "Ein helles Zimmer mit Bergblick und Balkon. Ideal für zwei Personen."
+  },
+  "economyRoom": {
+    "name": "Doppelzimmer economy",
+    "occupancy": "1 - 2 Personen",
+    "description": "Die Variante des Doppelzimmers ohne Balkon."
   },
   "natureSection": {
     "title": "Genieße die Natur in Ruhe",

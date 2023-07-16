@@ -18,7 +18,18 @@
     "title": "Stanze",
     "headline": "Prenditi il tempo per una favola",
     "description": "Il posto magico ideale per passare una vacanza nelle Alpi insieme con tutta la tua famiglia. L'ambiente rustico e tradizionale ladino del Rifugio ti farà sentire a casa per tutta la permanenza. E non perdere l'occasione di assaggiare i nostri piatti tipici della Val di Fassa e Trentino.",
-    "goToRooms": "Scopri le stanze"
+    "goToRooms": "Scopri le stanze",
+    "bestSeller": "Più venduta"
+  },
+  "doubleRoom": {
+    "name": "Camera matrimoniale",
+    "occupancy": "1 - 2 persone",
+    "description": "Una camera luminosa con la vista montagna con balcone. Ideale per due persone."
+  },
+  "economyRoom": {
+    "name": "Camera matrimoniale economy",
+    "occupancy": "1 - 2 persone",
+    "description": "La variante della camera doppia senza balcone."
   },
   "natureSection": {
     "title": "Goditi la natura in tranquilità",

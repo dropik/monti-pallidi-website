@@ -7,6 +7,8 @@
         public Header Header { get; set; } = new Header();
         public MainSection MainSection { get; set; } = new MainSection();
         public RoomsSection RoomsSection { get; set; } = new RoomsSection();
+        public Room DoubleRoom { get; set; } = new Room();
+        public Room EconomyRoom { get; set; } = new Room();
         public NatureSection NatureSection { get; set; } = new NatureSection();
         public ActivitiesSection ActivitiesSection { get; set; } = new ActivitiesSection();
         public Footer Footer { get; set; } = new Footer();
@@ -38,6 +40,14 @@
         public string Headline { get; set; } = "";
         public string Description { get; set; } = "";
         public string GoToRooms { get; set; } = "";
+        public string BestSeller { get; set; } = "";
+    }
+
+    public class Room
+    {
+        public string Name { get; set; } = "";
+        public string Occupancy { get; set; } = "";
+        public string Description { get; set; } = "";
     }
 
     public class NatureSection

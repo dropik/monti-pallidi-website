@@ -790,10 +790,16 @@ header.show-actions .button-outlined-dark:active .state-layer {
         justify-content: space-between;
         padding-right: 0.5rem;
         padding-left: 0.5rem;
-        padding-top: 1rem;
         padding-bottom: 1rem;
         align-items: flex-end;
         box-sizing: border-box;
+    }
+
+    #section2 .room-card .room-description-heading {
+        padding-top: 1rem;
+        padding-right: 0.5rem;
+        padding-left: 0.5rem;
+        margin-bottom: 1rem;
     }
 
     #section2 .room-card h4 {
@@ -811,7 +817,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
         letter-spacing: 0.1px;
     }
 
-    #section2 p {
+    #section2 .room-card p {
+        align-self: flex-start;
         font-size: 0.875rem;
         font-weight: normal;
         line-height: 1.25rem;
