@@ -403,8 +403,8 @@ i {
     background-size: auto;
     background-position: center;
     border-radius: 12px;
-    height: calc(100vw / 4);
-    max-height: 375px;
+    height: calc(100vw / 4);        /* preserving 4:3 aspect ratio */
+    max-height: 375px;              /* 4:3 aspect ratio having content max width is 1500px */
 }
 
 .logo-container {
@@ -791,7 +791,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         padding-right: 0.5rem;
         padding-left: 0.5rem;
         padding-bottom: 1rem;
-        align-items: flex-end;
+        gap: 1rem;
         box-sizing: border-box;
     }
 
