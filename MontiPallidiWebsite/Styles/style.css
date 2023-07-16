@@ -744,6 +744,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     #section2 .row.heading-row {
         justify-content: space-between;
+        align-items: center;
         padding-left: 4rem;
         padding-right: 4rem;
     }
