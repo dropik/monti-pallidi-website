@@ -72,6 +72,10 @@ body {
             background-color: var(--surfaceVariant);
         }
 
+        body::-webkit-scrollbar-thumb:active {
+            background-color: var(--secondaryContainer);
+        }
+
 p {
     margin: 0;
     font-size: 1rem;
