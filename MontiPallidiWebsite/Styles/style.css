@@ -789,6 +789,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
     #section2 .room-card .row {
         width: 100%;
         justify-content: space-between;
+        align-items: flex-start;
         padding-right: 0.5rem;
         padding-left: 0.5rem;
         padding-bottom: 1rem;
@@ -801,6 +802,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         padding-right: 0.5rem;
         padding-left: 0.5rem;
         margin-bottom: 1rem;
+        box-sizing: border-box;
     }
 
     #section2 .room-card h4 {
@@ -1138,13 +1140,9 @@ header.show-actions .button-outlined-dark:active .state-layer {
         height: 38px;
     }
 
-@media only screen and (max-width: 1756px) {
-    #section2 .text-container {
-        margin-right: 2rem;
-    }
-
-    #section2 .elf-image {
-        right: 1rem;
+@media only screen and (max-width: 1600px) {
+    #section2 .room-description-heading {
+        height: 7rem;
     }
 }
 
