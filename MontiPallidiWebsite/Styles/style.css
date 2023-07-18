@@ -403,8 +403,8 @@ i {
     background-size: auto;
     background-position: center;
     border-radius: 12px;
-    height: calc(100vw / 4);        /* preserving 4:3 aspect ratio */
-    max-height: 375px;              /* 4:3 aspect ratio having content max width is 1500px */
+    height: calc(100vw / 4); /* preserving 4:3 aspect ratio in a 3 column layout */
+    max-height: 375px; /* 4:3 aspect ratio having content max width is 1500px */
 }
 
 .logo-container {
@@ -1140,7 +1140,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         height: 38px;
     }
 
-@media only screen and (max-width: 1600px) {
+@media only screen and (max-width: 1550px) {
     #section2 .room-description-heading {
         height: 7rem;
     }
@@ -1243,6 +1243,18 @@ header.show-actions .button-outlined-dark:active .state-layer {
         z-index: 9999;
     }
 
+    .row {
+        flex-direction: column;
+    }
+
+    .image-container {
+        height: calc(100vw / 4 * 3);
+    }
+
+    .section-container {
+        padding: 0;
+    }
+
     #section1 {
         align-items: center;
     }
@@ -1289,16 +1301,9 @@ header.show-actions .button-outlined-dark:active .state-layer {
         margin: auto;
     }
 
-        #section2 .elf-image {
-            display: none;
-        }
-
-        #section2 .image-container {
-            width: 100%;
-            height: calc(100vw - 2rem);
-            max-height: 400px;
-            margin: 0;
-            background-size: 200%;
+        #section2 .row.heading-row {
+            padding-left: 2rem;
+            padding-right: 2rem;
         }
 
         #section2 .text-container {
@@ -1311,9 +1316,19 @@ header.show-actions .button-outlined-dark:active .state-layer {
             font-size: 2.5rem;
         }
 
-        #section2 a {
-            width: 100%;
-            margin-top: 6rem;
+        #section2 .rooms-container {
+            padding-top: 2rem;
+        }
+
+        #section2 .room-description-heading {
+            height: auto;
+        }
+
+        #section2 .room-card .row {
+            flex-direction: row;
+            align-items: flex-end;
+            gap: 2rem;
+            padding-bottom: 2rem;
         }
 
     #section3 {
