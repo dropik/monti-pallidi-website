@@ -855,6 +855,16 @@ header.show-actions .button-outlined-dark:active .state-layer {
     color: var(--onPrimary);
 }
 
+    #section3 h2 {
+        margin-bottom: 6rem;
+    }
+
+    #section3 h3 {
+        font-size: 2rem;
+        font-weight: normal;
+        line-height: 2.5rem;
+    }
+
     #section3 .center-container {
         flex: 1;
     }
