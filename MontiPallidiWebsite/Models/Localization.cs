@@ -13,6 +13,7 @@
         public Room AlpineRoom { get; set; } = new Room();
         public Room Apartment { get; set; } = new Room();
         public NatureSection NatureSection { get; set; } = new NatureSection();
+        public RestaurantSection RestaurantSection { get; set; } = new RestaurantSection();
         public ActivitiesSection ActivitiesSection { get; set; } = new ActivitiesSection();
         public Footer Footer { get; set; } = new Footer();
     }
@@ -54,6 +55,12 @@
     }
 
     public class NatureSection
+    {
+        public string Title { get; set; } = "";
+        public string Description { get; set; } = "";
+    }
+
+    public class RestaurantSection
     {
         public string Title { get; set; } = "";
         public string Description { get; set; } = "";
