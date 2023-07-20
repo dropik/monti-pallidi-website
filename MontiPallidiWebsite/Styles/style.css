@@ -970,6 +970,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         margin-top: 4rem;
         background-color: var(--surfaceContainer);
         border-radius: 12px;
+        color: var(--onSurfaceVariant);
         overflow: hidden;
     }
 
@@ -1008,7 +1009,6 @@ header.show-actions .button-outlined-dark:active .state-layer {
         font-size: 2rem;
         font-weight: normal;
         line-height: 2.75rem;
-        color: var(--onSurfaceVariant);
     }
 
     #restaurant .dish-card {
@@ -1020,6 +1020,21 @@ header.show-actions .button-outlined-dark:active .state-layer {
             width: calc(100vw / 3);
             max-width: 500px;
         }
+
+        #restaurant .dish-card .row {
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+            justify-content: space-between;
+            padding: 1rem;
+        }
+
+    #restaurant h5 {
+        font-size: 1.5rem;
+        font-weight: normal;
+        line-height: 2rem;
+        margin: 0;
+    }
 
 #section4 {
     flex-direction: column;
