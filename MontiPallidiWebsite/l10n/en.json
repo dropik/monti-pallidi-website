@@ -52,8 +52,31 @@
   },
   "restaurantSection": {
     "title": "Restaurant",
-    "description": "In our restaurant, which specializes in Ladin cuisine, you will find delicious dishes typical of this region, as well as homemade desserts made with passion."
+    "description": "In our restaurant, which specializes in Ladin cuisine, you will find delicious dishes typical of this region, as well as homemade desserts made with passion.",
+    "dishesTitle": "Some of our typical dishes"
   },
+  "dishes": [
+    {
+      "name": "Polenta with mushrooms",
+      "imageUrl": "/images/economy.jpg"
+    },
+    {
+      "name": "Chopping board of local ham and cheeses",
+      "imageUrl": "/images/economy.jpg"
+    },
+    {
+      "name": "Kaiserschmarren",
+      "imageUrl": "/images/economy.jpg"
+    },
+    {
+      "name": "Spätzle",
+      "imageUrl": "/images/economy.jpg"
+    },
+    {
+      "name": "House cake",
+      "imageUrl": "/images/economy.jpg"
+    }
+  ],
   "activitiesSection": {
     "title": "Discover the sports activities to do around our place.",
     "trekkingTitle": "Hiking",

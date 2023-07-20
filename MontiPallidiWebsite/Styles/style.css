@@ -21,6 +21,7 @@ html {
     --surface: #fff8f6;
     --onSurface: #201a19;
     --surfaceContainer: #f8ebe9;
+    --surfaceContainerHighest: #EDE0DD;
     --surfaceVariant: #f5ddd9;
     --onSurfaceVariant: #534340;
     --inverseOnSurface: #362f2d;
@@ -48,33 +49,33 @@ html {
     --overlay: #414141;
 }
 
+::-webkit-scrollbar {
+    width: 16px;
+    background-color: var(--inverseOnSurface);
+}
+
+::-webkit-scrollbar-thumb {
+    height: 56px;
+    border-radius: 8px;
+    border: 4px solid transparent;
+    background-clip: content-box;
+    background-color: var(--darkInverseOnSurface);
+    transition: background-color 0.2s ease-in-out;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: var(--surfaceVariant);
+    }
+
+    ::-webkit-scrollbar-thumb:active {
+        background-color: var(--secondaryContainer);
+    }
+
 body {
     margin: 0;
     font-family: "Roboto", sans-serif;
     background-color: var(--surface);
 }
-
-    body::-webkit-scrollbar {
-        width: 16px;
-        background-color: var(--inverseOnSurface);
-    }
-
-    body::-webkit-scrollbar-thumb {
-        height: 56px;
-        border-radius: 8px;
-        border: 4px solid transparent;
-        background-clip: content-box;
-        background-color: var(--darkInverseOnSurface);
-        transition: background-color 0.2s ease-in-out;
-    }
-
-        body::-webkit-scrollbar-thumb:hover {
-            background-color: var(--surfaceVariant);
-        }
-
-        body::-webkit-scrollbar-thumb:active {
-            background-color: var(--secondaryContainer);
-        }
 
 p {
     margin: 0;
@@ -207,7 +208,7 @@ header.hidden {
 }
 
 header.shrinked {
-    background-color: var(--surfaceContainer);
+    background-color: var(--surfaceContainerHighest);
 }
 
     header.shrinked .logo-container {
@@ -958,6 +959,47 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     #restaurant .description {
         max-width: 33rem;
+    }
+
+    #restaurant .dishes-container {
+        display: flex;
+        flex-direction: column;
+        gap: 4rem;
+        padding-top: 4rem;
+        margin-top: 4rem;
+        background-color: var(--surfaceContainer);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+        #restaurant .dishes-container .row {
+            padding-left: 2rem;
+            padding-right: 2rem;
+            padding-bottom: 1rem;
+            width: 100%;
+            box-sizing: border-box;
+            overflow-x: scroll;
+        }
+
+            #restaurant .dishes-container .row::-webkit-scrollbar {
+                background-color: transparent;
+            }
+
+            #restaurant .dishes-container .row::-webkit-scrollbar-thumb {
+                background-color: #857370;
+            }
+
+    #restaurant h4 {
+        padding-left: 2rem;
+        margin: 0;
+        font-size: 2rem;
+        font-weight: normal;
+        line-height: 2.75rem;
+        color: var(--onSurfaceVariant);
+    }
+
+    #restaurant .dish-card {
+        background-color: var(--surfaceVariant);
     }
 
 #section4 {

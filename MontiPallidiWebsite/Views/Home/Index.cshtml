@@ -340,6 +340,22 @@
         <div class="section-container">
             <h3>@localization.RestaurantSection.Title</h3>
             <p class="description">@localization.RestaurantSection.Description</p>
+            <div class="dishes-container">
+                <h4>@localization.RestaurantSection.DishesTitle</h4>
+                <div class="row">
+                    @foreach (var dish in localization.Dishes)
+                    {
+                        <div class="dish-card">
+                            <div class="image-container">
+                                <img src="@dish.ImageUrl" alt="@dish.Name" />
+                            </div>
+                            <div class="dish-description">
+                                <h5>@dish.Name</h5>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
         </div>
     </section>
     <section id="section4">

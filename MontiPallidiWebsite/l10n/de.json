@@ -52,8 +52,31 @@
   },
   "restaurantSection": {
     "title": "Restaurant",
-    "description": "In unserem Restaurant mit typisch ladinischer Küche findest du köstliche Gerichte aus dieser Region und hausgemachte, mit Leidenschaft zubereitete Desserts."
+    "description": "In unserem Restaurant mit typisch ladinischer Küche findest du köstliche Gerichte aus dieser Region und hausgemachte, mit Leidenschaft zubereitete Desserts.",
+    "dishesTitle": "Einige unserer typischen Gerichte"
   },
+  "dishes": [
+    {
+      "name": "Polenta mit Pilzen",
+      "imageUrl": "/images/economy.jpg"
+    },
+    {
+      "name": "Schneiderbrett aus lokalem Schinken und Käse",
+      "imageUrl": "/images/economy.jpg"
+    },
+    {
+      "name": "Kaiserschmarren",
+      "imageUrl": "/images/economy.jpg"
+    },
+    {
+      "name": "Spätzle",
+      "imageUrl": "/images/economy.jpg"
+    },
+    {
+      "name": "Hausgemachter Kuchen",
+      "imageUrl": "/images/economy.jpg"
+    }
+  ],
   "activitiesSection": {
     "title": "Entdecke die Sportaktivitäten, die du in unserer Region unternehmen kannst.",
     "trekkingTitle": "Wandern",

@@ -52,8 +52,31 @@
   },
   "restaurantSection": {
     "title": "Ristorante",
-    "description": "Nel nostro ristorante della cucina tipica ladina troverai i deiliziosi piatti di questa zona e dolci fatti a casa e con la passione."
+    "description": "Nel nostro ristorante della cucina tipica ladina troverai i deiliziosi piatti di questa zona e dolci fatti a casa e con la passione.",
+    "dishesTitle": "Alcuni dei nostri piatti tipici"
   },
+  "dishes": [
+    {
+      "name": "Polenta con funghi",
+      "imageUrl": "/images/economy.jpg"
+    },
+    {
+      "name": "Tagliere di salumi locali",
+      "imageUrl": "/images/economy.jpg"
+    },
+    {
+      "name": "Kaiserschmarren",
+      "imageUrl": "/images/economy.jpg"
+    },
+    {
+      "name": "Spätzle",
+      "imageUrl": "/images/economy.jpg"
+    },
+    {
+      "name": "Torta della casa",
+      "imageUrl": "/images/economy.jpg"
+    }
+  ],
   "activitiesSection": {
     "title": "Scopri le attività sportive da fare nelle nostre zone.",
     "trekkingTitle": "Trekking",

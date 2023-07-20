@@ -1,4 +1,6 @@
-﻿namespace MontiPallidiWebsite.Models
+﻿using System.Collections.Generic;
+
+namespace MontiPallidiWebsite.Models
 {
     public class Localization
     {
@@ -14,6 +16,7 @@
         public Room Apartment { get; set; } = new Room();
         public NatureSection NatureSection { get; set; } = new NatureSection();
         public RestaurantSection RestaurantSection { get; set; } = new RestaurantSection();
+        public List<Dish> Dishes { get; set; } = new List<Dish>();
         public ActivitiesSection ActivitiesSection { get; set; } = new ActivitiesSection();
         public Footer Footer { get; set; } = new Footer();
     }
@@ -64,6 +67,13 @@
     {
         public string Title { get; set; } = "";
         public string Description { get; set; } = "";
+        public string DishesTitle { get; set; } = "";
+    }
+
+    public class Dish
+    {
+        public string Name { get; set; } = "";
+        public string ImageUrl { get; set; } = "";
     }
 
     public class ActivitiesSection
