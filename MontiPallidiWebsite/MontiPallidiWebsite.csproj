@@ -147,6 +147,7 @@
     <Content Include="Images\de\logo_main.png" />
     <Content Include="Images\de\logo_shrinked.png" />
     <Content Include="Images\de\logo_shrinked_light.png" />
+    <Content Include="Images\dolce.jpg" />
     <Content Include="Images\dolomiti_superski.png" />
     <Content Include="Images\economy.jpg" />
     <Content Include="Images\elf.png" />
@@ -155,6 +156,7 @@
     <Content Include="Images\en\logo_shrinked_light.png" />
     <Content Include="Images\germany.png" />
     <Content Include="Images\italy.png" />
+    <Content Include="Images\kaiser.jpg" />
     <Content Include="Images\logo_dark.png" />
     <Content Include="Images\it\logo_main.png" />
     <Content Include="Images\it\logo_shrinked.png" />
@@ -162,6 +164,7 @@
     <Content Include="Images\matrimoniale.jpg" />
     <Content Include="Images\monti-pallidi-og-image.jpg" />
     <Content Include="Images\mountain.png" />
+    <Content Include="Images\polenta.jpg" />
     <Content Include="Images\russia.png" />
     <Content Include="Images\ru\logo_main.png" />
     <Content Include="Images\ru\logo_shrinked.png" />
@@ -170,6 +173,8 @@
     <Content Include="Images\section3_slide1.jpg" />
     <Content Include="Images\section3_slide2.jpg" />
     <Content Include="Images\ski.jpg" />
+    <Content Include="Images\spatzle.jpg" />
+    <Content Include="Images\tagliere.jpg" />
     <Content Include="Images\trekking.jpg" />
     <Content Include="Images\trentino.png" />
     <Content Include="Images\triple.jpg" />

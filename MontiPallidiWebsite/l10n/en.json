@@ -57,24 +57,24 @@
   },
   "dishes": [
     {
+      "id": "spatzle",
+      "name": "Tyrolean Spätzle"
+    },
+    {
       "id": "polenta",
-      "name": "Polenta with mushrooms"
+      "name": "Polenta with Mushrooms"
     },
     {
       "id": "tagliere",
-      "name": "Chopping board of local ham and cheeses"
+      "name": "Chopping Board of Local Ham"
     },
     {
       "id": "kaiser",
       "name": "Kaiserschmarren"
     },
     {
-      "id": "spatzle",
-      "name": "Spätzle"
-    },
-    {
       "id": "dolce",
-      "name": "House cake"
+      "name": "Homemade Cake"
     }
   ],
   "activitiesSection": {

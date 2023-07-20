@@ -57,24 +57,24 @@
   },
   "dishes": [
     {
+      "id": "spatzle",
+      "name": "Spätzle alla Tirolese"
+    },
+    {
       "id": "polenta",
-      "name": "Polenta con funghi"
+      "name": "Polenta con Funghi"
     },
     {
       "id": "tagliere",
-      "name": "Tagliere di salumi locali"
+      "name": "Tagliere di Salumi Locali"
     },
     {
       "id": "kaiser",
       "name": "Kaiserschmarren"
     },
     {
-      "id": "spatzle",
-      "name": "Spätzle"
-    },
-    {
       "id": "dolce",
-      "name": "Torta della casa"
+      "name": "Torta della Casa"
     }
   ],
   "activitiesSection": {

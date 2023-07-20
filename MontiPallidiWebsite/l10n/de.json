@@ -57,20 +57,20 @@
   },
   "dishes": [
     {
+      "id": "spatzle",
+      "name": "Tiroler Spätzle"
+    },
+    {
       "id": "polenta",
       "name": "Polenta mit Pilzen"
     },
     {
       "id": "tagliere",
-      "name": "Schneiderbrett aus lokalem Schinken und Käse"
+      "name": "Schneiderbrett aus Lokalem Schinken"
     },
     {
       "id": "kaiser",
       "name": "Kaiserschmarren"
-    },
-    {
-      "id": "spatzle",
-      "name": "Spätzle"
     },
     {
       "id": "dolce",

@@ -401,7 +401,7 @@ i {
     position: relative;
     overflow: hidden;
     background-repeat: no-repeat;
-    background-size: auto;
+    background-size: cover;
     background-position: center;
     border-radius: 12px;
     height: calc(100vw / 4); /* preserving 4:3 aspect ratio in a 3 column layout */
@@ -974,10 +974,6 @@ header.show-actions .button-outlined-dark:active .state-layer {
         overflow: hidden;
     }
 
-        #restaurant .dishes-container .image-container {
-            background-image: url('/Images/economy.jpg');
-        }
-
         #restaurant .dishes-container > .row {
             padding-left: 2rem;
             padding-right: 2rem;
@@ -1004,7 +1000,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
             }
 
     #restaurant h4 {
-        padding-left: 2rem;
+        text-align: center;
         margin: 0;
         font-size: 2rem;
         font-weight: normal;
@@ -1035,6 +1031,26 @@ header.show-actions .button-outlined-dark:active .state-layer {
         line-height: 2rem;
         margin: 0;
     }
+
+#polenta .image-container {
+    background-image: url('/Images/polenta.jpg');
+}
+
+#tagliere .image-container {
+    background-image: url('/Images/tagliere.jpg');
+}
+
+#kaiser .image-container {
+    background-image: url('/Images/kaiser.jpg');
+}
+
+#spatzle .image-container {
+    background-image: url('/Images/spatzle.jpg');
+}
+
+#dolce .image-container {
+    background-image: url('/Images/dolce.jpg');
+}
 
 #section4 {
     flex-direction: column;
