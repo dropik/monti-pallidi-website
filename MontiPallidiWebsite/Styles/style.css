@@ -1463,6 +1463,33 @@ header.show-actions .button-outlined-dark:active .state-layer {
             font-size: 2.5rem;
         }
 
+    #restaurant .section-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        max-width: 400px;
+        box-sizing: content-box;
+    }
+
+    #restaurant .dishes-container {
+        background-color: var(--surface);
+    }
+
+    #restaurant h4 {
+        color: var(--onSurface);
+    }
+
+    #restaurant .dishes-container > .row {
+        padding: 0;
+    }
+
+    #restaurant .dish-card .image-container {
+        width: 100%;
+    }
+
+    #restaurant .dish-card .row {
+        flex-direction: row;
+    }
+
     #section4 {
         padding-left: 1rem;
         padding-right: 1rem;
