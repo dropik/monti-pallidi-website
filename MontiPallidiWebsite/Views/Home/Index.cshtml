@@ -345,10 +345,8 @@
                 <div class="row">
                     @foreach (var dish in localization.Dishes)
                     {
-                        <div class="dish-card">
-                            <div class="image-container">
-                                <img src="@dish.ImageUrl" alt="@dish.Name" />
-                            </div>
+                        <div id="@dish.Id" class="dish-card">
+                            <div class="image-container"></div>
                             <div class="dish-description">
                                 <h5>@dish.Name</h5>
                             </div>

@@ -57,24 +57,24 @@
   },
   "dishes": [
     {
-      "name": "Полента с грибами",
-      "imageUrl": "/images/economy.jpg"
+      "id": "polenta",
+      "name": "Полента с грибами"
     },
     {
-      "name": "Тальере с местными колбасами",
-      "imageUrl": "/images/economy.jpg"
+      "id": "tagliere",
+      "name": "Тальере с местными колбасами"
     },
     {
-      "name": "Кайзершмаррен",
-      "imageUrl": "/images/economy.jpg"
+      "id": "kaiser",
+      "name": "Кайзершмаррен"
     },
     {
-      "name": "Спецле",
-      "imageUrl": "/images/economy.jpg"
+      "id": "spatzle",
+      "name": "Спецле"
     },
     {
-      "name": "Домашний дессерт",
-      "imageUrl": "/images/economy.jpg"
+      "id": "dolce",
+      "name": "Домашний дессерт"
     }
   ],
   "activitiesSection": {

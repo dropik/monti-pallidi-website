@@ -57,24 +57,24 @@
   },
   "dishes": [
     {
-      "name": "Polenta mit Pilzen",
-      "imageUrl": "/images/economy.jpg"
+      "id": "polenta",
+      "name": "Polenta mit Pilzen"
     },
     {
-      "name": "Schneiderbrett aus lokalem Schinken und Käse",
-      "imageUrl": "/images/economy.jpg"
+      "id": "tagliere",
+      "name": "Schneiderbrett aus lokalem Schinken und Käse"
     },
     {
-      "name": "Kaiserschmarren",
-      "imageUrl": "/images/economy.jpg"
+      "id": "kaiser",
+      "name": "Kaiserschmarren"
     },
     {
-      "name": "Spätzle",
-      "imageUrl": "/images/economy.jpg"
+      "id": "spatzle",
+      "name": "Spätzle"
     },
     {
-      "name": "Hausgemachter Kuchen",
-      "imageUrl": "/images/economy.jpg"
+      "id": "dolce",
+      "name": "Hausgemachter Kuchen"
     }
   ],
   "activitiesSection": {

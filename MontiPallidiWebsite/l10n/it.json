@@ -57,24 +57,24 @@
   },
   "dishes": [
     {
-      "name": "Polenta con funghi",
-      "imageUrl": "/images/economy.jpg"
+      "id": "polenta",
+      "name": "Polenta con funghi"
     },
     {
-      "name": "Tagliere di salumi locali",
-      "imageUrl": "/images/economy.jpg"
+      "id": "tagliere",
+      "name": "Tagliere di salumi locali"
     },
     {
-      "name": "Kaiserschmarren",
-      "imageUrl": "/images/economy.jpg"
+      "id": "kaiser",
+      "name": "Kaiserschmarren"
     },
     {
-      "name": "Spätzle",
-      "imageUrl": "/images/economy.jpg"
+      "id": "spatzle",
+      "name": "Spätzle"
     },
     {
-      "name": "Torta della casa",
-      "imageUrl": "/images/economy.jpg"
+      "id": "dolce",
+      "name": "Torta della casa"
     }
   ],
   "activitiesSection": {

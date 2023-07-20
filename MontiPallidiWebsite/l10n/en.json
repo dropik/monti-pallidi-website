@@ -57,24 +57,24 @@
   },
   "dishes": [
     {
-      "name": "Polenta with mushrooms",
-      "imageUrl": "/images/economy.jpg"
+      "id": "polenta",
+      "name": "Polenta with mushrooms"
     },
     {
-      "name": "Chopping board of local ham and cheeses",
-      "imageUrl": "/images/economy.jpg"
+      "id": "tagliere",
+      "name": "Chopping board of local ham and cheeses"
     },
     {
-      "name": "Kaiserschmarren",
-      "imageUrl": "/images/economy.jpg"
+      "id": "kaiser",
+      "name": "Kaiserschmarren"
     },
     {
-      "name": "Spätzle",
-      "imageUrl": "/images/economy.jpg"
+      "id": "spatzle",
+      "name": "Spätzle"
     },
     {
-      "name": "House cake",
-      "imageUrl": "/images/economy.jpg"
+      "id": "dolce",
+      "name": "House cake"
     }
   ],
   "activitiesSection": {
