@@ -1561,7 +1561,6 @@ header.show-actions .button-outlined-dark:active .state-layer {
     #shuttle .row {
         flex-direction: column-reverse;
         padding-top: 2rem;
-        padding-bottom: 2rem;
     }
 
     #shuttle h3 {
@@ -1570,6 +1569,26 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     #shuttle .image-container {
         width: 100%;
+    }
+
+    #activities .col-span-1:not(.content) {
+        flex: 0;
+    }
+
+    #activities .section-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    #activities h2 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+
+    #activities p {
+        text-align: center;
     }
 
     #section4 {
