@@ -88,14 +88,17 @@
       "Essere pronto all’ora stabilita con gli sci."
     ]
   },
-  "activitiesHeading": {
+  "activitiesSection": {
     "title": "Attività Sportive",
-    "description": "Il Rifugio Monti Pallidi si trova in un posto strategico per partire con le tue attività sportive preferite sia in stagione estiva che invernale."
+    "description": "Il Rifugio Monti Pallidi si trova in un posto strategico per partire con le tue attività sportive preferite sia in stagione estiva che invernale.",
+    "subTitle": "Potrai trovare da noi delle attività sportive sia della stagione estiva, che invernale.",
+    "discoverMore": "Scopri di più"
   },
   "seasonActivities": [
     {
       "id": "summer",
-      "seasonName": "Estate",
+      "name": "Estate",
+      "iconName": "fa-solid fa-temperature-high",
       "description": "In estate non potrai mai annoiarti dalla vasta scelta di cose che si può fare nelle montagne. Goditi i numerosi percorsi di trekking o delle passeggiate estive semplici. Se sei appassionato di bici, ti aspettano i quattro passi dolomitici, o delle vie di mountain bike. Arrampicata, vie ferrate, paraplanerismo e molte altre cose potrai trovare in vicinanza al nostro rifugio in estate.",
       "activities": [
         {
@@ -144,7 +147,8 @@
     },
     {
       "id": "winter",
-      "seasonName": "Inverno",
+      "name": "Inverno",
+      "iconName": "fa-regular fa-snowflake",
       "description": "L’inverno è altrettanto pieno delle attività sportive. I chilometri delle piste di sci si trovano in pochi minuti dal nostro rifugio. O se quelle non ti bastano, saremo felici di dare un alloggio agli sciatori esperti che potranno iniziare dal nostro rifugio una splendida giornata di sci alpinismo. Ma anche se non sai sciare, non dovresti perdere un’occasione di fare passeggiata con le ciaspole che è un’esperienza assolutamente unica di godere le montagne in inverno.",
       "activities": [
         {
@@ -180,18 +184,6 @@
       ]
     }
   ],
-  "activitiesSection": {
-    "title": "Potrai trovare da noi delle attività sportive sia della stagione estiva, che invernale.",
-    "trekkingTitle": "Trekking",
-    "trekkingDescription": "Numerosi percorsi nel Gruppo del Sella che puoi iniziare senza toccare neanche il volante della tua macchina partendo direttamente dal Rifugio Monti Pallidi. Raggiungi facilmente il Passo Sella o il Passo Pordoi e tutti i sentieri collegati.",
-    "cyclingTitle": "Bici",
-    "cyclingDescription": "Fai i famosi e spettacolari quattro passi del Gruppo del Sella in bici. O trova i percorsi di mountain bike. Per un intenditore di bici è un posto perfetto.",
-    "climbingTitle": "Arrampicata",
-    "climbingDescription": "Come sarebbe una vacanza nelle Alpi senza un'attività alpinistica? Sia in palestra che all'aperto in Val di Fassa trovi la via perfetta per te.",
-    "skiingTitle": "Sci",
-    "skiingDescription": "Il Dolomiti Superski è in immediata vicinanza dal Rifugio Monti Pallidi. Puoi iniziare partendo dal Pian Frataces o Pecol. E non dimenticare la Marmolada, la cima più alta delle Dolomiti, che è anche accessibile con soli sci.",
-    "goToActivities": "Scopri attività"
-  },
   "footer": {
     "title": "Ti aspettiamo da noi",
     "address": "Strada del Sella, 2, Canazei (TN), 38032, Italia"

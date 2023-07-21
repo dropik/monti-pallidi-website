@@ -88,14 +88,17 @@
       "Bereit sein zur vereinbarten Zeit mit den Skiern."
     ]
   },
-  "activitiesHeading": {
+  "activitiesSection": {
     "title": "Sportliche Aktivitäten",
-    "description": "Die Hütte Monti Pallidi befindet sich an einem strategischen Ort, um deine Lieblingssportarten sowohl im Sommer als auch im Winter zu betreiben."
+    "description": "Die Hütte Monti Pallidi befindet sich an einem strategischen Ort, um deine Lieblingssportarten sowohl im Sommer als auch im Winter zu betreiben.",
+    "subTitle": "Bei uns findest du sowohl Sommer- als auch Wintersportaktivitäten.",
+    "discoverMore": "Erfahren mehr"
   },
   "seasonActivities": [
     {
       "id": "summer",
-      "seasonName": "Sommer",
+      "name": "Sommer",
+      "iconName": "fa-solid fa-temperature-high",
       "description": "Im Sommer wird dir in den Bergen nie langweilig. Genieße die zahlreichen Trekkingrouten oder einfache Sommerwanderungen. Wenn du gerne Rad fährst, erwarten dich die vier Dolomitenpässe und Mountainbike-Strecken. Klettern, Klettersteige, Paragliding und vieles mehr findest du in der Nähe unserer Berghütte im Sommer.",
       "activities": [
         {
@@ -144,7 +147,8 @@
     },
     {
       "id": "winter",
-      "seasonName": "Winter",
+      "name": "Winter",
+      "iconName": "fa-regular fa-snowflake",
       "description": "Der Winter ist ebenso voller sportlicher Aktivitäten. Die Skipisten sind nur wenige Minuten von unserer Hütte entfernt. Und wenn dir das nicht genug ist, freuen wir uns, erfahrene Skifahrer bei uns unterzubringen, die von unserer Hütte aus einen herrlichen Tag mit Skitourengehen beginnen können. Aber selbst wenn du nicht skifahren kannst, solltest du nicht die Gelegenheit verpassen, mit Schneeschuhen spazieren zu gehen, was ein wirklich einzigartiges Erlebnis ist, die Berge im Winter zu genießen.",
       "activities": [
         {
@@ -180,18 +184,6 @@
       ]
     }
   ],
-  "activitiesSection": {
-    "title": "Bei uns findest du sowohl Sommer- als auch Wintersportaktivitäten.",
-    "trekkingTitle": "Wandern",
-    "trekkingDescription": "Es gibt zahlreiche Wege in der Sella-Gruppe, die du direkt von der Hütte Monti Pallidi aus starten kannst, ohne einmal das Lenkrad deines Autos zu berühren. Du erreichst problemlos den Sella Pass oder den Pordoi Pass sowie alle verbundenen Wanderwege.",
-    "cyclingTitle": "Radfahren",
-    "cyclingDescription": "Mache die berühmten und spektakulären vier Pässe der Sella-Gruppe mit dem Fahrrad. Oder finde Mountainbike-Strecken. Für einen Fahrradliebhaber ist es ein perfekter Ort.",
-    "climbingTitle": "Klettern",
-    "climbingDescription": "Wie wäre ein Urlaub in den Alpen ohne alpine Aktivitäten? Egal ob in der Halle oder im Freien, im Fassatal findest du den perfekten Klettersteig für dich.",
-    "skiingTitle": "Skifahren",
-    "skiingDescription": "Das Dolomiti Superski liegt unmittelbar in der Nähe der Hütte Monti Pallidi. Du kannst vom Pian Frataces oder Pecol aus starten. Und vergiss nicht die Marmolada, den höchsten Gipfel der Dolomiten, der auch nur mit Skiern erreichbar ist.",
-    "goToActivities": "Entdecke Aktivitäten"
-  },
   "footer": {
     "title": "Wir erwarten dich",
     "address": "Strada del Sella, 2, Canazei (TN), 38032, Italien"

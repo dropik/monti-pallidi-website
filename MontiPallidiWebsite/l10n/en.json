@@ -88,14 +88,17 @@
       "Be ready at the agreed time with your skis."
     ]
   },
-  "activitiesHeading": {
+  "activitiesSection": {
     "title": "Sports Activities",
-    "description": "The Rifugio Monti Pallidi is located in a strategic place to start your favorite sports activities both in summer and winter."
+    "description": "The Rifugio Monti Pallidi is located in a strategic place to start your favorite sports activities both in summer and winter.",
+    "subTitle": "You will find both summer and winter sports activities with us.",
+    "discoverMore": "Discover more"
   },
   "seasonActivities": [
     {
       "id": "summer",
-      "seasonName": "Summer",
+      "name": "Summer",
+      "iconName": "fa-solid fa-temperature-high",
       "description": "In the summer, you will never be bored with the vast array of things you can do in the mountains. Enjoy numerous trekking paths or easy summer walks. If you are passionate about cycling, the four Dolomite passes and mountain bike trails await you. Climbing, via ferratas, paragliding, and many other activities can be found near our refuge in the summer.",
       "activities": [
         {
@@ -144,7 +147,8 @@
     },
     {
       "id": "winter",
-      "seasonName": "Winter",
+      "name": "Winter",
+      "iconName": "fa-regular fa-snowflake",
       "description": "Winter is equally full of sports activities. The ski slopes are just minutes away from our refuge. And if those are not enough for you, we will be happy to accommodate experienced skiers who can start a splendid day of ski mountaineering from our refuge. But even if you don't know how to ski, you shouldn't miss the opportunity to go for a walk with snowshoes, which is a truly unique experience of enjoying the mountains in winter.",
       "activities": [
         {
@@ -180,18 +184,6 @@
       ]
     }
   ],
-  "activitiesSection": {
-    "title": "You will find both summer and winter sports activities with us.",
-    "trekkingTitle": "Hiking",
-    "trekkingDescription": "Numerous paths in the Sella Group which you can start without even touching the steering wheel of your car, starting directly from the Chalet Monti Pallidi. Easily reach Passo Sella or Passo Pordoi and all the connected trails.",
-    "cyclingTitle": "Cycling",
-    "cyclingDescription": "Take the famous and spectacular four passes of the Sella Group by bike. Or find mountain bike routes. It's a perfect place for a cycling enthusiast.",
-    "climbingTitle": "Climbing",
-    "climbingDescription": "What would a vacation in the Alps be without an alpinistic activity? Whether indoors or outdoors, in Val di Fassa you will find the perfect climbing route for you.",
-    "skiingTitle": "Skiing",
-    "skiingDescription": "The Dolomiti Superski is in immediate proximity from the Chalet Monti Pallidi. You can start it from Pian Frataces o Pecol. And do not forget about Marmolada, the highest peak in the Dolomites, which is also accessible with just skis.",
-    "goToActivities": "Show activities"
-  },
   "footer": {
     "title": "Whe are waiting for you",
     "address": "Strada del Sella, 2, Canazei (TN), 38032, Italy"

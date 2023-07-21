@@ -391,92 +391,76 @@
             <div class="row">
                 <div class="col-span-1"></div>
                 <div class="col-span-1 content">
-                    <h2>@localization.ActivitiesHeading.Title</h2>
-                    <p>@localization.ActivitiesHeading.Description</p>
+                    <h2>@localization.ActivitiesSection.Title</h2>
+                    <p>@localization.ActivitiesSection.Description</p>
                 </div>
             </div>
         </div>
     </section>
     <section id="section4">
-        <h2>@localization.ActivitiesSection.Title</h2>
-        <div class="activity-tabs">
-            <div class="button button-outlined tab-left active" data-tab="0">
-                <div class="state-layer">
-                    <i class="fa-solid fa-person-hiking"></i>
-                    <span>@localization.ActivitiesSection.TrekkingTitle</span>
-                </div>
-            </div>
-            <div class="button button-outlined tab-middle" data-tab="1">
-                <div class="state-layer">
-                    <i class="fa-solid fa-person-biking"></i>
-                    <span>@localization.ActivitiesSection.CyclingTitle</span>
-                </div>
-            </div>
-            <div class="button button-outlined tab-middle" data-tab="2">
-                <div class="state-layer">
-                    <i class="fa-solid fa-mountain-sun"></i>
-                    <span>@localization.ActivitiesSection.ClimbingTitle</span>
-                </div>
-            </div>
-            <div class="button button-outlined tab-right" data-tab="3">
-                <div class="state-layer">
-                    <i class="fa-solid fa-person-skiing"></i>
-                    <span>@localization.ActivitiesSection.SkiingTitle</span>
-                </div>
-            </div>
-        </div>
-        <div class="tab-container">
-            <div class="tab active" data-tab="0">
-                <div class="image-container"></div>
-                <div class="text-container">
-                    <h3>@localization.ActivitiesSection.TrekkingTitle</h3>
-                    <p>@localization.ActivitiesSection.TrekkingDescription</p>
-                    <a class="button button-outlined" href="/app/activities/">
+        <div class="section-container">
+            <h2>@localization.ActivitiesSection.SubTitle</h2>
+            <div class="activity-tabs">
+                @for (var i = 0; i < localization.SeasonActivities.Count; i++)
+                {
+                    var season = localization.SeasonActivities[i];
+                    <div id="@season.Id" class="button button-outlined
+                @if (i == 0)
+                {
+                    <text>tab-left</text>
+                }
+                else if (i == localization.SeasonActivities.Count - 1)
+                {
+                    <text>tab-right</text>
+                }
+                else
+                {
+                    <text>tab-middle</text>
+                }
+                @(i == 0 ? "active" : "")" data-tab="@i">
                         <div class="state-layer">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            <span>@localization.ActivitiesSection.GoToActivities</span>
+                            <i class="@season.IconName"></i>
+                            <span>@season.Name</span>
                         </div>
-                    </a>
-                </div>
+                    </div>
+                }
             </div>
-            <div class="tab" data-tab="1">
-                <div class="image-container"></div>
-                <div class="text-container">
-                    <h3>@localization.ActivitiesSection.CyclingTitle</h3>
-                    <p>@localization.ActivitiesSection.CyclingDescription</p>
-                    <a class="button button-outlined" href="/app/activities/">
-                        <div class="state-layer">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            <span>@localization.ActivitiesSection.GoToActivities</span>
+            <div class="row tab-container">
+                @for (var i = 0; i < localization.SeasonActivities.Count; i++)
+                {
+                    var season = localization.SeasonActivities[i];
+                    var firstActivity = season.Activities.First();
+                    <div id="@season.Id" class="tab @(i == 0 ? "active" : "")" data-tab="@i">
+                        <div class="row main">
+                            <div class="col-span-1">
+                                <div id="@firstActivity.Id" class="activity-card">
+                                    <div class="image-container"></div>
+                                    <div class="description">
+                                        <h4>@firstActivity.Name</h4>
+                                        <p>@firstActivity.Description</p>
+                                        <div class="row">
+                                            <a class="button button-text"
+                                               href="@firstActivity.Url"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+                                                <div class="state-layer">
+                                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                                    <span>@localization.ActivitiesSection.DiscoverMore</span>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-span-1">
+                                <div class="text-container">
+                                    <h3>@season.Name</h3>
+                                    <p>@season.Description</p>
+                                </div>
+                            </div>
                         </div>
-                    </a>
-                </div>
-            </div>
-            <div class="tab" data-tab="2">
-                <div class="image-container"></div>
-                <div class="text-container">
-                    <h3>@localization.ActivitiesSection.ClimbingTitle</h3>
-                    <p>@localization.ActivitiesSection.ClimbingDescription</p>
-                    <a class="button button-outlined" href="/app/activities/">
-                        <div class="state-layer">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            <span>@localization.ActivitiesSection.GoToActivities</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-            <div class="tab" data-tab="3">
-                <div class="image-container"></div>
-                <div class="text-container">
-                    <h3>@localization.ActivitiesSection.SkiingTitle</h3>
-                    <p>@localization.ActivitiesSection.SkiingDescription</p>
-                    <a class="button button-outlined" href="/app/activities/">
-                        <div class="state-layer">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            <span>@localization.ActivitiesSection.GoToActivities</span>
-                        </div>
-                    </a>
-                </div>
+                    </div>
+                }
             </div>
         </div>
     </section>

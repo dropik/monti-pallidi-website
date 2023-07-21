@@ -1129,6 +1129,12 @@ header.show-actions .button-outlined-dark:active .state-layer {
         max-width: 45rem;
     }
 
+    #section4 .section-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
 .activity-tabs {
     display: flex;
 }
@@ -1169,56 +1175,43 @@ header.show-actions .button-outlined-dark:active .state-layer {
 #section4 .tab-container {
     position: relative;
     display: flex;
-    justify-content: center;
     align-items: center;
-    min-height: 800px;
+    width: 100%;
+    overflow: hidden;
+    padding-top: 8rem;
+    padding-bottom: 6rem;
 }
 
 #section4 .tab {
-    position: absolute;
     display: flex;
+    position: absolute;
+    top: 8rem;
+    width: 100%;
     justify-content: center;
-    padding: 8rem;
-    top: 0;
     opacity: 0;
     pointer-events: none;
     transform: translateY(6rem);
 }
 
     #section4 .tab .image-container {
-        width: 41rem;
-        height: 30rem;
-        flex-shrink: 0;
-        margin-right: 6rem;
-        background-size: cover;
+        width: 100%;
     }
 
-#section4 .text-container {
-    width: 27rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding-bottom: 2rem;
-}
-
-    #section4 .text-container p {
-        margin-bottom: 2rem;
+    #section4 .tab > .row.main {
+        align-items: center;
+        gap: 6rem;
     }
 
-#section4 .tab[data-tab="0"] .image-container {
-    background-image: url("/images/trekking.jpg");
-}
+    #section4 .tab .text-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 2rem;
+    }
 
-#section4 .tab[data-tab="1"] .image-container {
-    background-image: url("/images/bike.jpg");
-}
-
-#section4 .tab[data-tab="2"] .image-container {
-    background-image: url("/images/climbing.jpg");
-}
-
-#section4 .tab[data-tab="3"] .image-container {
-    background-image: url("/images/ski.jpg");
+#section4 .tab[data-tab="0"] {
+    position: relative;
+    top: 0;
 }
 
 #section4 .tab.active {
@@ -1226,6 +1219,46 @@ header.show-actions .button-outlined-dark:active .state-layer {
     transform: none;
     pointer-events: all;
     transition: opacity 0.2s, transform 0.4s;
+}
+
+#section4 .activity-card {
+    background-color: var(--surfaceContainer);
+    color: var(--onSurfaceVariant);
+    border-radius: 12px;
+}
+
+#section4 .activity-card .description {
+    padding: 1rem;
+    padding-top: 0;
+}
+
+#section4 .activity-card .description .row {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: flex-end;
+}
+
+#section4 .activity-card h4 {
+    font-size: 1.75rem;
+    font-weight: normal;
+    line-height: 2rem;
+}
+
+#section4 .activity-card p {
+    font-size: 0.875rem;
+    font-weight: normal;
+    line-height: 1.25rem;
+    letter-spacing: 0.25px;
+    max-width: 28rem;
+    margin-bottom: 2rem;
+}
+
+#trekking .image-container {
+    background-image: url('/Images/trekking.jpg');
+}
+
+#ski .image-container {
+    background-image: url('/Images/ski.jpg');
 }
 
 #contacts {

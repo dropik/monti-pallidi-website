@@ -18,9 +18,8 @@ namespace MontiPallidiWebsite.Models
         public RestaurantSection RestaurantSection { get; set; } = new RestaurantSection();
         public List<Dish> Dishes { get; set; } = new List<Dish>();
         public ShuttleSection ShuttleSection { get; set; } = new ShuttleSection();
-        public ActivitiesHeading ActivitiesHeading { get; set; } = new ActivitiesHeading();
-        public List<SeasonActivitiesGroup> SeasonActivities { get; set; } = new List<SeasonActivitiesGroup>();
         public ActivitiesSection ActivitiesSection { get; set; } = new ActivitiesSection();
+        public List<SeasonActivitiesGroup> SeasonActivities { get; set; } = new List<SeasonActivitiesGroup>();
         public Footer Footer { get; set; } = new Footer();
     }
 
@@ -88,16 +87,19 @@ namespace MontiPallidiWebsite.Models
         public List<string> Steps { get; set; } = new List<string>();
     }
 
-    public class ActivitiesHeading
+    public class ActivitiesSection
     {
         public string Title { get; set; } = "";
         public string Description { get; set; } = "";
+        public string SubTitle { get; set; } = "";
+        public string DiscoverMore { get; set; } = "";
     }
 
     public class SeasonActivitiesGroup
     {
         public string Id { get; set; } = "";
-        public string SeasonName { get; set; } = "";
+        public string Name { get; set; } = "";
+        public string IconName { get; set; } = "";
         public string Description { get; set; } = "";
         public List<Activity> Activities { get; set; } = new List<Activity>();
     }
@@ -108,20 +110,6 @@ namespace MontiPallidiWebsite.Models
         public string Name { get; set; } = "";
         public string Description { get; set; } = "";
         public string Url { get; set; } = "";
-    }
-
-    public class ActivitiesSection
-    {
-        public string Title { get; set; } = "";
-        public string TrekkingTitle { get; set; } = "";
-        public string TrekkingDescription { get; set; } = "";
-        public string CyclingTitle { get; set; } = "";
-        public string CyclingDescription { get; set; } = "";
-        public string ClimbingTitle { get; set; } = "";
-        public string ClimbingDescription { get; set; } = "";
-        public string SkiingTitle { get; set; } = "";
-        public string SkiingDescription { get; set; } = "";
-        public string GoToActivities { get; set; } = "";
     }
 
     public class Footer
