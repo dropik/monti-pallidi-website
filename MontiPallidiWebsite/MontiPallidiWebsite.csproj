@@ -138,6 +138,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="favicon.png" />
+    <Content Include="Images\activities_main.jpg" />
     <Content Include="Images\alpine.jpg" />
     <Content Include="Images\apartment.jpg" />
     <Content Include="Images\background_main.jpg" />

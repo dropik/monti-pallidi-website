@@ -1076,6 +1076,45 @@ header.show-actions .button-outlined-dark:active .state-layer {
     margin-bottom: 0.75rem;
 }
 
+#activities {
+    height: 110vh;
+    box-sizing: border-box;
+    max-height: 1100px;
+}
+
+    #activities .row {
+        height: 100%;
+    }
+
+    #activities .background-container {
+        background-image: url('/Images/activities_main.jpg');
+    }
+
+        #activities .background-container .overlay {
+            background-color: #474747;
+        }
+
+    #activities .content {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        max-width: 35rem;
+    }
+
+    #activities h2 {
+        font-size: 3.5625rem;
+        font-weight: normal;
+        line-height: 4rem;
+        margin: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    #activities p {
+        color: var(--onPrimary);
+    }
+
 #section4 {
     flex-direction: column;
     align-items: center;
