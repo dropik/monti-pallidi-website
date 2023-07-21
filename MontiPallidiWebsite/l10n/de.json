@@ -79,21 +79,109 @@
   ],
   "shuttleSection": {
     "title": "Shuttleservice",
-    "descriptionPart1": "Unsere Hütte befindet sich in der Nähe der Skilifte. Dennoch bieten wir unseren Gästen einen kostenlosen Shuttleservice, der Sie zu den Liftanlagen in den Orten ",
+    "descriptionPart1": "Unsere Hütte befindet sich in der Nähe der Skilifte. Dennoch bieten wir unseren Gästen einen kostenlosen Shuttleservice, der euch zu den Liftanlagen in den Orten ",
     "descriptionPart2": " oder ",
     "descriptionPart3": " bringt. Alles, was Sie benötigen, um einen Shuttleservice zu buchen, ist:",
     "steps": [
-      "Sagen Sie dem Personal, dass Sie den Shuttleservice nutzen möchten.",
+      "Dem Personal mitteilen, dass Sie den Shuttleservice nutzen möchten.",
       "Die Abfahrts- und Rückfahrtszeiten festlegen.",
       "Bereit sein zur vereinbarten Zeit mit den Skiern."
     ]
   },
   "activitiesHeading": {
     "title": "Sportliche Aktivitäten",
-    "description": "Die Hütte Monti Pallidi befindet sich an einem strategischen Ort, um Ihre Lieblingssportarten sowohl im Sommer als auch im Winter zu betreiben."
+    "description": "Die Hütte Monti Pallidi befindet sich an einem strategischen Ort, um deine Lieblingssportarten sowohl im Sommer als auch im Winter zu betreiben."
   },
+  "seasonActivities": [
+    {
+      "id": "summer",
+      "seasonName": "Sommer",
+      "description": "Im Sommer wird dir in den Bergen nie langweilig. Genieße die zahlreichen Trekkingrouten oder einfache Sommerwanderungen. Wenn du gerne Rad fährst, erwarten dich die vier Dolomitenpässe und Mountainbike-Strecken. Klettern, Klettersteige, Paragliding und vieles mehr findest du in der Nähe unserer Berghütte im Sommer.",
+      "activities": [
+        {
+          "id": "trekking",
+          "name": "Trekking",
+          "description": "Zahlreiche Pfade in der Sella Gruppe, die du direkt von unserer Hütte aus starten kannst, ohne dein Auto zu berühren. Erreiche leicht den Passo Sella oder den Passo Pordoi und alle verbundenen Wanderwege.",
+          "url": "https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate"
+        },
+        {
+          "id": "ferrate",
+          "name": "Klettersteige",
+          "description": "Die Sella Gruppe kann sicherlich mit ihren Klettersteigen glänzen. Wir empfehlen dir wärmstens 'Mèsules' und 'Piazzetta'. Ersterer ist ziemlich lang, aber nicht allzu schwierig, während letzterer kürzer und anspruchsvoller ist. Beide Klettersteige sind bei Touristen sehr beliebt.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori"
+        },
+        {
+          "id": "cycling",
+          "name": "Fahrradfahren",
+          "description": "Die Hütte liegt direkt an der Straße, die Canazei mit dem Passo Sella und dem Passo Pordoi verbindet, sowie den anderen beiden Pässen, die zusammen die berühmte 'quattro passi' Strecke bilden. Diese Straße ist bei professionellen und Amateur-Radfahrern sehr beliebt. Außerdem liegt die Hütte in der Nähe des Aufstiegs zum Passo Fedaia, einer der beliebtesten Anstiege bei Radfahrern.",
+          "url": "https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-bici-da-corsa"
+        },
+        {
+          "id": "mountainBike",
+          "name": "Mountainbike",
+          "description": "Die Hütte liegt in der Nähe vieler Mountainbike-Strecken. Entdecke die berühmtesten Routen in unserer Gegend.",
+          "url": "https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-mountain-bike"
+        },
+        {
+          "id": "clymbing",
+          "name": "Klettern",
+          "description": "Das Fassatal ist ein Paradies für Kletterer. Es gibt viele Kletterrouten verschiedener Schwierigkeitsgrade. Außerdem befindet sich die Hütte in der Nähe einer Kletterhalle in Campitello di Fassa.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori"
+        },
+        {
+          "id": "marmots",
+          "name": "Murmeltiere",
+          "description": "Füttere die Murmeltiere. Eine absolut lohnenswerte Aktivität, die du in einer Viertelstunde von unserer Hütte aus erreichen kannst. Alle werden glücklich sein: du, die Kinder und natürlich die Murmeltiere.",
+          "url": "https://www.viaggiosenzascalo.it/dove-incontrare-le-marmotte-in-val-di-fassa-e-vivere-unesperienza-incredibile/"
+        },
+        {
+          "id": "walks",
+          "name": "Spaziergänge",
+          "description": "Für diejenigen, die eine ruhigere Aktivität wünschen, aber dennoch aktiv sein möchten, gibt es zahlreiche Wege und Spaziergänge zwischen den Dörfern von Val di Fassa und den Wäldern dieser Berge.",
+          "url": "https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate/percorsi-a-piedi"
+        }
+      ]
+    },
+    {
+      "id": "winter",
+      "seasonName": "Winter",
+      "description": "Der Winter ist ebenso voller sportlicher Aktivitäten. Die Skipisten sind nur wenige Minuten von unserer Hütte entfernt. Und wenn dir das nicht genug ist, freuen wir uns, erfahrene Skifahrer bei uns unterzubringen, die von unserer Hütte aus einen herrlichen Tag mit Skitourengehen beginnen können. Aber selbst wenn du nicht skifahren kannst, solltest du nicht die Gelegenheit verpassen, mit Schneeschuhen spazieren zu gehen, was ein wirklich einzigartiges Erlebnis ist, die Berge im Winter zu genießen.",
+      "activities": [
+        {
+          "id": "ski",
+          "name": "Ski",
+          "description": "Dolomiti Superski liegt in unmittelbarer Nähe zur Hütte. Du kannst von Pian Frataces oder Pecol aus starten. Und vergiss nicht die Marmolada, den höchsten Gipfel der Dolomiten, der auch nur mit Ski erreichbar ist.",
+          "url": "https://www.fassa.com/it/piste-e-impianti/skiarea"
+        },
+        {
+          "id": "ciaspole",
+          "name": "Schneeschuhwandern",
+          "description": "Auch wenn du nicht skifahren kannst, solltest du nicht die Gelegenheit verpassen, die Berge im Winter zu genießen. Mit Schneeschuhen hast du auch die Möglichkeit, Wege zu entdecken, die du im Sommer nicht gemacht hättest. Darüber hinaus kannst du Schneeschuhe bei uns in der Hütte ausleihen. Frag uns nach Informationen.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/ciaspole"
+        },
+        {
+          "id": "skiAlpinism",
+          "name": "Skitourengehen",
+          "description": "Wenn dir 200 km Skipisten nicht ausreichen und du dich als erfahrenen Skifahrer betrachtest, solltest du dich nicht nur auf die Pisten beschränken! Nutze die Gelegenheit, bei uns zu bleiben und dich morgens direkt am Ausgangspunkt einer Skitourenroute zu befinden.",
+          "url": "https://www.fassa.com/it/servizi/guide-alpine-val-di-fassa-scuola-di-alpinismo-e-sci-alpinismo"
+        },
+        {
+          "id": "iceSkating",
+          "name": "Eislaufen",
+          "description": "In Alba di Canazei, einem Dorf in der Nähe unserer Hütte, gibt es eine Eisbahn, die im Winter geöffnet ist und Touristen zum Eislaufen einlädt.",
+          "url": "https://www.fassa.com/it/servizi/palaghiaccio-gianmario-scola"
+        },
+        {
+          "id": "wellness",
+          "name": "Wellness",
+          "description": "Warum beendest du einen Winter-Nachmittag nicht mit ein paar Stunden in einem Wellnessbereich? In der Nähe unserer Hütte gibt es mehrere Wellnessbereiche. Dolaondes in Canazei, QC Terme in Pozza di Fassa oder der Wellnessbereich des Salei Refugiums auf dem Passo Sella.",
+          "url": "https://www.qcterme.com/it/val-di-fassa/qc-terme-dolomiti"
+        }
+      ]
+    }
+  ],
   "activitiesSection": {
-    "title": "Entdecke die Sportaktivitäten, die du in unserer Region unternehmen kannst.",
+    "title": "Bei uns findest du sowohl Sommer- als auch Wintersportaktivitäten.",
     "trekkingTitle": "Wandern",
     "trekkingDescription": "Es gibt zahlreiche Wege in der Sella-Gruppe, die du direkt von der Hütte Monti Pallidi aus starten kannst, ohne einmal das Lenkrad deines Autos zu berühren. Du erreichst problemlos den Sella Pass oder den Pordoi Pass sowie alle verbundenen Wanderwege.",
     "cyclingTitle": "Radfahren",

@@ -92,8 +92,96 @@
     "title": "Sports Activities",
     "description": "The Rifugio Monti Pallidi is located in a strategic place to start your favorite sports activities both in summer and winter."
   },
+  "seasonActivities": [
+    {
+      "id": "summer",
+      "seasonName": "Summer",
+      "description": "In the summer, you will never be bored with the vast array of things you can do in the mountains. Enjoy numerous trekking paths or easy summer walks. If you are passionate about cycling, the four Dolomite passes and mountain bike trails await you. Climbing, via ferratas, paragliding, and many other activities can be found near our refuge in the summer.",
+      "activities": [
+        {
+          "id": "trekking",
+          "name": "Trekking",
+          "description": "Numerous paths in the Sella Group that you can start directly from our refuge without even touching your car's steering wheel. Easily reach Passo Sella or Passo Pordoi and all connected trails.",
+          "url": "https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate"
+        },
+        {
+          "id": "ferrate",
+          "name": "Via Ferratas",
+          "description": "The Sella Group can certainly boast of its via ferratas. We highly recommend 'Mèsules' and 'Piazzetta'. The former is quite long but not too difficult, while the latter is shorter and more challenging. Both via ferratas are very popular among tourists.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori"
+        },
+        {
+          "id": "cycling",
+          "name": "Biking",
+          "description": "The refuge is located directly on the road that connects Canazei with Passo Sella and Passo Pordoi, and the other two passes that together form the famous 'quattro passi' route. This road is very popular among both professional and amateur cyclists. Additionally, the refuge is close to the ascent to Passo Fedaia, which is one of the most popular climbs among cyclists.",
+          "url": "https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-bici-da-corsa"
+        },
+        {
+          "id": "mountainBike",
+          "name": "Mountain Biking",
+          "description": "The refuge is in the vicinity of many mountain bike trails. Discover the most famous routes in our area.",
+          "url": "https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-mountain-bike"
+        },
+        {
+          "id": "clymbing",
+          "name": "Climbing",
+          "description": "Val di Fassa is a paradise for climbers. There are many climbing routes of various levels of difficulty. Additionally, the refuge is close to a climbing gym in Campitello di Fassa.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori"
+        },
+        {
+          "id": "marmots",
+          "name": "Marmots",
+          "description": "Feed the marmots. An absolutely valid activity reachable in a quarter of an hour from our refuge. Everyone will be happy: you, the kids, and certainly the marmots.",
+          "url": "https://www.viaggiosenzascalo.it/dove-incontrare-le-marmotte-in-val-di-fassa-e-vivere-unesperienza-incredibile/"
+        },
+        {
+          "id": "walks",
+          "name": "Walks",
+          "description": "For those who want a more relaxed activity but still want to be active, there are numerous paths and walks between the villages of Val di Fassa and the woods of these mountains.",
+          "url": "https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate/percorsi-a-piedi"
+        }
+      ]
+    },
+    {
+      "id": "winter",
+      "seasonName": "Winter",
+      "description": "Winter is equally full of sports activities. The ski slopes are just minutes away from our refuge. And if those are not enough for you, we will be happy to accommodate experienced skiers who can start a splendid day of ski mountaineering from our refuge. But even if you don't know how to ski, you shouldn't miss the opportunity to go for a walk with snowshoes, which is a truly unique experience of enjoying the mountains in winter.",
+      "activities": [
+        {
+          "id": "ski",
+          "name": "Skiing",
+          "description": "Dolomiti Superski is in immediate proximity to the refuge. You can start from Pian Frataces or Pecol. And don't forget Marmolada, the highest peak in the Dolomites, which is also accessible by ski only.",
+          "url": "https://www.fassa.com/it/piste-e-impianti/skiarea"
+        },
+        {
+          "id": "ciaspole",
+          "name": "Snowshoeing",
+          "description": "Even if you don't know how to ski, it's not a reason to miss the opportunity to enjoy the mountains in winter. With snowshoes, you also have a chance to discover trails that you wouldn't have taken in the summer. Moreover, you can rent snowshoes from our refuge. Ask us for information.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/ciaspole"
+        },
+        {
+          "id": "skiAlpinism",
+          "name": "Ski Alpinism",
+          "description": "If 200km of ski slopes are not enough for you and you consider yourself an experienced skier, don't limit yourself to just the slopes! Take the opportunity to stay with us and find yourself in the morning right at the starting point of a ski mountaineering route.",
+          "url": "https://www.fassa.com/it/servizi/guide-alpine-val-di-fassa-scuola-di-alpinismo-e-sci-alpinismo"
+        },
+        {
+          "id": "iceSkating",
+          "name": "Ice Skating",
+          "description": "In Alba di Canazei, a village near our refuge, there is an ice rink that is open in winter to invite tourists to go ice skating.",
+          "url": "https://www.fassa.com/it/servizi/palaghiaccio-gianmario-scola"
+        },
+        {
+          "id": "wellness",
+          "name": "Wellness",
+          "description": "Why not end a winter afternoon with a few hours in a spa? In the vicinity of our refuge, there are several wellness areas. Dolaondes in Canazei, QC Terme in Pozza di Fassa, or the Wellness area of the Salei refuge on Passo Sella.",
+          "url": "https://www.qcterme.com/it/val-di-fassa/qc-terme-dolomiti"
+        }
+      ]
+    }
+  ],
   "activitiesSection": {
-    "title": "Discover the sports activities to do around our place.",
+    "title": "You will find both summer and winter sports activities with us.",
     "trekkingTitle": "Hiking",
     "trekkingDescription": "Numerous paths in the Sella Group which you can start without even touching the steering wheel of your car, starting directly from the Chalet Monti Pallidi. Easily reach Passo Sella or Passo Pordoi and all the connected trails.",
     "cyclingTitle": "Cycling",

@@ -19,6 +19,7 @@ namespace MontiPallidiWebsite.Models
         public List<Dish> Dishes { get; set; } = new List<Dish>();
         public ShuttleSection ShuttleSection { get; set; } = new ShuttleSection();
         public ActivitiesHeading ActivitiesHeading { get; set; } = new ActivitiesHeading();
+        public List<SeasonActivitiesGroup> SeasonActivities { get; set; } = new List<SeasonActivitiesGroup>();
         public ActivitiesSection ActivitiesSection { get; set; } = new ActivitiesSection();
         public Footer Footer { get; set; } = new Footer();
     }
@@ -91,6 +92,22 @@ namespace MontiPallidiWebsite.Models
     {
         public string Title { get; set; } = "";
         public string Description { get; set; } = "";
+    }
+
+    public class SeasonActivitiesGroup
+    {
+        public string Id { get; set; } = "";
+        public string SeasonName { get; set; } = "";
+        public string Description { get; set; } = "";
+        public List<Activity> Activities { get; set; } = new List<Activity>();
+    }
+
+    public class Activity
+    {
+        public string Id { get; set; } = "";
+        public string Name { get; set; } = "";
+        public string Description { get; set; } = "";
+        public string Url { get; set; } = "";
     }
 
     public class ActivitiesSection

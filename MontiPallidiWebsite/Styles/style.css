@@ -1126,6 +1126,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         line-height: 2.5rem;
         margin-top: 6rem;
         margin-bottom: 6rem;
+        max-width: 45rem;
     }
 
 .activity-tabs {
