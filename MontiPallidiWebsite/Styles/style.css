@@ -1387,6 +1387,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     .section-container {
         padding: 0;
+        max-width: 400px;
+        box-sizing: content-box;
     }
 
     #section1 {
@@ -1490,8 +1492,6 @@ header.show-actions .button-outlined-dark:active .state-layer {
     #restaurant .section-container {
         padding-left: 1rem;
         padding-right: 1rem;
-        max-width: 400px;
-        box-sizing: content-box;
     }
 
     #restaurant .dishes-container {
@@ -1512,6 +1512,25 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     #restaurant .dish-card .row {
         flex-direction: row;
+    }
+
+    #shuttle .section-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    #shuttle .row {
+        flex-direction: column-reverse;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    #shuttle h3 {
+        font-size: 2.25rem;
+    }
+
+    #shuttle .image-container {
+        width: 100%;
     }
 
     #section4 {
