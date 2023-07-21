@@ -77,6 +77,17 @@
       "name": "Homemade Cake"
     }
   ],
+  "shuttleSection": {
+    "title": "Shuttle Service",
+    "descriptionPart1": "The refuge is located near the ski lifts. However, our customers are offered a free shuttle service, which will take you to the ski lifts in the ",
+    "descriptionPart2": " or ",
+    "descriptionPart3": " areas. All you need to book a shuttle is:",
+    "steps": [
+      "Let the staff know about your intention to take the shuttle.",
+      "Arrange the departure and return times.",
+      "Be ready at the agreed time with your skis."
+    ]
+  },
   "activitiesSection": {
     "title": "Discover the sports activities to do around our place.",
     "trekkingTitle": "Hiking",

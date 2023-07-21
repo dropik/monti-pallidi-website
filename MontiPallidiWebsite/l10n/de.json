@@ -77,6 +77,17 @@
       "name": "Hausgemachter Kuchen"
     }
   ],
+  "shuttleSection": {
+    "title": "Shuttleservice",
+    "descriptionPart1": "Unsere Hütte befindet sich in der Nähe der Skilifte. Dennoch bieten wir unseren Gästen einen kostenlosen Shuttleservice, der Sie zu den Liftanlagen in den Orten ",
+    "descriptionPart2": " oder ",
+    "descriptionPart3": " bringt. Alles, was Sie benötigen, um einen Shuttleservice zu buchen, ist:",
+    "steps": [
+      "Sagen Sie dem Personal, dass Sie den Shuttleservice nutzen möchten.",
+      "Die Abfahrts- und Rückfahrtszeiten festlegen.",
+      "Bereit sein zur vereinbarten Zeit mit den Skiern."
+    ]
+  },
   "activitiesSection": {
     "title": "Entdecke die Sportaktivitäten, die du in unserer Region unternehmen kannst.",
     "trekkingTitle": "Wandern",

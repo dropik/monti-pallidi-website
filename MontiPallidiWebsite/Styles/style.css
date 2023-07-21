@@ -338,6 +338,7 @@ section {
     position: relative;
     display: flex;
     overflow: hidden;
+    justify-content: center;
 }
 
 h1 {
@@ -1050,6 +1051,18 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
 #dolce .image-container {
     background-image: url('/Images/dolce.jpg');
+}
+
+#shuttle .image-container {
+    width: calc(100vw / 3);
+    max-width: 500px;
+    background-image: url('/Images/shuttle.jpg');
+    flex-shrink: 0;
+}
+
+#shuttle .row {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
 }
 
 #section4 {

@@ -361,6 +361,28 @@
             </div>
         </div>
     </section>
+    <section id="shuttle">
+        <div class="section-container">
+            <div class="row">
+                <div class="image-container"></div>
+                <div>
+                    <h3>@localization.ShuttleSection.Title</h3>
+                    <p>
+                        @localization.ShuttleSection.DescriptionPart1
+                        <b>Pian Frataces</b>
+                        @localization.ShuttleSection.DescriptionPart2
+                        <b>Pecol</b>@localization.ShuttleSection.DescriptionPart3
+                    </p>
+                    <ul>
+                        @foreach (var step in localization.ShuttleSection.Steps)
+                        {
+                            <li>@step</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
     <section id="section4">
         <h2>@localization.ActivitiesSection.Title</h2>
         <div class="activity-tabs">

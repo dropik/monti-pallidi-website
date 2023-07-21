@@ -77,6 +77,17 @@
       "name": "Torta della Casa"
     }
   ],
+  "shuttleSection": {
+    "title": "Servizio Navetta",
+    "descriptionPart1": "Il nostro rifugio si trova in vicinanza dagli impianti sciistici. Tuttavia ai nostri clienti è offerto il servizio gratuito della navetta, che vi porterà agli impianti di risalita in località ",
+    "descriptionPart2": " oppure ",
+    "descriptionPart3": ". Tutto ciò che ti serve per prenotare una navetta è:",
+    "steps": [
+      "Dire al personale la tua intenzione di prendere la navetta.",
+      "Stabilire gli orari di andata e ritorno.",
+      "Essere pronto all’ora stabilita con gli sci."
+    ]
+  },
   "activitiesSection": {
     "title": "Scopri le attività sportive da fare nelle nostre zone.",
     "trekkingTitle": "Trekking",
