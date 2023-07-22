@@ -143,8 +143,9 @@
     <Content Include="Images\apartment.jpg" />
     <Content Include="Images\background_main.jpg" />
     <Content Include="Images\background_main_mobile.jpg" />
-    <Content Include="Images\bike.jpg" />
+    <Content Include="Images\ciaspole.jpg" />
     <Content Include="Images\climbing.jpg" />
+    <Content Include="Images\cycling.jpg" />
     <Content Include="Images\de\logo_main.png" />
     <Content Include="Images\de\logo_shrinked.png" />
     <Content Include="Images\de\logo_shrinked_light.png" />
@@ -155,6 +156,7 @@
     <Content Include="Images\en\logo_main.png" />
     <Content Include="Images\en\logo_shrinked.png" />
     <Content Include="Images\en\logo_shrinked_light.png" />
+    <Content Include="Images\ferrate.jpg" />
     <Content Include="Images\germany.png" />
     <Content Include="Images\italy.png" />
     <Content Include="Images\kaiser.jpg" />
@@ -162,9 +164,11 @@
     <Content Include="Images\it\logo_main.png" />
     <Content Include="Images\it\logo_shrinked.png" />
     <Content Include="Images\it\logo_shrinked_light.png" />
+    <Content Include="Images\marmots.jpg" />
     <Content Include="Images\matrimoniale.jpg" />
     <Content Include="Images\monti-pallidi-og-image.jpg" />
     <Content Include="Images\mountain.png" />
+    <Content Include="Images\mountain_bike.jpg" />
     <Content Include="Images\polenta.jpg" />
     <Content Include="Images\russia.png" />
     <Content Include="Images\ru\logo_main.png" />
@@ -174,7 +178,9 @@
     <Content Include="Images\section3_slide1.jpg" />
     <Content Include="Images\section3_slide2.jpg" />
     <Content Include="Images\shuttle.jpg" />
+    <Content Include="Images\skating.jpg" />
     <Content Include="Images\ski.jpg" />
+    <Content Include="Images\ski_alpinism.jpg" />
     <Content Include="Images\spatzle.jpg" />
     <Content Include="Images\tagliere.jpg" />
     <Content Include="Images\trekking.jpg" />
@@ -182,6 +188,8 @@
     <Content Include="Images\triple.jpg" />
     <Content Include="Images\uk.png" />
     <Content Include="Images\val_di_fassa.png" />
+    <Content Include="Images\walks.jpg" />
+    <Content Include="Images\wellness.jpg" />
     <Content Include="robots.txt" />
     <Content Include="Styles\fontawesome\css\all.css" />
     <Content Include="Styles\fontawesome\css\all.min.css" />

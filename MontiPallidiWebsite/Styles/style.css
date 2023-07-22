@@ -1206,7 +1206,6 @@ header.show-actions .button-outlined-dark:active .state-layer {
     display: flex;
     align-items: center;
     width: 100%;
-    overflow: hidden;
     padding-top: 2rem;
     padding-bottom: 6rem;
 }
@@ -1353,8 +1352,48 @@ header.show-actions .button-outlined-dark:active .state-layer {
     background-image: url('/Images/trekking.jpg');
 }
 
+#ferrate .image-container {
+    background-image: url('/Images/ferrate.jpg');
+}
+
+#cycling .image-container {
+    background-image: url('/Images/cycling.jpg');
+}
+
+#mountainBike .image-container {
+    background-image: url('/Images/mountain_bike.jpg');
+}
+
+#climbing .image-container {
+    background-image: url('/Images/climbing.jpg');
+}
+
+#marmots .image-container {
+    background-image: url('/Images/marmots.jpg');
+}
+
+#walks .image-container {
+    background-image: url('/Images/walks.jpg');
+}
+
 #ski .image-container {
     background-image: url('/Images/ski.jpg');
+}
+
+#ciaspole .image-container {
+    background-image: url('/Images/ciaspole.jpg');
+}
+
+#skiAlpinism .image-container {
+    background-image: url('/Images/ski_alpinism.jpg');
+}
+
+#iceSkating .image-container {
+    background-image: url('/Images/skating.jpg');
+}
+
+#wellness .image-container {
+    background-image: url('/Images/wellness.jpg');
 }
 
 #contactUs {
