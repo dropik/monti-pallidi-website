@@ -20,8 +20,9 @@ html {
     --onSecondaryContainer: #2c1511;
     --surface: #fff8f6;
     --onSurface: #201a19;
-    --surfaceContainer: #f8ebe9;
     --surfaceContainerHighest: #EDE0DD;
+    --surfaceContainer: #f8ebe9;
+    --surfaceContainerLow: #FEF1EE;
     --surfaceVariant: #f5ddd9;
     --onSurfaceVariant: #534340;
     --inverseOnSurface: #362f2d;
@@ -1286,7 +1287,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         opacity: 1;
         z-index: auto;
         transform: none;
-        transition: opacity 0.2s, transform 0.2s; 
+        transition: opacity 0.2s, transform 0.2s;
     }
 
     #section4 .activity-card .image-container {
@@ -1323,30 +1324,30 @@ header.show-actions .button-outlined-dark:active .state-layer {
         margin-bottom: 2rem;
     }
 
-    #section4 .navigation-buttons {
-        padding-top: 1rem;
-        width: 100%;
-        box-sizing: border-box;
-        justify-content: center;
-    }
+#section4 .navigation-buttons {
+    padding-top: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+}
 
 #section4 .tab.winter .activity-card {
     background-color: var(--coldSurfaceContainer);
     color: var(--coldOnSurfaceVariant);
 }
 
-    #section4 .tab.winter .button {
-        color: var(--coldPrimary);
+#section4 .tab.winter .button {
+    color: var(--coldPrimary);
+}
+
+    #section4 .tab.winter .button:hover .state-layer {
+        background-color: var(--coldPrimaryHover);
     }
 
-        #section4 .tab.winter .button:hover .state-layer {
-            background-color: var(--coldPrimaryHover);
-        }
-
-        #section4 .tab.winter .button:focus-visible .state-layer,
-        #section4 .tab.winter .button:active .state-layer {
-            background-color: var(--coldPrimaryFocus);
-        }
+    #section4 .tab.winter .button:focus-visible .state-layer,
+    #section4 .tab.winter .button:active .state-layer {
+        background-color: var(--coldPrimaryFocus);
+    }
 
 #trekking .image-container {
     background-image: url('/Images/trekking.jpg');
@@ -1355,6 +1356,62 @@ header.show-actions .button-outlined-dark:active .state-layer {
 #ski .image-container {
     background-image: url('/Images/ski.jpg');
 }
+
+#contactUs {
+    background-color: var(--surfaceContainerLow);
+}
+
+    #contactUs h2 {
+        font-size: 2.8125rem;
+        font-weight: normal;
+        line-height: 3.25rem;
+        color: var(--onSurface);
+        text-align: left;
+        margin-bottom: 1rem;
+    }
+
+    #contactUs p {
+        font-size: 1rem;
+        font-weight: normal;
+        line-height: 1.5rem;
+        letter-spacing: 0.03125rem;
+        max-width: 38rem;
+    }
+
+    #contactUs .row {
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+    }
+
+    #contactUs .map-card {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
+        width: 600px;
+        height: 450px;
+    }
+
+    #contactUs .row.form-container {
+        flex: 1;
+        padding: 0;
+        justify-content: center;
+    }
+
+    #contactUs .form {
+        flex: 1;
+        padding-left: 4rem;
+        display: flex;
+        flex-direction: column;
+        max-width: 27rem;
+        gap: 0.5rem;
+    }
+
+    #contactUs h3 {
+        font-size: 1.75rem;
+        font-weight: normal;
+        line-height: 2.25rem;
+        margin-bottom: 0;
+    }
 
 #contacts {
     background-color: var(--surfaceVariant);

@@ -20,6 +20,7 @@ namespace MontiPallidiWebsite.Models
         public ShuttleSection ShuttleSection { get; set; } = new ShuttleSection();
         public ActivitiesSection ActivitiesSection { get; set; } = new ActivitiesSection();
         public List<SeasonActivitiesGroup> SeasonActivities { get; set; } = new List<SeasonActivitiesGroup>();
+        public ContactUs ContactUs { get; set; } = new ContactUs();
         public Footer Footer { get; set; } = new Footer();
     }
 
@@ -110,6 +111,17 @@ namespace MontiPallidiWebsite.Models
         public string Name { get; set; } = "";
         public string Description { get; set; } = "";
         public string Url { get; set; } = "";
+    }
+
+    public class ContactUs
+    {
+        public string Title { get; set; } = "";
+        public string Description { get; set; } = "";
+        public string SubTitle { get; set; } = "";
+        public string Name { get; set; } = "";
+        public string Email { get; set; } = "";
+        public string Request { get; set; } = "";
+        public string Send { get; set; } = "";
     }
 
     public class Footer

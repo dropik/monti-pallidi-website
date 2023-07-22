@@ -184,6 +184,15 @@
       ]
     }
   ],
+  "contactUs": {
+    "title": "Contattaci",
+    "description": "Ci troviamo sulla strada che collega Canazei ed il Passo Sella. Siamo in un quarto d’ora sia dalla città che dal passo.",
+    "subTitle": "Manda la tua richiesta",
+    "name": "Nome",
+    "email": "Email",
+    "request": "Buongiorno! Volevo prenotare una stanza...",
+    "send": "Invia"
+  },
   "footer": {
     "title": "Ti aspettiamo da noi",
     "address": "Strada del Sella, 2, Canazei (TN), 38032, Italia"

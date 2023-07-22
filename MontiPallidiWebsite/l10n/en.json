@@ -184,6 +184,15 @@
       ]
     }
   ],
+  "contactUs": {
+    "title": "Contact Us",
+    "description": "We are located on the road that connects Canazei and Passo Sella. We are a fifteen-minute drive away from both the town and the pass.",
+    "subTitle": "Send your request",
+    "name": "Name",
+    "email": "Email",
+    "request": "Good morning! I would like to book a room...",
+    "send": "Send"
+  },
   "footer": {
     "title": "Whe are waiting for you",
     "address": "Strada del Sella, 2, Canazei (TN), 38032, Italy"
