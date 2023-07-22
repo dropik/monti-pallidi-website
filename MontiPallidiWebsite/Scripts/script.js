@@ -173,6 +173,44 @@ function initTabControls() {
             tabsState.update(index);
         });
     });
+
+    const tabs = document.querySelectorAll(".tab");
+    tabs.forEach((tab) => {
+        if (tab.dataset === undefined || tab.dataset.tab === undefined || tab.dataset.cards === undefined) {
+            return;
+        }
+
+        const cards = Number.parseInt(tab.dataset.cards);
+
+        const tabDesc = {
+            tab: tab.dataset.tab,
+            activeCard: 0,
+            listeners: [],
+        };
+        tabDesc.update = (activeCard) => {
+            tabDesc.activeCard = activeCard;
+            tabDesc.listeners.forEach(listener => listener());
+        }
+
+        tabDesc.listeners.push(() => renderActivityCards(tabDesc));
+        
+        const leftNavigation = tab.querySelector(".navigation-left");
+        if (leftNavigation) {
+            leftNavigation.addEventListener("click", (_) => {
+                let nextCard = tabDesc.activeCard - 1;
+                if (nextCard < 0) {
+                    nextCard = cards - 1;
+                }
+                tabDesc.update(nextCard);
+            });
+        }
+        const rightNavigation = tab.querySelector(".navigation-right");
+        if (rightNavigation) {
+            rightNavigation.addEventListener("click", (_) => {
+                tabDesc.update((tabDesc.activeCard + 1) % cards);
+            })
+        }
+    });
 }
 
 function renderTabControls() {
@@ -197,7 +235,7 @@ function renderTabControls() {
 function renderTabs() {
     const tabs = document.querySelectorAll(".tab-container .tab");
     tabs.forEach((tab) => {
-        if (tab.dataset === undefined || tab.dataset.tab === undefined) {
+        if (tab.dataset === undefined || tab.dataset.tab === undefined || tab.dataset.cards === undefined) {
             return;
         }
 
@@ -208,6 +246,22 @@ function renderTabs() {
             tab.classList.remove("active");
         }
     });
+}
+
+function renderActivityCards(tab) {
+    const cards = document.querySelectorAll(`.tab-container .tab[data-tab="${tab.tab}"] .activity-card`);
+    cards.forEach((card) => {
+        if (card.dataset === undefined || card.dataset.activityCard === undefined) {
+            return;
+        }
+
+        const index = Number.parseInt(card.dataset.activityCard);
+        if (index === tab.activeCard) {
+            card.classList.add("active");
+        } else {
+            card.classList.remove("active");
+        }
+    })
 }
 
 function initAppBar() {

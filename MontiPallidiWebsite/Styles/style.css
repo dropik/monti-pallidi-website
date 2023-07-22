@@ -1206,14 +1206,14 @@ header.show-actions .button-outlined-dark:active .state-layer {
     align-items: center;
     width: 100%;
     overflow: hidden;
-    padding-top: 8rem;
+    padding-top: 2rem;
     padding-bottom: 6rem;
 }
 
 #section4 .tab {
     display: flex;
     position: absolute;
-    top: 8rem;
+    top: 2rem;
     width: 100%;
     justify-content: center;
     opacity: 0;

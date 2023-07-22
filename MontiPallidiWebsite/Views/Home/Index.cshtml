@@ -429,7 +429,7 @@
                 @for (var i = 0; i < localization.SeasonActivities.Count; i++)
                 {
                     var season = localization.SeasonActivities[i];
-                    <div class="tab @season.Id @(i == 0 ? "active" : "")" data-tab="@i">
+                    <div class="tab @season.Id @(i == 0 ? "active" : "")" data-tab="@i" data-cards="@season.Activities.Count">
                         <div class="row main">
                             <div class="col-span-1">
                                 <div class="row activity-cards-container">
@@ -459,12 +459,12 @@
                                     }
                                 </div>
                                 <div class="row navigation-buttons">
-                                    <div class="button icon-button button-outlined">
+                                    <div class="button icon-button button-outlined navigation-left">
                                         <div class="state-layer">
                                             <i class="fa-solid fa-angle-left"></i>
                                         </div>
                                     </div>
-                                    <div class="button icon-button button-outlined">
+                                    <div class="button icon-button button-outlined navigation-right">
                                         <div class="state-layer">
                                             <i class="fa-solid fa-angle-right"></i>
                                         </div>
