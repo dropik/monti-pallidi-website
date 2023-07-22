@@ -1967,6 +1967,22 @@ header.show-actions .button-outlined-dark:active .state-layer {
             width: 100%;
         }
 
+    #contactUs .section-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    #contactUs .map-card {
+        width: 100%;
+        height: calc(100vw - 2rem);
+        max-height: 400px;
+    }
+
+    #contactUs .form {
+        padding-left: 0;
+        padding-top: 3rem;
+    }
+
     #contacts .bottom-container {
         flex-direction: column;
         padding-left: 1rem;
