@@ -47,6 +47,16 @@ html {
     --darkInverseOnSurface: #fbeeeb;
     --darkOutline: 1px solid #a08c89;
     --overlay: #414141;
+    --coldPrimary: #2B5CAD;
+    --coldOnSurface: #00102D;
+    --coldSecondaryContainer: #D8E2FF;
+    --coldOnSecondaryContainer: #001A41;
+    --coldSurfaceContainer: #EDF0FF;
+    --coldOnSurfaceVariant: #001A41;
+    --coldOnSecondaryContainerHover: rgba(0, 26, 65, 0.08);
+    --coldOnSecondaryContainerFocus: rgba(0, 26, 65, 0.12);
+    --coldPrimaryHover: rgba(43, 92, 173, 0.08);
+    --coldPrimaryFocus: rgba(43, 92, 173, 0.12);
 }
 
 ::-webkit-scrollbar {
@@ -1169,8 +1179,26 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     .activity-tabs .button.active {
         background-color: var(--secondaryContainer);
-        columns: var(--onSecondaryContainer);
+        color: var(--onSecondaryContainer);
     }
+
+    .activity-tabs .button.winter {
+        color: var(--coldOnSurface);
+    }
+
+        .activity-tabs .button.winter:hover .state-layer {
+            background-color: var(--coldOnSecondaryContainerHover);
+        }
+
+        .activity-tabs .button.winter:focus-visible .state-layer,
+        .activity-tabs .button.winter:active .state-layer {
+            background-color: var(--coldOnSecondaryContainerFocus);
+        }
+
+        .activity-tabs .button.winter.active {
+            background-color: var(--coldSecondaryContainer);
+            color: var(--coldOnSecondaryContainer);
+        }
 
 #section4 .tab-container {
     position: relative;
@@ -1209,17 +1237,22 @@ header.show-actions .button-outlined-dark:active .state-layer {
         padding-bottom: 2rem;
     }
 
-#section4 .tab[data-tab="0"] {
-    position: relative;
-    top: 0;
-}
+    #section4 .tab[data-tab="0"] {
+        position: relative;
+        top: 0;
+    }
 
-#section4 .tab.active {
-    opacity: 1;
-    transform: none;
-    pointer-events: all;
-    transition: opacity 0.2s, transform 0.4s;
-}
+    #section4 .tab.active {
+        opacity: 1;
+        transform: none;
+        pointer-events: all;
+        transition: opacity 0.2s, transform 0.4s;
+    }
+
+    #section4 .tab.winter h3,
+    #section4 .tab.winter p {
+        color: var(--coldOnSurface);
+    }
 
 #section4 .activity-card {
     background-color: var(--surfaceContainer);
@@ -1227,31 +1260,49 @@ header.show-actions .button-outlined-dark:active .state-layer {
     border-radius: 12px;
 }
 
-#section4 .activity-card .description {
-    padding: 1rem;
-    padding-top: 0;
+    #section4 .activity-card .description {
+        padding: 1rem;
+        padding-top: 0;
+    }
+
+        #section4 .activity-card .description .row {
+            width: 100%;
+            box-sizing: border-box;
+            justify-content: flex-end;
+        }
+
+    #section4 .activity-card h4 {
+        font-size: 1.75rem;
+        font-weight: normal;
+        line-height: 2rem;
+    }
+
+    #section4 .activity-card p {
+        font-size: 0.875rem;
+        font-weight: normal;
+        line-height: 1.25rem;
+        letter-spacing: 0.25px;
+        max-width: 28rem;
+        margin-bottom: 2rem;
+    }
+
+#section4 .tab.winter .activity-card {
+    background-color: var(--coldSurfaceContainer);
+    color: var(--coldOnSurfaceVariant);
 }
 
-#section4 .activity-card .description .row {
-    width: 100%;
-    box-sizing: border-box;
-    justify-content: flex-end;
-}
+    #section4 .tab.winter .activity-card .button {
+        color: var(--coldPrimary);
+    }
 
-#section4 .activity-card h4 {
-    font-size: 1.75rem;
-    font-weight: normal;
-    line-height: 2rem;
-}
+        #section4 .tab.winter .activity-card .button:hover .state-layer {
+            background-color: var(--coldPrimaryHover);
+        }
 
-#section4 .activity-card p {
-    font-size: 0.875rem;
-    font-weight: normal;
-    line-height: 1.25rem;
-    letter-spacing: 0.25px;
-    max-width: 28rem;
-    margin-bottom: 2rem;
-}
+        #section4 .tab.winter .activity-card .button:focus-visible .state-layer,
+        #section4 .tab.winter .activity-card .button:active .state-layer {
+            background-color: var(--coldPrimaryFocus);
+        }
 
 #trekking .image-container {
     background-image: url('/Images/trekking.jpg');
