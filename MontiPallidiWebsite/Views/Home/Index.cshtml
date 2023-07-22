@@ -431,7 +431,7 @@
                     var season = localization.SeasonActivities[i];
                     <div class="tab @season.Id @(i == 0 ? "active" : "")" data-tab="@i" data-cards="@season.Activities.Count">
                         <div class="row main">
-                            <div class="col-span-1">
+                            <div class="col-span-1 cards-column">
                                 <div class="row activity-cards-container">
                                     @for (var j = 0; j < season.Activities.Count; j++)
                                     {

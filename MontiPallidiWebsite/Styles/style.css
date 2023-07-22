@@ -1856,16 +1856,27 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
         #section4 .tab {
             flex-direction: column;
-            padding-top: 4rem;
+            padding-top: 0;
             padding-left: 0;
             padding-right: 0;
             width: 100%;
         }
 
+            #section4 .tab .row.main {
+                flex-direction: column-reverse;
+                gap: 0.5rem;
+            }
+
+                #section4 .tab .row.main .cards-column {
+                    width: 100%;
+                }
+
             #section4 .tab .image-container {
                 width: 100%;
-                height: calc(100vw - 2rem);
-                max-height: 400px;
+            }
+
+            #section4 .tab .navigation-buttons {
+                flex-direction: row;
             }
 
         #section4 .text-container {
