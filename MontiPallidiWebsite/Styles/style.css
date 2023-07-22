@@ -1274,9 +1274,19 @@ header.show-actions .button-outlined-dark:active .state-layer {
     width: 100%;
 }
 
+    #section4 .activity-card.left {
+        transform: translateX(-50px);
+    }
+
+    #section4 .activity-card.right {
+        transform: translateX(50px);
+    }
+
     #section4 .activity-card.active {
         opacity: 1;
         z-index: auto;
+        transform: none;
+        transition: opacity 0.2s, transform 0.2s; 
     }
 
     #section4 .activity-card .image-container {

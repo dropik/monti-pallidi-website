@@ -182,34 +182,40 @@ function initTabControls() {
 
         const cards = Number.parseInt(tab.dataset.cards);
 
-        const tabDesc = {
+        const tabState = {
             tab: tab.dataset.tab,
             activeCard: 0,
             listeners: [],
         };
-        tabDesc.update = (activeCard) => {
-            tabDesc.activeCard = activeCard;
-            tabDesc.listeners.forEach(listener => listener());
+        tabState.update = (activeCard, aboutToClick) => {
+            tabState.activeCard = activeCard;
+            tabState.aboutToClick = aboutToClick;
+            tabState.listeners.forEach(listener => listener());
         }
 
-        tabDesc.listeners.push(() => renderActivityCards(tabDesc));
+        tabState.listeners.push(() => renderActivityCards(tabState));
         
         const leftNavigation = tab.querySelector(".navigation-left");
         if (leftNavigation) {
             leftNavigation.addEventListener("click", (_) => {
-                let nextCard = tabDesc.activeCard - 1;
+                let nextCard = tabState.activeCard - 1;
                 if (nextCard < 0) {
                     nextCard = cards - 1;
                 }
-                tabDesc.update(nextCard);
+                tabState.update(tabState.activeCard, { nextCard, direction: "left" });
+                setTimeout(() => tabState.update(nextCard, undefined), 1);
             });
         }
         const rightNavigation = tab.querySelector(".navigation-right");
         if (rightNavigation) {
             rightNavigation.addEventListener("click", (_) => {
-                tabDesc.update((tabDesc.activeCard + 1) % cards);
+                var nextCard = (tabState.activeCard + 1) % cards;
+                tabState.update(tabState.activeCard, { nextCard, direction: "right" });
+                setTimeout(() => tabState.update(nextCard, undefined), 1);
             })
         }
+
+        renderActivityCards(tabState);
     });
 }
 
@@ -254,12 +260,22 @@ function renderActivityCards(tab) {
         if (card.dataset === undefined || card.dataset.activityCard === undefined) {
             return;
         }
-
+        card.classList.remove("right");
+        card.classList.remove("left");
         const index = Number.parseInt(card.dataset.activityCard);
         if (index === tab.activeCard) {
             card.classList.add("active");
         } else {
             card.classList.remove("active");
+            if (tab.aboutToClick) {
+                if (index === tab.aboutToClick.nextCard) {
+                    if (tab.aboutToClick.direction === "left") {
+                        card.classList.add("left");
+                    } else if (tab.aboutToClick.direction === "right") {
+                        card.classList.add("right");
+                    }
+                }
+            }
         }
     })
 }
