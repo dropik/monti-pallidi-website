@@ -1254,11 +1254,29 @@ header.show-actions .button-outlined-dark:active .state-layer {
         color: var(--coldOnSurface);
     }
 
+#section4 .activity-cards-container {
+    position: relative;
+}
+
 #section4 .activity-card {
+    position: absolute;
+    top: 0;
+    z-index: -1;
     background-color: var(--surfaceContainer);
     color: var(--onSurfaceVariant);
     border-radius: 12px;
+    opacity: 0;
+    width: 100%;
 }
+
+    #section4 .activity-card[data-activity-card="0"] {
+        position: relative;
+    }
+
+    #section4 .activity-card.active {
+        opacity: 1;
+        z-index: auto;
+    }
 
     #section4 .activity-card .description {
         padding: 1rem;
@@ -1286,21 +1304,29 @@ header.show-actions .button-outlined-dark:active .state-layer {
         margin-bottom: 2rem;
     }
 
+    #section4 .navigation-buttons {
+        padding-top: 2rem;
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+        gap: 1rem;
+    }
+
 #section4 .tab.winter .activity-card {
     background-color: var(--coldSurfaceContainer);
     color: var(--coldOnSurfaceVariant);
 }
 
-    #section4 .tab.winter .activity-card .button {
+    #section4 .tab.winter .button {
         color: var(--coldPrimary);
     }
 
-        #section4 .tab.winter .activity-card .button:hover .state-layer {
+        #section4 .tab.winter .button:hover .state-layer {
             background-color: var(--coldPrimaryHover);
         }
 
-        #section4 .tab.winter .activity-card .button:focus-visible .state-layer,
-        #section4 .tab.winter .activity-card .button:active .state-layer {
+        #section4 .tab.winter .button:focus-visible .state-layer,
+        #section4 .tab.winter .button:active .state-layer {
             background-color: var(--coldPrimaryFocus);
         }
 

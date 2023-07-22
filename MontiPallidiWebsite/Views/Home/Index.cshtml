@@ -429,25 +429,42 @@
                 @for (var i = 0; i < localization.SeasonActivities.Count; i++)
                 {
                     var season = localization.SeasonActivities[i];
-                    var firstActivity = season.Activities.First();
                     <div class="tab @season.Id @(i == 0 ? "active" : "")" data-tab="@i">
                         <div class="row main">
                             <div class="col-span-1">
-                                <div id="@firstActivity.Id" class="activity-card">
-                                    <div class="image-container"></div>
-                                    <div class="description">
-                                        <h4>@firstActivity.Name</h4>
-                                        <p>@firstActivity.Description</p>
-                                        <div class="row">
-                                            <a class="button button-text"
-                                               href="@firstActivity.Url"
-                                               target="_blank"
-                                               rel="noopener noreferrer">
-                                                <div class="state-layer">
-                                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                                    <span>@localization.ActivitiesSection.DiscoverMore</span>
+                                <div class="row activity-cards-container">
+                                    @for (var j = 0; j < season.Activities.Count; j++)
+                                    {
+                                        var activity = season.Activities[j];
+                                        <div id="@activity.Id" class="activity-card @(j == 0 ? "active" : "")" data-activity-card="@j">
+                                            <div class="image-container"></div>
+                                            <div class="description">
+                                                <h4>@activity.Name</h4>
+                                                <p>@activity.Description</p>
+                                                <div class="row">
+                                                    <a class="button button-text"
+                                                       href="@activity.Url"
+                                                       target="_blank"
+                                                       rel="noopener noreferrer">
+                                                        <div class="state-layer">
+                                                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                                            <span>@localization.ActivitiesSection.DiscoverMore</span>
+                                                        </div>
+                                                    </a>
                                                 </div>
-                                            </a>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="row navigation-buttons">
+                                    <div class="button icon-button button-outlined">
+                                        <div class="state-layer">
+                                            <i class="fa-solid fa-angle-left"></i>
+                                        </div>
+                                    </div>
+                                    <div class="button icon-button button-outlined">
+                                        <div class="state-layer">
+                                            <i class="fa-solid fa-angle-right"></i>
                                         </div>
                                     </div>
                                 </div>
