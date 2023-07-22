@@ -195,9 +195,9 @@ function initTabControls() {
 
         tabState.listeners.push(() => renderActivityCards(tabState));
         
-        const leftNavigation = tab.querySelector(".navigation-left");
-        if (leftNavigation) {
-            leftNavigation.addEventListener("click", (_) => {
+        const leftNavigations = tab.querySelectorAll(".navigation-left");
+        leftNavigations.forEach((nav) => {
+            nav.addEventListener("click", (_) => {
                 let nextCard = tabState.activeCard - 1;
                 if (nextCard < 0) {
                     nextCard = cards - 1;
@@ -205,15 +205,15 @@ function initTabControls() {
                 tabState.update(tabState.activeCard, { nextCard, direction: "left" });
                 setTimeout(() => tabState.update(nextCard, undefined), 1);
             });
-        }
-        const rightNavigation = tab.querySelector(".navigation-right");
-        if (rightNavigation) {
-            rightNavigation.addEventListener("click", (_) => {
+        });
+        const rightNavigations = tab.querySelectorAll(".navigation-right");
+        rightNavigations.forEach((nav) => {
+            nav.addEventListener("click", (_) => {
                 var nextCard = (tabState.activeCard + 1) % cards;
                 tabState.update(tabState.activeCard, { nextCard, direction: "right" });
                 setTimeout(() => tabState.update(nextCard, undefined), 1);
-            })
-        }
+            });
+        });
 
         renderActivityCards(tabState);
     });

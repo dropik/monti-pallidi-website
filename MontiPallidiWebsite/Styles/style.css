@@ -1397,6 +1397,10 @@ header.show-actions .button-outlined-dark:active .state-layer {
     justify-content: center;
 }
 
+    #section4 .navigation-buttons.mobile {
+        display: none;
+    }
+
 #section4 .tab.winter .activity-card {
     background-color: var(--coldSurfaceContainer);
     color: var(--coldOnSurfaceVariant);
@@ -1957,6 +1961,11 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
             #section4 .tab .navigation-buttons {
                 flex-direction: row;
+                display: none;
+            }
+
+            #section4 .tab .navigation-buttons.mobile {
+                display: flex;
             }
 
         #section4 .text-container {
