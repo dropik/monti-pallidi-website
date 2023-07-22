@@ -63,11 +63,11 @@ html {
 
 ::-webkit-scrollbar {
     width: 16px;
+    height: 16px;
     background-color: var(--inverseOnSurface);
 }
 
 ::-webkit-scrollbar-thumb {
-    height: 56px;
     border-radius: 8px;
     border: 4px solid transparent;
     background-clip: content-box;
