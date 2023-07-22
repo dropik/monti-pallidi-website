@@ -34,7 +34,8 @@ html {
     --onSecondaryContainerFocus: rgba(44, 21, 17, 0.12);
     --onSurfaceHover: rgba(32, 26, 25, 0.08);
     --onSurfaceFocus: rgba(32, 26, 25, 0.12);
-    --outline: 1px solid #857370;
+    --outlineColor: #857370;
+    --outline: 1px solid var(--outlineColor);
     --darkPrimary: #ffb4a6;
     --darkOnPrimary: #5f150a;
     --darkSecondaryContainer: #5d3f3a;
@@ -584,6 +585,71 @@ i {
     z-index: 9999;
 }
 
+input,
+textarea {
+    font-family: "Roboto", sans-serif;
+    background-color: transparent;
+    border-radius: 4px;
+    box-sizing: border-box;
+    border: var(--outline);
+    padding-left: 1rem;
+    display: flex;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    align-items: center;
+    outline: none;
+    color: var(--onSurface);
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+input {
+    height: 3.5rem;
+}
+
+textarea {
+    resize: none;
+}
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--onSurfaceVariant);
+        font-size: 1rem;
+        font-weight: normal;
+        line-height: 1.5rem;
+        letter-spacing: 0.03125rem;
+    }
+
+    input:hover,
+    textarea:hover {
+        border: 1px solid var(--onSurface);
+    }
+
+    input:focus-visible,
+    input:active,
+    textarea:focus-visible,
+    textarea:active {
+        border: 2px solid var(--primary);
+    }
+
+    textarea::-webkit-scrollbar {
+        background-color: transparent;
+    }
+
+    textarea::-webkit-scrollbar-thumb {
+        background-color: var(--outlineColor);
+    }
+
+        textarea::-webkit-scrollbar-thumb:hover {
+            background-color: var(--onSurfaceVariant);
+        }
+
+        textarea::-webkit-scrollbar-thumb:active {
+            background-color: var(--onSurface);
+        }
+
 header.shrinked .button-filled-dark,
 header.show-actions .button-filled-dark {
     background-color: var(--primary);
@@ -1001,7 +1067,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         }
 
         #restaurant .dishes-container .row::-webkit-scrollbar-thumb {
-            background-color: #857370;
+            background-color: var(--outlineColor);
         }
 
             #restaurant .dishes-container .row::-webkit-scrollbar-thumb:hover {
@@ -1430,6 +1496,11 @@ header.show-actions .button-outlined-dark:active .state-layer {
         height: 450px;
     }
 
+    #contactUs iframe {
+        width: 100%;
+        height: 100%;
+    }
+
     #contactUs .row.form-container {
         flex: 1;
         padding: 0;
@@ -1441,7 +1512,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         padding-left: 4rem;
         display: flex;
         flex-direction: column;
-        max-width: 27rem;
+        max-width: 30rem;
         gap: 0.5rem;
     }
 
@@ -1449,7 +1520,15 @@ header.show-actions .button-outlined-dark:active .state-layer {
         font-size: 1.75rem;
         font-weight: normal;
         line-height: 2.25rem;
-        margin-bottom: 0;
+        margin-bottom: 0.5rem;
+    }
+
+    #contactUs input {
+        flex-shrink: 0;
+    }
+
+    #contactUs textarea {
+        height: 100%;
     }
 
 #contacts {

@@ -489,9 +489,7 @@
             <p>@localization.ContactUs.Description</p>
             <div class="row">
                 <div class="map-card">
-                    <iframe width="600"
-                            height="450"
-                            style="border:0"
+                    <iframe style="border:0"
                             loading="lazy"
                             allowfullscreen
                             referrerpolicy="no-referrer-when-downgrade"
@@ -501,10 +499,10 @@
                 <div class="row form-container">
                     <div class="form">
                         <h3>@localization.ContactUs.SubTitle</h3>
-                        <input type="text" placeholder="@localization.ContactUs.Name" />
-                        <input type="email" placeholder="@localization.ContactUs.Email" />
-                        <input type="text" placeholder="@localization.ContactUs.Request" />
-                        <div class="button button-filled">
+                        <input id="name" type="text" placeholder="@localization.ContactUs.Name" />
+                        <input id="email" type="email" placeholder="@localization.ContactUs.Email" />
+                        <textarea id="body" rows="5" placeholder="@localization.ContactUs.Request"></textarea>
+                        <div id="sendEmail" class="button button-filled">
                             <div class="state-layer">
                                 <i class="fa-regular fa-paper-plane"></i>
                                 <span>@localization.ContactUs.Send</span>
