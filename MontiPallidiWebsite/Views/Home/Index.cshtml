@@ -439,8 +439,10 @@
                                         <div id="@activity.Id" class="activity-card @(j == 0 ? "active" : "")" data-activity-card="@j">
                                             <div class="image-container"></div>
                                             <div class="description">
-                                                <h4>@activity.Name</h4>
-                                                <p>@activity.Description</p>
+                                                <div class="description-text">
+                                                    <h4>@activity.Name</h4>
+                                                    <p>@activity.Description</p>
+                                                </div>
                                                 <div class="row">
                                                     <a class="button button-text"
                                                        href="@activity.Url"

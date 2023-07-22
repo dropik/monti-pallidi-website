@@ -1256,11 +1256,16 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
 #section4 .activity-cards-container {
     position: relative;
+    height: 45rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 #section4 .activity-card {
     position: absolute;
-    top: 0;
+    display: flex;
+    flex-direction: column;
     z-index: -1;
     background-color: var(--surfaceContainer);
     color: var(--onSurfaceVariant);
@@ -1269,18 +1274,22 @@ header.show-actions .button-outlined-dark:active .state-layer {
     width: 100%;
 }
 
-    #section4 .activity-card[data-activity-card="0"] {
-        position: relative;
-    }
-
     #section4 .activity-card.active {
         opacity: 1;
         z-index: auto;
     }
 
+    #section4 .activity-card .image-container {
+        flex-shrink: 0;
+    }
+
     #section4 .activity-card .description {
+        display: flex;
+        flex-direction: column;
         padding: 1rem;
         padding-top: 0;
+        flex: 1;
+        justify-content: space-between;
     }
 
         #section4 .activity-card .description .row {
@@ -1305,11 +1314,10 @@ header.show-actions .button-outlined-dark:active .state-layer {
     }
 
     #section4 .navigation-buttons {
-        padding-top: 2rem;
+        padding-top: 1rem;
         width: 100%;
         box-sizing: border-box;
         justify-content: center;
-        gap: 1rem;
     }
 
 #section4 .tab.winter .activity-card {
