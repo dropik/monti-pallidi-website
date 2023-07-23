@@ -124,6 +124,19 @@ html {
     background-color: var(--surfaceVariant);
 }
 
+#main h1::selection,
+#main h2::selection,
+#activities h2::selection,
+#activities p::selection {
+    background-color: var(--darkSecondaryContainer);
+}
+
+.dish-card h5::selection,
+#contacts h2::selection,
+#contacts h4::selection {
+    background-color: var(--darkPrimary);
+}
+
 body {
     margin: 0;
     font-family: "Roboto", sans-serif;
@@ -797,7 +810,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
     overflow: hidden;
     flex-direction: column;
 }
-
+    
     #main .background-container {
         background-image: url("/images/background_main.jpg");
         height: 1300px;
