@@ -84,7 +84,8 @@ function init() {
 }
 
 function initHeaderActions() {
-    const actions = document.querySelectorAll("header .actions .button");
+    const actions = Array.from(document.querySelectorAll("header .actions .button"))
+        .filter(action => action.dataset && action.dataset.target);
     actions.forEach((action) => {
         if (action.dataset === undefined || action.dataset.target === undefined) {
             return;
@@ -107,6 +108,29 @@ function initHeaderActions() {
             appBarState.update(appBarState.scrollTop, appBarState.isMainSectionVisible, false);
         });
     });
+
+    const targets = actions.map(action => document.querySelector(`#${action.dataset.target}`));
+    window.addEventListener("scroll", () => {
+        renderActionButtons(actions, targets);
+    });
+}
+
+function renderActionButtons(actions, targets) {
+    const rects = targets.map(target => target.getBoundingClientRect());
+    const bodyRect = document.body.getBoundingClientRect();
+    const headerHeight = getHeaderHeight();
+    actions.forEach(action => {
+        action.classList.remove("button-outlined-dark");
+        action.classList.add("button-text-dark");
+    });
+    for (let i = rects.length - 1; i >= 0; i--) {
+        const offset = rects[i].y - bodyRect.y - headerHeight;
+        if (window.scrollY >= offset - 1) {
+            actions[i].classList.remove("button-text-dark");
+            actions[i].classList.add("button-outlined-dark");
+            break;
+        }
+    }
 }
 
 function initSliderControls() {

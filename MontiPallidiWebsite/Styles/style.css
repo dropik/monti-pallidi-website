@@ -593,7 +593,8 @@ i {
     color: var(--onPrimary);
 }
 
-.button-text-dark {
+.button-text-dark,
+.button-outlined-dark {
     color: var(--onPrimary);
     letter-spacing: 0.5px;
 }
