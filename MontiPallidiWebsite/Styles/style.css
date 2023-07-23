@@ -1001,6 +1001,11 @@ header.show-actions .button-outlined-dark:active .state-layer {
     max-height: 1100px;
     color: var(--onPrimary);
 }
+    
+    #rifugio .section-container {
+        display: flex;
+        align-items: center;
+    }
 
     #rifugio h2 {
         margin-bottom: 6rem;
@@ -1076,27 +1081,18 @@ header.show-actions .button-outlined-dark:active .state-layer {
             transition: background-color 0.2s;
         }
 
-        #rifugio .slider .slider-control:hover {
-            background-color: rgba(255, 218, 212, 0.5);
-        }
-
-        #rifugio .slider .slider-control:focus-visible,
-        #rifugio .slider .slider-control:active {
-            background-color: rgba(255, 218, 212, 0.75);
-        }
-
         #rifugio .slider .slider-control.active {
             width: 48px;
             background-color: var(--primaryContainer);
         }
 
-            #rifugio .slider .slider-control.active:hover .state-layer {
-                background-color: var(--darkPrimaryHover);
+            #rifugio .slider .slider-control:hover .state-layer {
+                background-color: var(--darkOnSecondaryContainerHover);
             }
 
-            #rifugio .slider .slider-control.active:focus-visible .state-layer,
-            #rifugio .slider .slider-control.active:active .state-layer {
-                background-color: var(--darkPrimaryFocus);
+            #rifugio .slider .slider-control:focus-visible .state-layer,
+            #rifugio .slider .slider-control:active .state-layer {
+                background-color: var(--darkOnSecondaryContainerFocus);
             }
 
 #restaurant {
@@ -1241,6 +1237,10 @@ header.show-actions .button-outlined-dark:active .state-layer {
     #activities .content {
         height: 100%;
         display: flex;
+        justify-content: center;
+    }
+
+    #activities .center-container {
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
