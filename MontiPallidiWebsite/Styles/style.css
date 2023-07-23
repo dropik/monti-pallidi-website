@@ -120,6 +120,10 @@ html {
         background-color: var(--secondaryContainer);
     }
 
+::selection {
+    background-color: var(--surfaceVariant);
+}
+
 body {
     margin: 0;
     font-family: "Roboto", sans-serif;
@@ -788,22 +792,22 @@ header.show-actions .button-outlined-dark:active .state-layer {
     flex: 1;
 }
 
-#section1 {
+#main {
     height: 1300px;
     overflow: hidden;
     flex-direction: column;
 }
 
-    #section1 .background-container {
+    #main .background-container {
         background-image: url("/images/background_main.jpg");
         height: 1300px;
     }
 
-        #section1 .background-container .overlay {
+        #main .background-container .overlay {
             background: linear-gradient( 180deg, #4a4c55 0%, rgba(127, 127, 127, 0) 23%, rgba(127, 127, 127, 0) 62%, #3a3a3a 81% );
         }
 
-    #section1 .headline-container {
+    #main .headline-container {
         width: 100%;
         height: 100vh;
         display: flex;
@@ -824,7 +828,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
     justify-content: center;
 }
 
-#section1 .secondary-container {
+#main .secondary-container {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
@@ -833,50 +837,50 @@ header.show-actions .button-outlined-dark:active .state-layer {
     padding-right: 8rem;
 }
 
-#section1 .button-container {
+#main .button-container {
     margin-top: 2rem;
     margin-bottom: 2rem;
 }
 
-#section2 {
+#rooms {
     justify-content: center;
     padding-top: 4rem;
     padding-bottom: 4rem;
     color: var(--onSurface);
 }
 
-    #section2 h2,
-    #section3 h2 {
+    #rooms h2,
+    #rifugio h2 {
         font-size: 2.81rem;
         font-weight: normal;
         line-height: 3.25rem;
         text-align: left;
     }
 
-    #section2 h3 {
+    #rooms h3 {
         font-size: 2rem;
         font-weight: normal;
         line-height: 2.5rem;
     }
 
-    #section2 h2 {
+    #rooms h2 {
         margin-left: 2rem;
         margin-bottom: 6rem;
         color: var(--onSurface);
     }
 
-    #section2 .row.heading-row {
+    #rooms .row.heading-row {
         justify-content: space-between;
         align-items: center;
         padding-left: 4rem;
         padding-right: 4rem;
     }
 
-    #section2 .elf-image {
+    #rooms .elf-image {
         width: 186px;
     }
 
-    #section2 .text-container {
+    #rooms .text-container {
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
@@ -886,30 +890,30 @@ header.show-actions .button-outlined-dark:active .state-layer {
         margin-right: 6rem;
     }
 
-        #section2 .text-container p {
+        #rooms .text-container p {
             margin-bottom: 2rem;
         }
 
-    #section2 .free-space {
+    #rooms .free-space {
         width: 186px;
     }
 
-    #section2 .rooms-container {
+    #rooms .rooms-container {
         padding-top: 6rem;
     }
 
-    #section2 .image-container {
+    #rooms .image-container {
         background-size: cover;
     }
 
-        #section2 .image-container span {
+        #rooms .image-container span {
             position: absolute;
             top: 1rem;
             right: 1rem;
             color: var(--onPrimary);
         }
 
-    #section2 .room-card .row {
+    #rooms .room-card .row {
         width: 100%;
         justify-content: space-between;
         align-items: flex-start;
@@ -920,7 +924,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         box-sizing: border-box;
     }
 
-    #section2 .room-card .room-description-heading {
+    #rooms .room-card .room-description-heading {
         padding-top: 1rem;
         padding-right: 0.5rem;
         padding-left: 0.5rem;
@@ -928,14 +932,14 @@ header.show-actions .button-outlined-dark:active .state-layer {
         box-sizing: border-box;
     }
 
-    #section2 .room-card h4 {
+    #rooms .room-card h4 {
         font-size: 1.75rem;
         font-weight: normal;
         line-height: 2.25rem;
         margin: 0;
     }
 
-    #section2 .room-card span {
+    #rooms .room-card span {
         font-size: 0.875rem;
         font-family: 'Roboto Medium';
         font-weight: normal;
@@ -943,7 +947,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         letter-spacing: 0.1px;
     }
 
-    #section2 .room-card p {
+    #rooms .room-card p {
         align-self: flex-start;
         font-size: 0.875rem;
         font-weight: normal;
@@ -951,80 +955,80 @@ header.show-actions .button-outlined-dark:active .state-layer {
         letter-spacing: 0.25px;
     }
 
-    #section2 #doubleRoom .image-container {
+    #rooms #doubleRoom .image-container {
         background-image: url('/images/matrimoniale.jpg');
     }
 
-    #section2 #economyRoom .image-container {
+    #rooms #economyRoom .image-container {
         background-image: url('/images/economy.jpg');
     }
 
-    #section2 #tripleRoom .image-container {
+    #rooms #tripleRoom .image-container {
         background-image: url('/images/triple.jpg');
     }
 
-    #section2 #alpineRoom .image-container {
+    #rooms #alpineRoom .image-container {
         background-image: url('/images/alpine.jpg');
     }
 
-    #section2 #apartment .image-container {
+    #rooms #apartment .image-container {
         background-image: url('/images/apartment.jpg');
     }
 
-#section3 {
+#rifugio {
     align-items: center;
     height: calc(100vh - 2rem);
     max-height: 1100px;
     color: var(--onPrimary);
 }
 
-    #section3 h2 {
+    #rifugio h2 {
         margin-bottom: 6rem;
     }
 
-    #section3 h3 {
+    #rifugio h3 {
         font-size: 2rem;
         font-weight: normal;
         line-height: 2.5rem;
     }
 
-    #section3 .center-container {
+    #rifugio .center-container {
         flex: 1;
     }
 
-    #section3 .text-container {
+    #rifugio .text-container {
         width: 27rem;
     }
 
-    #section3 .slider {
+    #rifugio .slider {
         display: flex;
         justify-content: center;
         z-index: auto;
     }
 
-    #section3 .slide {
+    #rifugio .slide {
         opacity: 0;
         transition: opacity 0.3s;
     }
 
-        #section3 .slide.active {
+        #rifugio .slide.active {
             opacity: 1;
         }
 
-    #section3 .slider .slide[data-slide="0"] {
-        background-image: url("/images/section3_slide1.jpg");
+    #rifugio .slider .slide[data-slide="0"] {
+        background-image: url("/images/rifugio_slide1.jpg");
     }
 
-    #section3 .slider .slide[data-slide="1"] {
-        background-image: url("/images/section3_slide2.jpg");
+    #rifugio .slider .slide[data-slide="1"] {
+        background-image: url("/images/rifugio_slide2.jpg");
     }
 
-    #section3 .slider .overlay {
+    #rifugio .slider .overlay {
         background-color: var(--overlay);
         z-index: -1;
     }
 
-    #section3 .slider .controls {
+    #rifugio .slider .controls {
         position: absolute;
         bottom: 3rem;
         z-index: 1;
@@ -1032,7 +1036,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         column-gap: 0.5rem;
     }
 
-    #section3 .slider .slider-control {
+    #rifugio .slider .slider-control {
         position: relative;
         width: 16px;
         height: 12px;
@@ -1043,7 +1047,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         transition: background-color 0.2s, width 0.3s;
     }
 
-        #section3 .slider .slider-control .state-layer {
+        #rifugio .slider .slider-control .state-layer {
             position: absolute;
             top: 0;
             bottom: 0;
@@ -1052,26 +1056,26 @@ header.show-actions .button-outlined-dark:active .state-layer {
             transition: background-color 0.2s;
         }
 
-        #section3 .slider .slider-control:hover {
+        #rifugio .slider .slider-control:hover {
             background-color: rgba(255, 218, 212, 0.5);
         }
 
-        #section3 .slider .slider-control:focus-visible,
-        #section3 .slider .slider-control:active {
+        #rifugio .slider .slider-control:focus-visible,
+        #rifugio .slider .slider-control:active {
             background-color: rgba(255, 218, 212, 0.75);
         }
 
-        #section3 .slider .slider-control.active {
+        #rifugio .slider .slider-control.active {
             width: 48px;
             background-color: var(--primaryContainer);
         }
 
-            #section3 .slider .slider-control.active:hover .state-layer {
+            #rifugio .slider .slider-control.active:hover .state-layer {
                 background-color: var(--darkPrimaryHover);
             }
 
-            #section3 .slider .slider-control.active:focus-visible .state-layer,
-            #section3 .slider .slider-control.active:active .state-layer {
+            #rifugio .slider .slider-control.active:focus-visible .state-layer,
+            #rifugio .slider .slider-control.active:active .state-layer {
                 background-color: var(--darkPrimaryFocus);
             }
 
@@ -1211,7 +1215,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
     }
 
         #activities .background-container .overlay {
-            background-color: #474747;
+            background-color: var(--overlay);
         }
 
     #activities .content {
@@ -1235,12 +1239,12 @@ header.show-actions .button-outlined-dark:active .state-layer {
         color: var(--onPrimary);
     }
 
-#section4 {
+#seasons {
     flex-direction: column;
     align-items: center;
 }
 
-    #section4 h2 {
+    #seasons h2 {
         color: var(--onSurface);
         font-size: 2rem;
         line-height: 2.5rem;
@@ -1249,7 +1253,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         max-width: 45rem;
     }
 
-    #section4 .section-container {
+    #seasons .section-container {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -1322,7 +1326,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         background-color: var(--coldPrimaryFocus);
     }
 
-#section4 .tab-container {
+#seasons .tab-container {
     position: relative;
     display: flex;
     align-items: center;
@@ -1331,7 +1335,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
     padding-bottom: 6rem;
 }
 
-#section4 .tab {
+#seasons .tab {
     display: flex;
     position: absolute;
     top: 2rem;
@@ -1342,35 +1346,35 @@ header.show-actions .button-outlined-dark:active .state-layer {
     transform: translateY(6rem);
 }
 
-    #section4 .tab .image-container {
+    #seasons .tab .image-container {
         width: 100%;
     }
 
-    #section4 .tab > .row.main {
+    #seasons .tab > .row.main {
         align-items: center;
         gap: 6rem;
     }
 
-    #section4 .tab .text-container {
+    #seasons .tab .text-container {
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
         padding-bottom: 2rem;
     }
 
-    #section4 .tab[data-tab="0"] {
+    #seasons .tab[data-tab="0"] {
         position: relative;
         top: 0;
     }
 
-    #section4 .tab.active {
+    #seasons .tab.active {
         opacity: 1;
         transform: none;
         pointer-events: all;
         transition: opacity 0.2s, transform 0.4s;
     }
 
-#section4 .activity-cards-container {
+#seasons .activity-cards-container {
     position: relative;
     height: 45rem;
     display: flex;
@@ -1378,7 +1382,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
     justify-content: center;
 }
 
-#section4 .activity-card {
+#seasons .activity-card {
     position: absolute;
     display: flex;
     flex-direction: column;
@@ -1390,26 +1394,26 @@ header.show-actions .button-outlined-dark:active .state-layer {
     width: 100%;
 }
 
-    #section4 .activity-card.left {
+    #seasons .activity-card.left {
         transform: translateX(-50px);
     }
 
-    #section4 .activity-card.right {
+    #seasons .activity-card.right {
         transform: translateX(50px);
     }
 
-    #section4 .activity-card.active {
+    #seasons .activity-card.active {
         opacity: 1;
         z-index: auto;
         transform: none;
         transition: opacity 0.2s, transform 0.2s;
     }
 
-    #section4 .activity-card .image-container {
+    #seasons .activity-card .image-container {
         flex-shrink: 0;
     }
 
-    #section4 .activity-card .description {
+    #seasons .activity-card .description {
         display: flex;
         flex-direction: column;
         padding: 1rem;
@@ -1418,19 +1422,19 @@ header.show-actions .button-outlined-dark:active .state-layer {
         justify-content: space-between;
     }
 
-        #section4 .activity-card .description .row {
+        #seasons .activity-card .description .row {
             width: 100%;
             box-sizing: border-box;
             justify-content: flex-end;
         }
 
-    #section4 .activity-card h4 {
+    #seasons .activity-card h4 {
         font-size: 1.75rem;
         font-weight: normal;
         line-height: 2rem;
     }
 
-    #section4 .activity-card p {
+    #seasons .activity-card p {
         font-size: 0.875rem;
         font-weight: normal;
         line-height: 1.25rem;
@@ -1439,14 +1443,14 @@ header.show-actions .button-outlined-dark:active .state-layer {
         margin-bottom: 2rem;
     }
 
-#section4 .navigation-buttons {
+#seasons .navigation-buttons {
     padding-top: 1rem;
     width: 100%;
     box-sizing: border-box;
     justify-content: center;
 }
 
-    #section4 .navigation-buttons.mobile {
+    #seasons .navigation-buttons.mobile {
         display: none;
     }
 
@@ -1655,7 +1659,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
     }
 
 @media only screen and (max-width: 1550px) {
-    #section2 .room-description-heading {
+    #rooms .room-description-heading {
         height: 7rem;
     }
 }
@@ -1771,24 +1775,24 @@ header.show-actions .button-outlined-dark:active .state-layer {
         box-sizing: content-box;
     }
 
-    #section1 {
+    #main {
         align-items: center;
     }
 
-        #section1 .background-container {
+        #main .background-container {
             background-image: url("/images/background_main_mobile.jpg");
         }
 
-        #section1 .headline-container {
+        #main .headline-container {
             height: auto;
             padding-top: 4rem;
         }
 
-        #section1 .free-space-half {
+        #main .free-space-half {
             display: none;
         }
 
-        #section1 a {
+        #main a {
             width: 100%;
         }
 
@@ -1801,7 +1805,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         color: var(--onPrimary);
     }
 
-    #section1 .secondary-container {
+    #main .secondary-container {
         max-width: 400px;
         padding-left: 1rem;
         padding-right: 1rem;
@@ -1810,62 +1814,62 @@ header.show-actions .button-outlined-dark:active .state-layer {
         justify-content: flex-end;
     }
 
-    #section2 {
+    #rooms {
         padding: 1rem;
         flex-direction: column;
         max-width: 400px;
         margin: auto;
     }
 
-        #section2 .row.heading-row {
+        #rooms .row.heading-row {
             padding-left: 2rem;
             padding-right: 2rem;
         }
 
-        #section2 .text-container {
+        #rooms .text-container {
             margin: 0;
             padding: 0;
             width: auto;
         }
 
-        #section2 h2 {
+        #rooms h2 {
             font-size: 2.5rem;
         }
 
-        #section2 .rooms-container {
+        #rooms .rooms-container {
             padding-top: 2rem;
         }
 
-        #section2 .room-description-heading {
+        #rooms .room-description-heading {
             height: auto;
         }
 
-        #section2 .room-card .row {
+        #rooms .room-card .row {
             flex-direction: row;
             align-items: flex-end;
             gap: 2rem;
             padding-bottom: 2rem;
         }
 
-    #section3 {
+    #rifugio {
         justify-content: center;
         min-height: 600px;
     }
 
-        #section3 .free-space-half {
+        #rifugio .free-space-half {
             display: none;
         }
 
-        #section3 .center-container {
+        #rifugio .center-container {
             padding: 1rem;
             max-width: 400px;
         }
 
-        #section3 .text-container {
+        #rifugio .text-container {
             width: auto;
         }
 
-        #section3 h2 {
+        #rifugio h2 {
             font-size: 2.5rem;
         }
 
@@ -1932,45 +1936,45 @@ header.show-actions .button-outlined-dark:active .state-layer {
         text-align: center;
     }
 
-    #section4 {
+    #seasons {
         padding-left: 1rem;
         padding-right: 1rem;
         max-width: 400px;
         margin: auto;
     }
 
-        #section4 h2 {
+        #seasons h2 {
             margin-top: 4rem;
             margin-bottom: 4rem;
         }
 
-        #section4 .activity-tabs {
+        #seasons .activity-tabs {
             width: 100%;
         }
 
-            #section4 .activity-tabs span {
+            #seasons .activity-tabs span {
                 display: none;
             }
 
-            #section4 .activity-tabs i {
+            #seasons .activity-tabs i {
                 margin: 0;
             }
 
-            #section4 .activity-tabs .state-layer {
+            #seasons .activity-tabs .state-layer {
                 padding-right: 1rem;
             }
 
-            #section4 .activity-tabs .button {
+            #seasons .activity-tabs .button {
                 width: auto;
                 flex-grow: 1;
             }
 
-        #section4 .tab-container {
+        #seasons .tab-container {
             width: 100%;
             min-height: 850px;
         }
 
-        #section4 .tab {
+        #seasons .tab {
             flex-direction: column;
             padding-top: 0;
             padding-left: 0;
@@ -1978,34 +1982,34 @@ header.show-actions .button-outlined-dark:active .state-layer {
             width: 100%;
         }
 
-            #section4 .tab .row.main {
+            #seasons .tab .row.main {
                 flex-direction: column-reverse;
                 gap: 0.5rem;
             }
 
-                #section4 .tab .row.main .cards-column {
+                #seasons .tab .row.main .cards-column {
                     width: 100%;
                 }
 
-            #section4 .tab .image-container {
+            #seasons .tab .image-container {
                 width: 100%;
             }
 
-            #section4 .tab .navigation-buttons {
+            #seasons .tab .navigation-buttons {
                 flex-direction: row;
                 display: none;
             }
 
-                #section4 .tab .navigation-buttons.mobile {
+                #seasons .tab .navigation-buttons.mobile {
                     display: flex;
                 }
 
-        #section4 .text-container {
+        #seasons .text-container {
             width: auto;
             padding-bottom: 0;
         }
 
-        #section4 .tab a {
+        #seasons .tab a {
             width: 100%;
         }
 

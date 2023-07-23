@@ -91,15 +91,15 @@ function initSliderControls() {
         });
     });
 
-    const section3 = document.querySelector("#section3");
-    tryStartAutoChange(section3);
+    const rifugio = document.querySelector("#rifugio");
+    tryStartAutoChange(rifugio);
     window.addEventListener("scroll", (_) => {
-        tryStartAutoChange(section3);
+        tryStartAutoChange(rifugio);
     });
 }
 
-function tryStartAutoChange(section3) {
-    const boundingRect = section3.getBoundingClientRect();
+function tryStartAutoChange(rifugio) {
+    const boundingRect = rifugio.getBoundingClientRect();
     const topOffset = boundingRect.top - window.innerHeight;
     const bottomOffset = boundingRect.bottom - window.innerHeight;
     if (topOffset <= 0 && bottomOffset >= -window.innerHeight) {
@@ -294,7 +294,7 @@ function initAppBar() {
     appBarState.listeners.push(renderAppBar);
     appBarState.listeners.push(renderToggleButton);
 
-    const mainSection = document.querySelector("#section1");
+    const mainSection = document.querySelector("#main");
     appBarState.update(
         window.scrollY,
         checkMainSectionVisible(mainSection),
