@@ -124,6 +124,7 @@ body {
     margin: 0;
     font-family: "Roboto", sans-serif;
     background-color: var(--surface);
+    transition: background-color 0.2s;
 }
 
 p {
@@ -132,6 +133,7 @@ p {
     font-weight: normal;
     line-height: 1.5rem;
     letter-spacing: 0.5px;
+    transition: color 0.2s;
 }
 
 header {
@@ -147,7 +149,7 @@ header {
     top: 0;
     left: 0;
     right: 0;
-    transition: top 0.4s;
+    transition: top 0.4s, background-color 0.2s;
 }
 
     header .logo-container {
@@ -413,12 +415,14 @@ h2 {
     font-size: 1.5rem;
     font-weight: normal;
     line-height: 2rem;
+    transition: color 0.2s;
 }
 
 h3 {
     font-size: 2.81rem;
     font-weight: normal;
     line-height: 3.25rem;
+    transition: color 0.2s;
 }
 
 i {
@@ -479,6 +483,7 @@ i {
     transition: box-shadow 0.2s;
     cursor: pointer;
     flex-shrink: 0;
+    transition: background-color 0.2s, color 0.2s;
 }
 
     .button .state-layer {
@@ -1495,6 +1500,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
 #contactUs {
     background-color: var(--surfaceContainerLow);
+    transition: background-color 0.2s;
 }
 
     #contactUs h2 {
