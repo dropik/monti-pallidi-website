@@ -158,6 +158,7 @@ function slidesInterval() {
 function initTabControls() {
     tabsState.listeners.push(renderTabControls);
     tabsState.listeners.push(renderTabs);
+    tabsState.listeners.push(renderHtml);
 
     const controls = document.querySelectorAll(".activity-tabs .button");
     controls.forEach((control) => {
@@ -252,6 +253,15 @@ function renderTabs() {
             tab.classList.remove("active");
         }
     });
+}
+
+function renderHtml() {
+    const html = document.querySelector("html");
+    if (tabsState.activeTab === 1) {
+        html.classList.add("winter");
+    } else {
+        html.classList.remove("winter");
+    }
 }
 
 function renderActivityCards(tab) {
