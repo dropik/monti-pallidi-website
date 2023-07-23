@@ -75,12 +75,26 @@ const languagesMenuState = {
     },
 };
 
+const dialogState = {
+    isOpen: false,
+    card: undefined,
+    freeSpace: undefined,
+    listeners: [],
+    update: (isOpen, card, freeSpace) => {
+        dialogState.isOpen = isOpen;
+        dialogState.card = card;
+        dialogState.freeSpace = freeSpace;
+        dialogState.listeners.forEach(listener => listener());
+    },
+};
+
 function init() {
     initHeaderActions();
     initSliderControls();
     initTabControls();
     initAppBar();
     initLanguagesMenu();
+    initCards();
 }
 
 function initHeaderActions() {
@@ -270,7 +284,7 @@ function initTabControls() {
         }
 
         tabState.listeners.push(() => renderActivityCards(tabState));
-        
+
         const leftNavigations = tab.querySelectorAll(".navigation-left");
         leftNavigations.forEach((nav) => {
             nav.addEventListener("click", (_) => {
@@ -487,4 +501,111 @@ function renderLanguagesMenu() {
         caretIcon.classList.remove("fa-caret-up");
         caretIcon.classList.add("fa-caret-down");
     }
+}
+
+function initCards() {
+    const cards = document.querySelectorAll(".card");
+    cards.forEach((card) => {
+        const parent = card.parentElement;
+
+        card.addEventListener("click", () => {
+            if (card.classList.contains("expanding")) {
+                return;
+            }
+
+            const rect = card.getBoundingClientRect();
+            const originalWidth = rect.width / 1.01;
+            const originalHeight = rect.height / 1.01;
+            const freeSpace = document.createElement("div");
+            freeSpace.style.setProperty("width", `${originalWidth}px`);
+            freeSpace.style.setProperty("height", `${originalHeight}px`);
+            parent.insertBefore(freeSpace, card);
+            card.classList.add("expanding");
+            card.style.setProperty("width", `${rect.width}px`);
+            card.style.setProperty("transform", `translateX(${rect.x}px) translateY(${rect.y}px)`);
+            dialogState.update(true, card, freeSpace);
+            setTimeout(() => {
+                card.classList.add("expanded");
+                const buttonText = card.querySelector(".icon-button span");
+                if (buttonText) {
+                    const text = buttonText.innerHTML;
+                    const font = getCanvasFont(buttonText);
+                    buttonText.style.setProperty("width", `calc(${getTextWidth(text, font)}px + 0.75rem)`);
+                }
+                const newWidth = Math.min(1100, window.innerWidth - 128);
+                card.style.setProperty("width", `${newWidth}px`);
+                const x = (window.innerWidth - newWidth) / 2;
+                const y = (window.innerHeight - originalHeight) / 2;
+                card.style.setProperty("transform", `translateX(${x}px) translateY(${y}px)`);
+            }, 1);
+        });
+
+        const links = card.querySelectorAll("a");
+        links.forEach(link => {
+            link.addEventListener("click", (e) => {
+                e.stopPropagation();
+            });
+        });
+    });
+
+    const backdrop = document.querySelector("#dialogBackdrop");
+    if (backdrop) {
+        backdrop.addEventListener("click", () => {
+            const card = dialogState.card;
+            if (card) {
+                card.classList.remove("expanding");
+                card.classList.remove("expanded");
+                card.style.removeProperty("width");
+                card.style.removeProperty("transform");
+                const buttonText = card.querySelector(".icon-button span");
+                if (buttonText) {
+                    buttonText.style.removeProperty("width");
+                }
+            }
+            const freeSpace = dialogState.freeSpace;
+            if (freeSpace) {
+                freeSpace.remove();
+            }
+            dialogState.update(false, undefined, undefined);
+        });
+        dialogState.listeners.push(() => renderDialogBackdrop(backdrop));
+    }
+    dialogState.listeners.push(renderBodyScrollDisable);
+}
+
+function renderDialogBackdrop(backdrop) {
+    if (dialogState.isOpen) {
+        backdrop.classList.remove("hidden");
+    } else {
+        backdrop.classList.add("hidden");
+    }
+}
+
+function renderBodyScrollDisable() {
+    if (dialogState.isOpen) {
+        document.body.classList.add("show-dialog");
+    } else {
+        document.body.classList.remove("show-dialog");
+    }
+}
+
+function getTextWidth(text, font) {
+    // re-use canvas object for better performance
+    const canvas = getTextWidth.canvas || (getTextWidth.canvas = document.createElement("canvas"));
+    const context = canvas.getContext("2d");
+    context.font = font;
+    const metrics = context.measureText(text);
+    return metrics.width;
+}
+
+function getCssStyle(element, prop) {
+    return window.getComputedStyle(element, null).getPropertyValue(prop);
+}
+
+function getCanvasFont(el = document.body) {
+    const fontWeight = getCssStyle(el, 'font-weight') || 'normal';
+    const fontSize = getCssStyle(el, 'font-size') || '16px';
+    const fontFamily = getCssStyle(el, 'font-family') || 'Times New Roman';
+
+    return `${fontWeight} ${fontSize} ${fontFamily}`;
 }
