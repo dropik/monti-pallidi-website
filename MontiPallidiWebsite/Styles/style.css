@@ -49,16 +49,16 @@ html {
     --darkInverseOnSurface: #fbeeeb;
     --darkOutline: 1px solid #a08c89;
     --overlay: #414141;
-    --coldPrimary: #2B5CAD;
-    --coldOnSurface: #00102D;
-    --coldSecondaryContainer: #D8E2FF;
-    --coldOnSecondaryContainer: #001A41;
-    --coldSurfaceContainer: #EDF0FF;
-    --coldOnSurfaceVariant: #001A41;
-    --coldOnSecondaryContainerHover: rgba(0, 26, 65, 0.08);
-    --coldOnSecondaryContainerFocus: rgba(0, 26, 65, 0.12);
-    --coldPrimaryHover: rgba(43, 92, 173, 0.08);
-    --coldPrimaryFocus: rgba(43, 92, 173, 0.12);
+    --warmOnSurface: #201a19;
+    --warmSecondaryContainer: #ffdad4;
+    --warmOnSecondaryContainer: #2c1511;
+    --warmPrimaryHover: rgba(156, 66, 51, 0.08);
+    --warmPrimaryFocus: rgba(156, 66, 51, 0.12);
+    --coldOnSurface: #1B1B1F;
+    --coldSecondaryContainer: #DFE1F9;
+    --coldOnSecondaryContainer: #171B2C;
+    --coldPrimaryHover: rgba(41, 79, 220, 0.08);
+    --coldPrimaryFocus: rgba(41, 79, 220, 0.12);
 }
 
 ::-webkit-scrollbar {
@@ -1220,7 +1220,14 @@ header.show-actions .button-outlined-dark:active .state-layer {
     .activity-tabs .button {
         width: 10rem;
         border-right: none;
-        color: var(--onSurface);
+    }
+    
+    .activity-tabs .button.summer {
+        color: var(--warmOnSurface);
+    }
+
+    .activity-tabs .button.winter {
+        color: var(--coldOnSurface);
     }
 
     .activity-tabs .state-layer {
@@ -1245,28 +1252,33 @@ header.show-actions .button-outlined-dark:active .state-layer {
         border-right: var(--outline);
     }
 
-    .activity-tabs .button.active {
-        background-color: var(--secondaryContainer);
-        color: var(--onSecondaryContainer);
+    .activity-tabs .button.active.summer {
+        background-color: var(--warmSecondaryContainer);
+        color: var(--warmOnSecondaryContainer);
     }
 
-    .activity-tabs .button.winter {
-        color: var(--coldOnSurface);
+    .activity-tabs .button-outlined.summer:hover .state-layer {
+        background-color: var(--warmPrimaryHover);
     }
 
-        .activity-tabs .button.winter:hover .state-layer {
-            background-color: var(--coldOnSecondaryContainerHover);
-        }
+    .activity-tabs .button-outlined.summer:focus-visible .state-layer,
+    .activity-tabs .button-outlined.summer:active .state-layer {
+        background-color: var(--warmPrimaryFocus);
+    }
 
-        .activity-tabs .button.winter:focus-visible .state-layer,
-        .activity-tabs .button.winter:active .state-layer {
-            background-color: var(--coldOnSecondaryContainerFocus);
-        }
+    .activity-tabs .button.active.winter {
+        background-color: var(--coldSecondaryContainer);
+        color: var(--coldOnSecondaryContainer);
+    }
 
-        .activity-tabs .button.winter.active {
-            background-color: var(--coldSecondaryContainer);
-            color: var(--coldOnSecondaryContainer);
-        }
+    .activity-tabs .button-outlined.winter:hover .state-layer {
+        background-color: var(--coldPrimaryHover);
+    }
+
+    .activity-tabs .button-outlined.winter:focus-visible .state-layer,
+    .activity-tabs .button-outlined.winter:active .state-layer {
+        background-color: var(--coldPrimaryFocus);
+    }
 
 #section4 .tab-container {
     position: relative;
@@ -1314,11 +1326,6 @@ header.show-actions .button-outlined-dark:active .state-layer {
         transform: none;
         pointer-events: all;
         transition: opacity 0.2s, transform 0.4s;
-    }
-
-    #section4 .tab.winter h3,
-    #section4 .tab.winter p {
-        color: var(--coldOnSurface);
     }
 
 #section4 .activity-cards-container {
@@ -1399,24 +1406,6 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     #section4 .navigation-buttons.mobile {
         display: none;
-    }
-
-#section4 .tab.winter .activity-card {
-    background-color: var(--coldSurfaceContainer);
-    color: var(--coldOnSurfaceVariant);
-}
-
-#section4 .tab.winter .button {
-    color: var(--coldPrimary);
-}
-
-    #section4 .tab.winter .button:hover .state-layer {
-        background-color: var(--coldPrimaryHover);
-    }
-
-    #section4 .tab.winter .button:focus-visible .state-layer,
-    #section4 .tab.winter .button:active .state-layer {
-        background-color: var(--coldPrimaryFocus);
     }
 
 #trekking .image-container {
@@ -1964,9 +1953,9 @@ header.show-actions .button-outlined-dark:active .state-layer {
                 display: none;
             }
 
-            #section4 .tab .navigation-buttons.mobile {
-                display: flex;
-            }
+                #section4 .tab .navigation-buttons.mobile {
+                    display: flex;
+                }
 
         #section4 .text-container {
             width: auto;
