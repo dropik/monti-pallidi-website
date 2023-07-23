@@ -1,4 +1,8 @@
-﻿window.onload = function () {
+﻿const MOBILE_BREAKPOINT = 1100;
+const DESKTOP_HEADER_HEIGHT = 137;
+const MOBILE_HEADER_HEIGHT = 93;
+
+window.onload = function () {
     if (window.location.href.includes("?locale")) {
         window.location.replace(window.location.origin + window.location.pathname);
     }
@@ -7,6 +11,14 @@
 window.addEventListener("DOMContentLoaded", () => {
     init();
 });
+
+function getHeaderHeight() {
+    if (window.outerWidth <= MOBILE_BREAKPOINT) {
+        return MOBILE_HEADER_HEIGHT;
+    } else {
+        return DESKTOP_HEADER_HEIGHT;
+    }
+}
 
 const slidesState = {
     activeControl: 0,
@@ -64,10 +76,37 @@ const languagesMenuState = {
 };
 
 function init() {
+    initHeaderActions();
     initSliderControls();
     initTabControls();
     initAppBar();
     initLanguagesMenu();
+}
+
+function initHeaderActions() {
+    const actions = document.querySelectorAll("header .actions .button");
+    actions.forEach((action) => {
+        if (action.dataset === undefined || action.dataset.target === undefined) {
+            return;
+        }
+
+        const target = document.querySelector(`#${action.dataset.target}`);
+        if (!target) {
+            return;
+        }
+
+        action.addEventListener("click", (_) => {
+            const bodyRect = document.body.getBoundingClientRect();
+            const rect = target.getBoundingClientRect();
+            const offset = rect.y - bodyRect.y - getHeaderHeight();
+            window.scrollTo({
+                top: offset,
+                left: 0,
+                behavior: "smooth",
+            });
+            appBarState.update(appBarState.scrollTop, appBarState.isMainSectionVisible, false);
+        });
+    });
 }
 
 function initSliderControls() {
@@ -330,7 +369,7 @@ function checkMainSectionVisible(mainSection) {
     const bottomOffset = boundingRect.bottom - window.innerHeight;
     if (
         topOffset <= 0 &&
-        bottomOffset + window.innerHeight >= APP_BAR_STATE_CHANGE_OFFSET
+        bottomOffset + window.innerHeight >= getHeaderHeight() + 1
     ) {
         return true;
     } else {
