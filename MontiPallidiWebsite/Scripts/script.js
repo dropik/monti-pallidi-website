@@ -109,26 +109,38 @@ function initHeaderActions() {
         });
     });
 
+    const navigationSelection = document.querySelector("header .actions .navigation-selection");
+    if (navigationSelection) {
+        const firstAction = actions[0];
+        const actionRect = firstAction.getBoundingClientRect();
+        navigationSelection.style.setProperty("height", `${firstAction.clientHeight}px`);
+        navigationSelection.style.setProperty("transform", `translateX(${actionRect.x}px)`);
+    }
+
     const targets = actions.map(action => document.querySelector(`#${action.dataset.target}`));
     window.addEventListener("scroll", () => {
-        renderActionButtons(actions, targets);
+        renderActionButtons(actions, targets, navigationSelection);
     });
 }
 
-function renderActionButtons(actions, targets) {
+function renderActionButtons(actions, targets, navigationSelection) {
     const rects = targets.map(target => target.getBoundingClientRect());
     const bodyRect = document.body.getBoundingClientRect();
     const headerHeight = getHeaderHeight();
-    actions.forEach(action => {
-        action.classList.remove("button-outlined-dark");
-        action.classList.add("button-text-dark");
-    });
+    actions.forEach(action => action.classList.remove("active"));
     for (let i = rects.length - 1; i >= 0; i--) {
         const offset = rects[i].y - bodyRect.y - headerHeight;
         if (window.scrollY >= offset - 1) {
-            actions[i].classList.remove("button-text-dark");
-            actions[i].classList.add("button-outlined-dark");
+            const action = actions[i];
+            const actionRect = action.getBoundingClientRect();
+            action.classList.add("active");
+            navigationSelection.classList.remove("hidden");
+            navigationSelection.style.setProperty("transform", `translateX(${actionRect.x}px)`);
+            navigationSelection.style.setProperty("width", `${actionRect.width}px`);
             break;
+        }
+        if (i == 0) {
+            navigationSelection.classList.add("hidden");
         }
     }
 }

@@ -200,6 +200,19 @@ header {
         align-items: center;
     }
 
+    header .actions .navigation-selection {
+        position: fixed;
+        left: 0;
+        border: var(--outline);
+        border-radius: 100px;
+        transition: transform 0.2s, width 0.2s;
+    }
+
+    header .actions .navigation-selection.hidden {
+        display: none;
+        width: 0;
+    }
+
     header .primary-actions {
         display: flex;
         gap: 2rem;
@@ -1727,6 +1740,14 @@ header.show-actions .button-outlined-dark:active .state-layer {
             padding-bottom: 8rem;
             padding-left: 1rem;
             padding-right: 1rem;
+        }
+
+        header .actions .navigation-selection {
+            display: none;
+        }
+
+        header .actions .button.active {
+            border: var(--outline);
         }
 
         header .primary-actions {
