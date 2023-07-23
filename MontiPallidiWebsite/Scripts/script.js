@@ -508,10 +508,15 @@ function initCards() {
     cards.forEach((card) => {
         const parent = card.parentElement;
 
-        card.addEventListener("click", () => {
+        card.addEventListener("click", (event) => {
             if (card.classList.contains("expanding")) {
                 return;
             }
+            if (dialogState.isOpen || dialogState.card || dialogState.freeSpace) {
+                return;
+            }
+
+            event.stopPropagation();
 
             const rect = card.getBoundingClientRect();
             const originalWidth = rect.width / 1.01;
@@ -540,6 +545,28 @@ function initCards() {
             }, 1);
         });
 
+        card.addEventListener("transitionend", (event) => {
+            if (!dialogState.isOpen) {
+                if (event.target === card && event.elapsedTime > 0.1 && event.propertyName === "width") {
+                    card.classList.remove("expanded");
+                    setTimeout(() => {
+                        card.classList.remove("shrinking");
+                        card.style.removeProperty("width");
+                        card.style.removeProperty("transform");
+                        card.style.setProperty("position", "relative");
+                        if (dialogState.freeSpace) {
+                            dialogState.freeSpace.remove();
+                        }
+                        setTimeout(() => {
+                            card.classList.remove("expanding");
+                            card.style.removeProperty("position");
+                            dialogState.update(false, undefined, undefined);
+                        }, 100);
+                    }, 1);
+                }
+            }
+        });
+
         const links = card.querySelectorAll("a");
         links.forEach(link => {
             link.addEventListener("click", (e) => {
@@ -552,21 +579,18 @@ function initCards() {
     if (backdrop) {
         backdrop.addEventListener("click", () => {
             const card = dialogState.card;
-            if (card) {
-                card.classList.remove("expanding");
-                card.classList.remove("expanded");
-                card.style.removeProperty("width");
-                card.style.removeProperty("transform");
+            const freeSpace = dialogState.freeSpace;
+            if (card && freeSpace) {
+                const originalRect = freeSpace.getBoundingClientRect();
+                card.classList.add("shrinking");
+                card.style.setProperty("width", `${originalRect.width * 1.01}px`);
+                card.style.setProperty("transform", `translateX(${originalRect.x}px) translateY(${originalRect.y}px)`);
                 const buttonText = card.querySelector(".icon-button span");
                 if (buttonText) {
                     buttonText.style.removeProperty("width");
                 }
+                dialogState.update(false, dialogState.card, dialogState.freeSpace);
             }
-            const freeSpace = dialogState.freeSpace;
-            if (freeSpace) {
-                freeSpace.remove();
-            }
-            dialogState.update(false, undefined, undefined);
         });
         dialogState.listeners.push(() => renderDialogBackdrop(backdrop));
     }
