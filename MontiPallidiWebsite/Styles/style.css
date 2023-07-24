@@ -677,13 +677,15 @@ i {
 
 .card {
     cursor: pointer;
-    transition: transform 0.1s ease-out, width 0.1s ease-out;
+    transition: background-color 0.1s ease-out, box-shadow 0.1s ease-out, transform 0.1s ease-out, width 0.1s ease-out;
     border-radius: 12px;
 }
 
     .card:hover {
-        transition: transform 0.2s ease-out, width 0.2s ease-out;
+        transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out, width 0.2s ease-out;
         transform: scale(1.01);
+        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
+        z-index: 100;
     }
 
     .card.expanding {
@@ -716,12 +718,16 @@ i {
     bottom: 0;
     right: 0;
     background-color: rgba(0, 0, 0, 0.4);
+    opacity: 1;
+    transition: opacity 0.3s;
     cursor: pointer;
     z-index: 99999;
 }
 
     #dialogBackdrop.hidden {
-        display: none;
+        opacity: 0;
+        pointer-events: none;
+        z-index: -9999;
     }
 
 input,
@@ -1093,7 +1099,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
             overflow: hidden;
             white-space: nowrap;
             text-align: right;
-            transition: width 0.2s ease-in-out;
+            transition: width 0.3s ease-in-out;
         }
 
         #rooms .room-card.expanding .button.icon-button {
@@ -1806,6 +1812,10 @@ header.show-actions .button-outlined-dark:active .state-layer {
 @media only screen and (max-width: 1550px) {
     #rooms .room-description-heading {
         height: 7rem;
+    }
+
+    #rooms .room-card.expanded .image-container {
+        max-height: 375px;
     }
 }
 
