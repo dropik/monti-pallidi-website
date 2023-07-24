@@ -576,6 +576,11 @@ function initCards() {
             }
         });
 
+        const goBack = card.querySelector(".go-back");
+        if (goBack) {
+            goBack.addEventListener("click", closeDialog);
+        }
+
         const links = card.querySelectorAll("a");
         links.forEach(link => {
             link.addEventListener("click", (e) => {
@@ -586,24 +591,26 @@ function initCards() {
 
     const backdrop = document.querySelector("#dialogBackdrop");
     if (backdrop) {
-        backdrop.addEventListener("click", () => {
-            const card = dialogState.card;
-            const freeSpace = dialogState.freeSpace;
-            if (card && freeSpace) {
-                const originalRect = freeSpace.getBoundingClientRect();
-                card.classList.add("shrinking");
-                card.style.setProperty("width", `${originalRect.width * 1.01}px`);
-                card.style.setProperty("transform", `translateX(${originalRect.x}px) translateY(${originalRect.y}px)`);
-                const buttonText = card.querySelector(".icon-button span");
-                if (buttonText) {
-                    buttonText.style.removeProperty("width");
-                }
-                dialogState.update(false, dialogState.card, dialogState.freeSpace);
-            }
-        });
+        backdrop.addEventListener("click", closeDialog);
         dialogState.listeners.push(() => renderDialogBackdrop(backdrop));
     }
     dialogState.listeners.push(renderBodyScrollDisable);
+}
+
+function closeDialog() {
+    const card = dialogState.card;
+    const freeSpace = dialogState.freeSpace;
+    if (card && freeSpace) {
+        const originalRect = freeSpace.getBoundingClientRect();
+        card.classList.add("shrinking");
+        card.style.setProperty("width", `${originalRect.width * 1.01}px`);
+        card.style.setProperty("transform", `translateX(${originalRect.x}px) translateY(${originalRect.y}px)`);
+        const buttonText = card.querySelector(".icon-button span");
+        if (buttonText) {
+            buttonText.style.removeProperty("width");
+        }
+        dialogState.update(false, dialogState.card, dialogState.freeSpace);
+    }
 }
 
 function renderDialogBackdrop(backdrop) {

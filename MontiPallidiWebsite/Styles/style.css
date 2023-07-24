@@ -679,6 +679,7 @@ i {
 }
 
 .card {
+    position: relative;
     cursor: pointer;
     transition: background-color 0.1s ease-out, box-shadow 0.1s ease-out, transform 0.1s ease-out, width 0.1s ease-out;
     border-radius: 12px;
@@ -1119,6 +1120,23 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
         #rooms .room-card.expanding .button.icon-button {
             width: auto;
+        }
+
+        #rooms .room-card .go-back {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        #rooms .room-card.expanded .go-back {
+            opacity: 1;
+        }
+
+        #rooms .room-card.shrinking .go-back {
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
         }
 
     #rooms #doubleRoom .image-container {
