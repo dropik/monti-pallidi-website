@@ -549,8 +549,6 @@ function initCards() {
                     const imageHeightIncrease = newImageHeight - originalImageHeight;
                     newHeight += imageHeightIncrease;
                 }
-                const y = (window.innerHeight - newHeight) / 2;
-                card.style.setProperty("transform", `translateX(${x}px) translateY(${y}px)`);
 
                 const moreContainer = card.querySelector(".more-container");
                 if (moreContainer) {
@@ -558,8 +556,12 @@ function initCards() {
                     if (firstChild) {
                         const childRect = firstChild.getBoundingClientRect();
                         moreContainer.style.setProperty("height", `${childRect.height}px`);
+                        newHeight += childRect.height;
                     }
                 }
+
+                const y = (window.innerHeight - newHeight) / 2;
+                card.style.setProperty("transform", `translateX(${x}px) translateY(${y}px)`);
             }, 1);
         });
 
