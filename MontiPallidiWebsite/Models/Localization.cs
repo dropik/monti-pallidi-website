@@ -51,6 +51,7 @@ namespace MontiPallidiWebsite.Models
         public string Description { get; set; } = "";
         public string GoToRooms { get; set; } = "";
         public string BestSeller { get; set; } = "";
+        public string Services { get; set; } = "";
     }
 
     public class Room
@@ -58,6 +59,7 @@ namespace MontiPallidiWebsite.Models
         public string Name { get; set; } = "";
         public string Occupancy { get; set; } = "";
         public string Description { get; set; } = "";
+        public List<string> Services { get; set; } = new List<string>();
     }
 
     public class NatureSection

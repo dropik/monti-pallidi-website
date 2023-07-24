@@ -551,6 +551,15 @@ function initCards() {
                 }
                 const y = (window.innerHeight - newHeight) / 2;
                 card.style.setProperty("transform", `translateX(${x}px) translateY(${y}px)`);
+
+                const moreContainer = card.querySelector(".more-container");
+                if (moreContainer) {
+                    const firstChild = moreContainer.firstElementChild;
+                    if (firstChild) {
+                        const childRect = firstChild.getBoundingClientRect();
+                        moreContainer.style.setProperty("height", `${childRect.height}px`);
+                    }
+                }
             }, 1);
         });
 
@@ -608,6 +617,10 @@ function closeDialog() {
         const buttonText = card.querySelector(".icon-button span");
         if (buttonText) {
             buttonText.style.removeProperty("width");
+        }
+        const moreContainer = card.querySelector(".more-container");
+        if (moreContainer) {
+            moreContainer.style.removeProperty("height");
         }
         dialogState.update(false, dialogState.card, dialogState.freeSpace);
     }

@@ -19,32 +19,74 @@
     "headline": "Take your time for a miracle",
     "description": "The ideal magical place to spend a vacation in the Alps together with your entire family. The rustic and traditional Ladin atmosphere of the Chalet will make yourself feel at home throughout your stay. And do not miss the opportunity to taste our tipical dishes of Val di Fassa and Trentino.",
     "goToRooms": "Show rooms",
-    "bestSeller": "Best selling"
+    "bestSeller": "Best selling",
+    "services": "Available services"
   },
   "doubleRoom": {
     "name": "Double room",
     "occupancy": "1 - 2 persons",
-    "description": "A bright room with mountain view and a balcony. Ideal for a couple."
+    "description": "A bright room with mountain view and a balcony. Ideal for a couple.",
+    "services": [
+      "Balcony",
+      "Wi-Fi",
+      "TV",
+      "Shower",
+      "Hairdryer",
+      "Non-smoking"
+    ]
   },
   "economyRoom": {
     "name": "Double economy",
     "occupancy": "1 - 2 persons",
-    "description": "The variant of the double room without a balcony."
+    "description": "The variant of the double room without a balcony.",
+    "services": [
+      "Wi-Fi",
+      "TV",
+      "Shower",
+      "Hairdryer",
+      "Non-smoking"
+    ]
   },
   "tripleRoom": {
     "name": "Triple room standard",
     "occupancy": "2 - 3 persons",
-    "description": "A triple room with an additional bed and a view of the Sella Pass is perfect for a family."
+    "description": "A triple room with an additional bed and a view of the Sella Pass is perfect for a family.",
+    "services": [
+      "Balcony",
+      "Sofa Bed",
+      "Wi-Fi",
+      "TV",
+      "Bathtub",
+      "Hairdryer",
+      "Non-smoking"
+    ]
   },
   "alpineRoom": {
     "name": "Triple room “Alpine”",
     "occupancy": "2 - 3 persons",
-    "description": "A room with a single bed and a bunk bed that kids will love."
+    "description": "A room with a single bed and a bunk bed that kids will love.",
+    "services": [
+      "Balcony",
+      "Bunk Bed",
+      "Wi-Fi",
+      "TV",
+      "Shower",
+      "Hairdryer",
+      "Non-smoking"
+    ]
   },
   "apartment": {
     "name": "Quadruple room",
     "occupancy": "3 - 4 persons",
-    "description": "Our largest room consisting of two interconnecting double rooms. Perfect for a larger family or group."
+    "description": "Our largest room consisting of two interconnecting double rooms. Perfect for a larger family or group.",
+    "services": [
+      "Balcony",
+      "Wi-Fi",
+      "TV",
+      "Shower",
+      "Hairdryer",
+      "Non-smoking"
+    ]
   },
   "natureSection": {
     "title": "Enjoy the nature in peace",

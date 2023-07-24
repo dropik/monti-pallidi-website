@@ -19,32 +19,74 @@
     "headline": "Prenditi il tempo per una favola",
     "description": "Il posto magico ideale per passare una vacanza nelle Alpi insieme con tutta la tua famiglia. L'ambiente rustico e tradizionale ladino del Rifugio ti farà sentire a casa per tutta la permanenza. E non perdere l'occasione di assaggiare i nostri piatti tipici della Val di Fassa e Trentino.",
     "goToRooms": "Scopri le stanze",
-    "bestSeller": "Più venduta"
+    "bestSeller": "Più venduta",
+    "services": "Servizi disponibili"
   },
   "doubleRoom": {
     "name": "Camera matrimoniale",
     "occupancy": "1 - 2 persone",
-    "description": "Una camera luminosa con la vista montagna con balcone. Ideale per due persone."
+    "description": "Una camera luminosa con la vista montagna con balcone. Ideale per due persone.",
+    "services": [
+      "Balcone",
+      "Wi-Fi",
+      "TV",
+      "Doccia",
+      "Fon",
+      "No fumatori"
+    ]
   },
   "economyRoom": {
     "name": "Camera matrimoniale economy",
     "occupancy": "1 - 2 persone",
-    "description": "La variante della camera doppia senza balcone."
+    "description": "La variante della camera doppia senza balcone.",
+    "services": [
+      "Wi-Fi",
+      "TV",
+      "Doccia",
+      "Fon",
+      "No fumatori"
+    ]
   },
   "tripleRoom": {
     "name": "Camera tripla standard",
     "occupancy": "2 - 3 persone",
-    "description": "Una camera tripla con un letto aggiuntivo e la vista sul passo Sella è perfetta per una famiglia."
+    "description": "Una camera tripla con un letto aggiuntivo e la vista sul passo Sella è perfetta per una famiglia.",
+    "services": [
+      "Balcone",
+      "Divano letto",
+      "Wi-Fi",
+      "TV",
+      "Vasca bagno",
+      "Fon",
+      "No fumatori"
+    ]
   },
   "alpineRoom": {
     "name": "Camera tripla “Alpina”",
     "occupancy": "2 - 3 persone",
-    "description": "Una camera con un letto single e uno a castello che adoreranno i bimbi."
+    "description": "Una camera con un letto single e uno a castello che adoreranno i bimbi.",
+    "services": [
+      "Balcone",
+      "Letto a castello",
+      "Wi-Fi",
+      "TV",
+      "Doccia",
+      "Fon",
+      "No fumatori"
+    ]
   },
   "apartment": {
     "name": "Camera quadrupla",
     "occupancy": "3 - 4 persone",
-    "description": "La nostra camera più grande che consiste di due camere doppie communicanti. Perfetta per una famiglia più grande o per una compagnia."
+    "description": "La nostra camera più grande che consiste di due camere doppie communicanti. Perfetta per una famiglia più grande o per una compagnia.",
+    "services": [
+      "Balcone",
+      "Wi-Fi",
+      "TV",
+      "Doccia",
+      "Fon",
+      "No fumatori"
+    ]
   },
   "natureSection": {
     "title": "Goditi la natura in tranquilità",

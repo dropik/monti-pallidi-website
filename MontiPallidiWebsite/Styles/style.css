@@ -688,7 +688,7 @@ i {
     .card:hover {
         transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out, width 0.2s ease-out;
         transform: scale(1.01);
-        box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);
+        /*box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.30);*/
         z-index: 100;
     }
 
@@ -721,6 +721,17 @@ i {
 
     .card.shrinking .image-container {
         transition: height 0.4s var(--emphasized), max-height 0.4s var(--emphasized);
+    }
+
+    .card .more-container {
+        position: relative;
+        height: 0;
+        overflow: hidden;
+        transition: height 0.5s var(--emphasized);
+    }
+
+    .card .more-container > * {
+        position: absolute;
     }
 
 #dialogBackdrop {
@@ -1046,40 +1057,20 @@ header.show-actions .button-outlined-dark:active .state-layer {
         #rooms .room-card .row {
             width: 100%;
             justify-content: space-between;
-            align-items: flex-start;
-            padding-right: 0.5rem;
-            padding-left: 0.5rem;
+            align-items: flex-end;
+            padding-right: 1rem;
+            padding-left: 1rem;
             padding-bottom: 1rem;
             gap: 1rem;
             box-sizing: border-box;
         }
 
-        #rooms .room-card.expanding .row {
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
-
-        #rooms .room-card.shrinking .row {
-            padding-left: 0.5rem;
-            padding-right: 0.5rem;
-        }
-
         #rooms .room-card .room-description-heading {
             padding-top: 1rem;
-            padding-right: 0.5rem;
-            padding-left: 0.5rem;
+            padding-right: 1rem;
+            padding-left: 1rem;
             margin-bottom: 1rem;
             box-sizing: border-box;
-        }
-
-        #rooms .room-card.expanding .room-description-heading {
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
-
-        #rooms .room-card.shrinking .room-description-heading {
-            padding-left: 0.5rem;
-            padding-right: 0.5rem;
         }
 
         #rooms .room-card h4 {
@@ -1087,6 +1078,24 @@ header.show-actions .button-outlined-dark:active .state-layer {
             font-weight: normal;
             line-height: 2.25rem;
             margin: 0;
+        }
+
+        #rooms .room-card .content > p {
+            min-height: 2.5rem;
+            max-width: 35rem;
+        }
+
+        #rooms .room-card h5 {
+            font-family: 'Roboto Medium';
+            font-size: 1rem;
+            font-weight: normal;
+            line-height: 1.5rem;
+            letter-spacing: 0.15px;
+            margin-bottom: 0;
+        }
+
+        #rooms .room-card .services p {
+            margin-bottom: 2rem;
         }
 
         #rooms .room-card span {

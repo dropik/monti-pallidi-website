@@ -19,32 +19,74 @@
     "headline": "Nimm dir Zeit für ein Märchen",
     "description": "Der ideale magische Ort, um einen Urlaub in den Alpen mit deiner ganzen Familie zu verbringen. Die rustikale und traditionelle ladinische Umgebung der Hütte lässt dich während deines Aufenthalts wie zu Hause fühlen. Und verpasse nicht die Gelegenheit, unsere typischen Gerichte aus dem Fassatal und dem Trentino zu probieren.",
     "goToRooms": "Entdecke die Zimmer",
-    "bestSeller": "Bestseller"
+    "bestSeller": "Bestseller",
+    "services": "Verfügbare Annehmlichkeiten"
   },
   "doubleRoom": {
     "name": "Doppelzimmer",
     "occupancy": "1 - 2 Personen",
-    "description": "Ein helles Zimmer mit Bergblick und Balkon. Ideal für zwei Personen."
+    "description": "Ein helles Zimmer mit Bergblick und Balkon. Ideal für zwei Personen.",
+    "services": [
+      "Balkon",
+      "WLAN",
+      "Fernseher",
+      "Dusche",
+      "Fön",
+      "Nichtraucher"
+    ]
   },
   "economyRoom": {
     "name": "Doppelzimmer economy",
     "occupancy": "1 - 2 Personen",
-    "description": "Die Variante des Doppelzimmers ohne Balkon."
+    "description": "Die Variante des Doppelzimmers ohne Balkon.",
+    "services": [
+      "WLAN",
+      "Fernseher",
+      "Dusche",
+      "Fön",
+      "Nichtraucher"
+    ]
   },
   "tripleRoom": {
     "name": "Dreibettzimmer",
     "occupancy": "2 - 3 Personen",
-    "description": "Ein Dreibettzimmer mit einem Zusatzbett und Blick auf das Sellajoch ist ideal für eine Familie."
+    "description": "Ein Dreibettzimmer mit einem Zusatzbett und Blick auf das Sellajoch ist ideal für eine Familie.",
+    "services": [
+      "Balkon",
+      "Schlafsofa",
+      "WLAN",
+      "Fernseher",
+      "Badewanne",
+      "Fön",
+      "Nichtraucher"
+    ]
   },
   "alpineRoom": {
     "name": "Dreibettzimmer “Alpin”",
     "occupancy": "2 - 3 Personen",
-    "description": "Ein Zimmer mit einem Einzelbett und einem Etagenbett, das Kinder lieben werden."
+    "description": "Ein Zimmer mit einem Einzelbett und einem Etagenbett, das Kinder lieben werden.",
+    "services": [
+      "Balkon",
+      "Stockbett",
+      "WLAN",
+      "Fernseher",
+      "Dusche",
+      "Fön",
+      "Nichtraucher"
+    ]
   },
   "apartment": {
     "name": "Vierbettzimmer",
     "occupancy": "3 - 4 Personen",
-    "description": "Unser größtes Zimmer, bestehend aus zwei miteinander verbundenen Doppelzimmern. Perfekt für eine größere Familie oder eine Gruppe."
+    "description": "Unser größtes Zimmer, bestehend aus zwei miteinander verbundenen Doppelzimmern. Perfekt für eine größere Familie oder eine Gruppe.",
+    "services": [
+      "Balkon",
+      "WLAN",
+      "Fernseher",
+      "Dusche",
+      "Fön",
+      "Nichtraucher"
+    ]
   },
   "natureSection": {
     "title": "Genieße die Natur in Ruhe",
