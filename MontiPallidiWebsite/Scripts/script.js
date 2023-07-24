@@ -537,10 +537,19 @@ function initCards() {
                     const font = getCanvasFont(buttonText);
                     buttonText.style.setProperty("width", `calc(${getTextWidth(text, font)}px + 0.75rem)`);
                 }
-                const newWidth = Math.min(1100, window.innerWidth - 128);
+                const newWidth = Math.min(1100, window.innerWidth - remToPx(8));
                 card.style.setProperty("width", `${newWidth}px`);
                 const x = (window.innerWidth - newWidth) / 2;
-                const y = (window.innerHeight - originalHeight) / 2;
+                let newHeight = originalHeight;
+                const image = card.querySelector(".image-container");
+                if (image) {
+                    const imageRect = image.getBoundingClientRect();
+                    const originalImageHeight = imageRect.height;
+                    const newImageHeight = Math.min(window.innerWidth <= 1550 ? 375 : 550, (window.innerWidth - remToPx(8)) / 2);
+                    const imageHeightIncrease = newImageHeight - originalImageHeight;
+                    newHeight += imageHeightIncrease;
+                }
+                const y = (window.innerHeight - newHeight) / 2;
                 card.style.setProperty("transform", `translateX(${x}px) translateY(${y}px)`);
             }, 1);
         });
@@ -632,4 +641,8 @@ function getCanvasFont(el = document.body) {
     const fontFamily = getCssStyle(el, 'font-family') || 'Times New Roman';
 
     return `${fontWeight} ${fontSize} ${fontFamily}`;
+}
+
+function remToPx(rem) {
+    return rem * parseFloat(getComputedStyle(document.documentElement).fontSize);
 }
