@@ -716,7 +716,7 @@ i {
     }
 
     .card .image-container {
-        transition: height 0.5s var(--emphasized), max-height 0.5s var(--emphasized);
+        transition: height 0.5s var(--emphasized), max-height 0.5s var(--emphasized), background-image 0.3s var(--emphasized);
     }
 
     .card.shrinking .image-container {
@@ -730,9 +730,9 @@ i {
         transition: height 0.5s var(--emphasized);
     }
 
-    .card .more-container > * {
-        position: absolute;
-    }
+        .card .more-container > * {
+            position: absolute;
+        }
 
 #dialogBackdrop {
     position: fixed;
@@ -1039,15 +1039,38 @@ header.show-actions .button-outlined-dark:active .state-layer {
         background-color: var(--surface);
     }
 
+        #rooms .room-card .image-container {
+            display: flex;
+            justify-content: center;
+        }
+
+            #rooms .room-card .image-container .controls {
+                bottom: 1rem;
+                opacity: 0;
+                transition: opacity 0.5s var(--emphasized);
+                pointer-events: none;
+            }
+
+            #rooms .room-card.expanded .image-container .controls {
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            #rooms .room-card.shrinking .image-container .controls {
+                opacity: 0;
+                transition: opacity 0.4s var(--emphasized);
+                pointer-events: none;
+            }
+
         #rooms .room-card.expanded {
             background-color: var(--surfaceContainer);
             color: var(--onSurfaceVariant);
         }
 
-        #rooms .room-card.expanded .image-container {
-            height: calc((100vw - 8rem) / 2);
-            max-height: 550px;
-        }
+            #rooms .room-card.expanded .image-container {
+                height: calc((100vw - 8rem) / 2);
+                max-height: 550px;
+            }
 
         #rooms .room-card.shrinking .image-container {
             height: calc(100vw / 4);
@@ -1148,24 +1171,84 @@ header.show-actions .button-outlined-dark:active .state-layer {
             transition: opacity 0.4s ease-in-out;
         }
 
-    #rooms #doubleRoom .image-container {
-        background-image: url('/images/matrimoniale.jpg');
+    #rooms #doubleRoom .image-container.slide-0 {
+        background-image: url('/images/matrimoniale_0.jpg');
     }
 
-    #rooms #economyRoom .image-container {
-        background-image: url('/images/economy.jpg');
+    #rooms #doubleRoom .image-container.slide-1 {
+        background-image: url('/images/matrimoniale_1.jpg');
     }
 
-    #rooms #tripleRoom .image-container {
-        background-image: url('/images/triple.jpg');
+    #rooms #doubleRoom .image-container.slide-2 {
+        background-image: url('/images/matrimoniale_2.jpg');
     }
 
-    #rooms #alpineRoom .image-container {
-        background-image: url('/images/alpine.jpg');
+    #rooms #doubleRoom .image-container.slide-3 {
+        background-image: url('/images/matrimoniale_3.jpg');
     }
 
-    #rooms #apartment .image-container {
-        background-image: url('/images/apartment.jpg');
+    #rooms #doubleRoom .image-container.slide-4 {
+        background-image: url('/images/matrimoniale_4.jpg');
+    }
+
+    #rooms #doubleRoom .image-container.slide-5 {
+        background-image: url('/images/matrimoniale_5.jpg');
+    }
+
+    #rooms #economyRoom .image-container.slide-0 {
+        background-image: url('/images/economy_0.jpg');
+    }
+
+    #rooms #economyRoom .image-container.slide-1 {
+        background-image: url('/images/economy_1.jpg');
+    }
+
+    #rooms #tripleRoom .image-container.slide-0 {
+        background-image: url('/images/triple_0.jpg');
+    }
+
+    #rooms #tripleRoom .image-container.slide-1 {
+        background-image: url('/images/triple_1.jpg');
+    }
+
+    #rooms #tripleRoom .image-container.slide-2 {
+        background-image: url('/images/triple_2.jpg');
+    }
+
+    #rooms #tripleRoom .image-container.slide-3 {
+        background-image: url('/images/triple_3.jpg');
+    }
+
+    #rooms #alpineRoom .image-container.slide-0 {
+        background-image: url('/images/alpine_0.jpg');
+    }
+
+    #rooms #alpineRoom .image-container.slide-1 {
+        background-image: url('/images/alpine_1.jpg');
+    }
+
+    #rooms #alpineRoom .image-container.slide-2 {
+        background-image: url('/images/alpine_2.jpg');
+    }
+
+    #rooms #alpineRoom .image-container.slide-3 {
+        background-image: url('/images/alpine_3.jpg');
+    }
+
+    #rooms #apartment .image-container.slide-0 {
+        background-image: url('/images/apartment_0.jpg');
+    }
+
+    #rooms #apartment .image-container.slide-1 {
+        background-image: url('/images/apartment_1.jpg');
+    }
+
+    #rooms #apartment .image-container.slide-2 {
+        background-image: url('/images/apartment_2.jpg');
+    }
+
+    #rooms #apartment .image-container.slide-3 {
+        background-image: url('/images/apartment_3.jpg');
     }
 
 #rifugio {
@@ -1226,47 +1309,47 @@ header.show-actions .button-outlined-dark:active .state-layer {
         z-index: -1;
     }
 
-    #rifugio .slider .controls {
+.slider .controls {
+    position: absolute;
+    bottom: 3rem;
+    z-index: 1;
+    display: flex;
+    column-gap: 0.5rem;
+}
+
+.slider .slider-control {
+    position: relative;
+    width: 16px;
+    height: 12px;
+    border: 1px solid var(--primaryContainer);
+    border-radius: 8px;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background-color 0.2s, width 0.3s;
+}
+
+    .slider .slider-control .state-layer {
         position: absolute;
-        bottom: 3rem;
-        z-index: 1;
-        display: flex;
-        column-gap: 0.5rem;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transition: background-color 0.2s;
     }
 
-    #rifugio .slider .slider-control {
-        position: relative;
-        width: 16px;
-        height: 12px;
-        border: 1px solid var(--primaryContainer);
-        border-radius: 8px;
-        box-sizing: border-box;
-        cursor: pointer;
-        transition: background-color 0.2s, width 0.3s;
+    .slider .slider-control.active {
+        width: 48px;
+        background-color: var(--primaryContainer);
     }
 
-        #rifugio .slider .slider-control .state-layer {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            transition: background-color 0.2s;
-        }
+    .slider .slider-control:hover .state-layer {
+        background-color: var(--darkOnSecondaryContainerHover);
+    }
 
-        #rifugio .slider .slider-control.active {
-            width: 48px;
-            background-color: var(--primaryContainer);
-        }
-
-        #rifugio .slider .slider-control:hover .state-layer {
-            background-color: var(--darkOnSecondaryContainerHover);
-        }
-
-        #rifugio .slider .slider-control:focus-visible .state-layer,
-        #rifugio .slider .slider-control:active .state-layer {
-            background-color: var(--darkOnSecondaryContainerFocus);
-        }
+    .slider .slider-control:focus-visible .state-layer,
+    .slider .slider-control:active .state-layer {
+        background-color: var(--darkOnSecondaryContainerFocus);
+    }
 
 #restaurant {
     justify-content: center;

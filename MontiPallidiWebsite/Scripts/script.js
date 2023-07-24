@@ -163,7 +163,7 @@ function initSliderControls() {
     slidesState.listeners.push(renderControls);
     slidesState.listeners.push(renderSlides);
 
-    const controls = document.querySelectorAll(".slider-control");
+    const controls = document.querySelectorAll("#rifugio .slider-control");
     controls.forEach((control) => {
         if (
             control.dataset === undefined ||
@@ -199,7 +199,7 @@ function tryStartAutoChange(rifugio) {
 }
 
 function renderControls() {
-    const controls = document.querySelectorAll(".slider-control");
+    const controls = document.querySelectorAll("#rifugio .slider-control");
     controls.forEach((control) => {
         if (
             control.dataset === undefined ||
@@ -218,7 +218,7 @@ function renderControls() {
 }
 
 function renderSlides() {
-    const slides = document.querySelectorAll(".slide");
+    const slides = document.querySelectorAll("#rifugio .slide");
     slides.forEach((slide) => {
         if (
             slide.dataset === undefined ||
@@ -590,6 +590,29 @@ function initCards() {
         const goBack = card.querySelector(".go-back");
         if (goBack) {
             goBack.addEventListener("click", closeDialog);
+        }
+
+        const imageContainer = card.querySelector(".image-container");
+        if (imageContainer) {
+            let currentSlide = 0;
+            const controls = Array.from(imageContainer.querySelectorAll(".slider-control"))
+                .filter(control => control.dataset && control.dataset.slide);
+            controls.forEach(control => {
+                if (!control.dataset || !control.dataset.slide) {
+                    return;
+                }
+
+                const index = Number.parseInt(control.dataset.slide);
+
+                control.addEventListener("click", () => {
+                    imageContainer.classList.remove(`slide-${currentSlide}`);
+                    imageContainer.classList.add(`slide-${index}`);
+                    const currentControl = controls[currentSlide];
+                    currentControl.classList.remove("active");
+                    control.classList.add("active");
+                    currentSlide = index;
+                });
+            });
         }
 
         const links = card.querySelectorAll("a");
