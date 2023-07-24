@@ -32,7 +32,7 @@
       "TV",
       "Shower",
       "Hairdryer",
-      "Non-smoking"
+      "No smoking"
     ]
   },
   "economyRoom": {
@@ -44,7 +44,7 @@
       "TV",
       "Shower",
       "Hairdryer",
-      "Non-smoking"
+      "No smoking"
     ]
   },
   "tripleRoom": {
@@ -58,7 +58,8 @@
       "TV",
       "Bathtub",
       "Hairdryer",
-      "Non-smoking"
+      "Access for disabled people",
+      "No smoking"
     ]
   },
   "alpineRoom": {
@@ -72,7 +73,7 @@
       "TV",
       "Shower",
       "Hairdryer",
-      "Non-smoking"
+      "No smoking"
     ]
   },
   "apartment": {
@@ -85,7 +86,7 @@
       "TV",
       "Shower",
       "Hairdryer",
-      "Non-smoking"
+      "No smoking"
     ]
   },
   "natureSection": {

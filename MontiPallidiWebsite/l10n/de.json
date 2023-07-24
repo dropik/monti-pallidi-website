@@ -32,7 +32,7 @@
       "Fernseher",
       "Dusche",
       "Fön",
-      "Nichtraucher"
+      "Rauchen verboten"
     ]
   },
   "economyRoom": {
@@ -44,7 +44,7 @@
       "Fernseher",
       "Dusche",
       "Fön",
-      "Nichtraucher"
+      "Rauchen verboten"
     ]
   },
   "tripleRoom": {
@@ -58,7 +58,8 @@
       "Fernseher",
       "Badewanne",
       "Fön",
-      "Nichtraucher"
+      "Zugang für Menschen mit Behinderung",
+      "Rauchen verboten"
     ]
   },
   "alpineRoom": {
@@ -72,7 +73,7 @@
       "Fernseher",
       "Dusche",
       "Fön",
-      "Nichtraucher"
+      "Rauchen verboten"
     ]
   },
   "apartment": {
@@ -85,7 +86,7 @@
       "Fernseher",
       "Dusche",
       "Fön",
-      "Nichtraucher"
+      "Rauchen verboten"
     ]
   },
   "natureSection": {
