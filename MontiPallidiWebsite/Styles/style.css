@@ -707,20 +707,20 @@ i {
         }
 
     .card.expanded {
-        transition: box-shadow 0.5s var(--emphasized), background-color 0.5s var(--emphasized), transform 0.5s var(--emphasized), width 0.5s var(--emphasized);
+        transition: box-shadow 0.5s var(--emphasized), background-color 0.5s var(--emphasized), transform 0.5s var(--emphasized), width 0.5s var(--emphasized), height 0.5s var(--emphasized), border-radius 0.5s var(--emphasized);
         box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.30), 0px 4px 8px 3px rgba(0, 0, 0, 0.15);
     }
 
     .card.shrinking {
-        transition: box-shadow 0.4s var(--emphasized), background-color 0.4s var(--emphasized), transform 0.4s var(--emphasized), width 0.4s var(--emphasized);
+        transition: box-shadow 0.4s var(--emphasized), background-color 0.4s var(--emphasized), transform 0.4s var(--emphasized), width 0.4s var(--emphasized), height 0.4s var(--emphasized), border-radius 0.4s var(--emphasized);
     }
 
     .card .image-container {
-        transition: height 0.5s var(--emphasized), max-height 0.5s var(--emphasized), background-image 0.3s var(--emphasized);
+        transition: height 0.5s var(--emphasized), max-height 0.5s var(--emphasized), background-image 0.3s var(--emphasized), border-radius 0.5s var(--emphasized);
     }
 
     .card.shrinking .image-container {
-        transition: height 0.4s var(--emphasized), max-height 0.4s var(--emphasized);
+        transition: height 0.4s var(--emphasized), max-height 0.4s var(--emphasized), border-radius 0.4s var(--emphasized);
     }
 
     .card .more-container {
@@ -1051,16 +1051,16 @@ header.show-actions .button-outlined-dark:active .state-layer {
                 pointer-events: none;
             }
 
-            #rooms .room-card.expanded .image-container .controls {
-                opacity: 1;
-                pointer-events: auto;
-            }
+        #rooms .room-card.expanded .image-container .controls {
+            opacity: 1;
+            pointer-events: auto;
+        }
 
-            #rooms .room-card.shrinking .image-container .controls {
-                opacity: 0;
-                transition: opacity 0.4s var(--emphasized);
-                pointer-events: none;
-            }
+        #rooms .room-card.shrinking .image-container .controls {
+            opacity: 0;
+            transition: opacity 0.4s var(--emphasized);
+            pointer-events: none;
+        }
 
         #rooms .room-card.expanded {
             background-color: var(--surfaceContainer);
@@ -2054,13 +2054,25 @@ header.show-actions .button-outlined-dark:active .state-layer {
     }
 
     .image-container {
-        height: calc(100vw / 4 * 3);
+        height: calc(100vw / 4 * 3) !important;
+        max-height: 375px !important;
+        flex-shrink: 0;
     }
 
     .section-container {
         padding: 0;
         max-width: 400px;
         box-sizing: content-box;
+    }
+
+    .card.expanded,
+    .card.expanded .image-container {
+        border-radius: 0;
+    }
+
+    .card.shrinking,
+    .card.shrinking .image-container {
+        border-radius: 12px;
     }
 
     #main {
@@ -2132,12 +2144,40 @@ header.show-actions .button-outlined-dark:active .state-layer {
             height: auto;
         }
 
-        #rooms .room-card .row {
-            flex-direction: row;
-            align-items: flex-end;
-            gap: 2rem;
-            padding-bottom: 2rem;
+        #rooms .room-card {
+            display: flex;
+            flex-direction: column;
         }
+
+            #rooms .room-card .row {
+                flex: 1;
+                gap: 1rem;
+                padding-bottom: 1rem;
+            }
+
+                #rooms .room-card .row .content {
+                    width: 100%;
+                }
+
+            #rooms .room-card.expanded {
+                overflow-y: auto;
+            }
+
+            #rooms .room-card::-webkit-scrollbar {
+                background-color: transparent;
+            }
+
+            #rooms .room-card::-webkit-scrollbar-thumb {
+                background-color: var(--outlineColor);
+            }
+
+                #rooms .room-card::-webkit-scrollbar-thumb:hover {
+                    background-color: var(--onSurfaceVariant);
+                }
+
+                #rooms .room-card::-webkit-scrollbar-thumb:active {
+                    background-color: var(--onSurface);
+                }
 
     #rifugio {
         justify-content: center;

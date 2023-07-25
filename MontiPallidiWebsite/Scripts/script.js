@@ -1,4 +1,5 @@
 ﻿const MOBILE_BREAKPOINT = 1100;
+const LAPTOP_BREAKPOINT = 1550;
 const DESKTOP_HEADER_HEIGHT = 137;
 const MOBILE_HEADER_HEIGHT = 93;
 
@@ -518,15 +519,19 @@ function initCards() {
 
             event.stopPropagation();
 
+            const scaleFactor = window.innerWidth <= MOBILE_BREAKPOINT ? 1 : 1.01;
             const rect = card.getBoundingClientRect();
-            const originalWidth = rect.width / 1.01;
-            const originalHeight = rect.height / 1.01;
+            const originalWidth = rect.width / scaleFactor;
+            const originalHeight = rect.height / scaleFactor;
             const freeSpace = document.createElement("div");
             freeSpace.style.setProperty("width", `${originalWidth}px`);
             freeSpace.style.setProperty("height", `${originalHeight}px`);
             parent.insertBefore(freeSpace, card);
             card.classList.add("expanding");
             card.style.setProperty("width", `${rect.width}px`);
+            if (window.innerWidth <= MOBILE_BREAKPOINT) {
+                card.style.setProperty("height", `${rect.height}px`);
+            }
             card.style.setProperty("transform", `translateX(${rect.x}px) translateY(${rect.y}px)`);
             dialogState.update(true, card, freeSpace);
             setTimeout(() => {
@@ -537,15 +542,14 @@ function initCards() {
                     const font = getCanvasFont(buttonText);
                     buttonText.style.setProperty("width", `calc(${getTextWidth(text, font)}px + 0.75rem)`);
                 }
-                const newWidth = Math.min(1100, window.innerWidth - remToPx(8));
-                card.style.setProperty("width", `${newWidth}px`);
-                const x = (window.innerWidth - newWidth) / 2;
+
+                let newWidth = Math.min(MOBILE_BREAKPOINT, window.innerWidth - remToPx(8));
                 let newHeight = originalHeight;
                 const image = card.querySelector(".image-container");
                 if (image) {
                     const imageRect = image.getBoundingClientRect();
                     const originalImageHeight = imageRect.height;
-                    const newImageHeight = Math.min(window.innerWidth <= 1550 ? 375 : 550, (window.innerWidth - remToPx(8)) / 2);
+                    const newImageHeight = Math.min(window.innerWidth <= LAPTOP_BREAKPOINT ? 375 : 550, (window.innerWidth - remToPx(8)) / 2);
                     const imageHeightIncrease = newImageHeight - originalImageHeight;
                     newHeight += imageHeightIncrease;
                 }
@@ -560,6 +564,15 @@ function initCards() {
                     }
                 }
 
+                if (window.innerWidth <= MOBILE_BREAKPOINT) {
+                    newWidth = window.innerWidth;
+                    newHeight = window.innerHeight;
+                    card.style.setProperty("height", `${newHeight}px`);
+                }
+
+                card.style.setProperty("width", `${newWidth}px`);
+
+                const x = (window.innerWidth - newWidth) / 2;
                 const y = (window.innerHeight - newHeight) / 2;
                 card.style.setProperty("transform", `translateX(${x}px) translateY(${y}px)`);
             }, 1);
@@ -572,6 +585,7 @@ function initCards() {
                     setTimeout(() => {
                         card.classList.remove("shrinking");
                         card.style.removeProperty("width");
+                        card.style.removeProperty("height");
                         card.style.removeProperty("transform");
                         card.style.setProperty("position", "relative");
                         if (dialogState.freeSpace) {
@@ -637,7 +651,11 @@ function closeDialog() {
     if (card && freeSpace) {
         const originalRect = freeSpace.getBoundingClientRect();
         card.classList.add("shrinking");
-        card.style.setProperty("width", `${originalRect.width * 1.01}px`);
+        const scaleFactor = window.innerWidth <= MOBILE_BREAKPOINT ? 1 : 1.01;
+        card.style.setProperty("width", `${originalRect.width * scaleFactor}px`);
+        if (window.innerWidth <= MOBILE_BREAKPOINT) {
+            card.style.setProperty("height", `${originalRect.height}px`);
+        }
         card.style.setProperty("transform", `translateX(${originalRect.x}px) translateY(${originalRect.y}px)`);
         const buttonText = card.querySelector(".icon-button span");
         if (buttonText) {
