@@ -627,6 +627,65 @@ function initCards() {
                     currentSlide = index;
                 });
             });
+
+            const dragThreshold = 50;
+            let currentDrag = 0;
+            let imageChanged = false;
+            let prevX = 0;
+            let touchStarted = false;
+            imageContainer.addEventListener("touchstart", (event) => {
+                if (touchStarted) {
+                    return;
+                }
+
+                prevX = event.touches[0].screenX;
+                touchStarted = true;
+            });
+
+            imageContainer.addEventListener("touchmove", (event) => {
+                if (imageChanged) {
+                    return;
+                }
+
+                const diff = event.touches[0].screenX - prevX;
+                currentDrag += diff;
+                prevX = event.touches[0].screenX;
+
+                if (Math.abs(currentDrag) >= dragThreshold) {
+                    if (currentDrag < 0) {    // drag to the right
+                        if (currentSlide === controls.length - 1) {
+                            return;
+                        }
+
+                        imageContainer.classList.remove(`slide-${currentSlide}`);
+                        imageContainer.classList.add(`slide-${currentSlide + 1}`);
+                        controls[currentSlide].classList.remove("active");
+                        controls[currentSlide + 1].classList.add("active");
+                        currentSlide++;
+                        imageChanged = true;
+                    } else {        // drag to the left
+                        if (currentSlide === 0) {
+                            return;
+                        }
+
+                        imageContainer.classList.remove(`slide-${currentSlide}`);
+                        imageContainer.classList.add(`slide-${currentSlide - 1}`);
+                        controls[currentSlide].classList.remove("active");
+                        controls[currentSlide - 1].classList.add("active");
+                        currentSlide--;
+                        imageChanged = true;
+                    }
+                }
+            });
+
+            imageContainer.addEventListener("touchend", (event) => {
+                if (event.touches.length === 0) {
+                    touchStarted = false;
+                    prevX = 0;
+                    currentDrag = 0;
+                    imageChanged = false;
+                }
+            });
         }
 
         window.addEventListener("resize", () => {
