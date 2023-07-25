@@ -629,6 +629,20 @@ function initCards() {
             });
         }
 
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > MOBILE_BREAKPOINT) {
+                return;
+            }
+
+            const card = dialogState.card;
+            if (!dialogState.isOpen || !card) {
+                return;
+            }
+
+            card.style.setProperty("width", `${window.innerWidth}px`);
+            card.style.setProperty("height", `${window.innerHeight}px`);
+        });
+
         const links = card.querySelectorAll("a");
         links.forEach(link => {
             link.addEventListener("click", (e) => {
