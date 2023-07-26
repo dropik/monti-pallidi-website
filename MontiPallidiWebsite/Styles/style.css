@@ -742,7 +742,7 @@ i {
     right: 0;
     background-color: rgba(0, 0, 0, 0.4);
     opacity: 1;
-    transition: opacity 0.3s;
+    transition: opacity 0.4s var(--emphasized);
     cursor: pointer;
     z-index: 99999;
 }
@@ -750,6 +750,7 @@ i {
     #dialogBackdrop.hidden {
         opacity: 0;
         pointer-events: none;
+        transition: opacity 0.5s var(--emphasized);
         z-index: -9999;
     }
 
@@ -2073,6 +2074,10 @@ header.show-actions .button-outlined-dark:active .state-layer {
     .card.shrinking,
     .card.shrinking .image-container {
         border-radius: 12px;
+    }
+
+    #dialogBackdrop {
+        background-color: var(--surface);
     }
 
     #main {

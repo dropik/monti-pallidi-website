@@ -506,6 +506,12 @@ function renderLanguagesMenu() {
 }
 
 function initCards() {
+    const backdrop = document.querySelector("#dialogBackdrop");
+    if (backdrop) {
+        backdrop.addEventListener("click", () => closeDialog(backdrop));
+        dialogState.listeners.push(() => renderDialogBackdrop(backdrop));
+    }
+
     const cards = document.querySelectorAll(".card");
     cards.forEach((card) => {
         const parent = card.parentElement;
@@ -592,6 +598,10 @@ function initCards() {
                         if (dialogState.freeSpace) {
                             dialogState.freeSpace.remove();
                         }
+                        if (backdrop) {
+                            backdrop.style.removeProperty("opacity");
+                            backdrop.classList.add("hidden");
+                        }
                         setTimeout(() => {
                             card.classList.remove("expanding");
                             card.style.removeProperty("position");
@@ -604,7 +614,7 @@ function initCards() {
 
         const goBack = card.querySelector(".go-back");
         if (goBack) {
-            goBack.addEventListener("click", closeDialog);
+            goBack.addEventListener("click", () => closeDialog(backdrop));
         }
 
         const imageContainer = card.querySelector(".image-container");
@@ -728,15 +738,10 @@ function initCards() {
         });
     });
 
-    const backdrop = document.querySelector("#dialogBackdrop");
-    if (backdrop) {
-        backdrop.addEventListener("click", closeDialog);
-        dialogState.listeners.push(() => renderDialogBackdrop(backdrop));
-    }
     dialogState.listeners.push(renderBodyScrollDisable);
 }
 
-function closeDialog() {
+function closeDialog(backdrop) {
     const card = dialogState.card;
     const freeSpace = dialogState.freeSpace;
     if (card && freeSpace) {
@@ -756,6 +761,9 @@ function closeDialog() {
         if (moreContainer) {
             moreContainer.style.removeProperty("height");
         }
+        if (backdrop) {
+            backdrop.style.setProperty("opacity", "0");
+        }
         dialogState.update(false, dialogState.card, dialogState.freeSpace);
     }
 }
@@ -763,8 +771,6 @@ function closeDialog() {
 function renderDialogBackdrop(backdrop) {
     if (dialogState.isOpen) {
         backdrop.classList.remove("hidden");
-    } else {
-        backdrop.classList.add("hidden");
     }
 }
 
