@@ -533,6 +533,7 @@ function initCards() {
             const freeSpace = document.createElement("div");
             freeSpace.style.setProperty("width", `${originalWidth}px`);
             freeSpace.style.setProperty("height", `${originalHeight}px`);
+            freeSpace.style.setProperty("flex-shrink", "0");
             parent.insertBefore(freeSpace, card);
             card.classList.add("expanding");
             card.style.setProperty("width", `${rect.width}px`);
