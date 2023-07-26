@@ -96,6 +96,7 @@ function init() {
     initAppBar();
     initLanguagesMenu();
     initCards();
+    initRoomCards();
 }
 
 function initHeaderActions() {
@@ -773,6 +774,40 @@ function renderBodyScrollDisable() {
     } else {
         document.body.classList.remove("show-dialog");
     }
+}
+
+function initRoomCards() {
+    const rows = document.querySelectorAll(".rooms-container > .row");
+    rows.forEach(row => {
+        const contents = Array.from(row.querySelectorAll(".content"));
+        window.addEventListener("resize", () => {
+            renderRoomCardGroup(contents);
+        });
+        renderRoomCardGroup(contents);
+    });
+}
+
+function renderRoomCardGroup(contents) {
+    if (window.innerWidth <= MOBILE_BREAKPOINT) {
+        contents.forEach(content => {
+            content.style.removeProperty("min-height");
+        });
+        return;
+    }
+
+    let maxHeight = 0;
+    let maxSizeContent = undefined;
+    const unrestrictedContents = contents.filter(content => content.style.getPropertyValue("min-height") === "");
+    unrestrictedContents.forEach(content => {
+        const height = content.getBoundingClientRect().height;
+        if (height > maxHeight) {
+            maxHeight = height;
+            maxSizeContent = content;
+        }
+    });
+    contents.filter(content => content != maxSizeContent).forEach(content => {
+        content.style.setProperty("min-height", `${maxHeight}px`);
+    });
 }
 
 function getTextWidth(text, font) {
