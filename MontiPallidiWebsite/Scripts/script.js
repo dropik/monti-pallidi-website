@@ -634,6 +634,10 @@ function initCards() {
             let prevX = 0;
             let touchStarted = false;
             imageContainer.addEventListener("touchstart", (event) => {
+                if (!dialogState.isOpen) {
+                    return;
+                }
+
                 if (touchStarted) {
                     return;
                 }
@@ -643,6 +647,10 @@ function initCards() {
             });
 
             imageContainer.addEventListener("touchmove", (event) => {
+                if (!touchStarted) {
+                    return;
+                }
+
                 if (imageChanged) {
                     return;
                 }
@@ -679,6 +687,15 @@ function initCards() {
             });
 
             imageContainer.addEventListener("touchend", (event) => {
+                if (event.touches.length === 0) {
+                    touchStarted = false;
+                    prevX = 0;
+                    currentDrag = 0;
+                    imageChanged = false;
+                }
+            });
+
+            imageContainer.addEventListener("touchcancel", (event) => {
                 if (event.touches.length === 0) {
                     touchStarted = false;
                     prevX = 0;
