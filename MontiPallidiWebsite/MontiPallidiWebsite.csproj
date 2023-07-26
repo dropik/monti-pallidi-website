@@ -155,6 +155,7 @@
     <Content Include="Images\de\logo_main.png" />
     <Content Include="Images\de\logo_shrinked.png" />
     <Content Include="Images\de\logo_shrinked_light.png" />
+    <Content Include="Images\de\logo_shrinked_winter.png" />
     <Content Include="Images\dolce.jpg" />
     <Content Include="Images\dolomiti_superski.png" />
     <Content Include="Images\economy_0.jpg" />
@@ -163,9 +164,11 @@
     <Content Include="Images\en\logo_main.png" />
     <Content Include="Images\en\logo_shrinked.png" />
     <Content Include="Images\en\logo_shrinked_light.png" />
+    <Content Include="Images\en\logo_shrinked_winter.png" />
     <Content Include="Images\ferrate.jpg" />
     <Content Include="Images\germany.png" />
     <Content Include="Images\italy.png" />
+    <Content Include="Images\it\logo_shrinked_winter.png" />
     <Content Include="Images\kaiser.jpg" />
     <Content Include="Images\logo_dark.png" />
     <Content Include="Images\it\logo_main.png" />
@@ -188,6 +191,7 @@
     <Content Include="Images\ru\logo_shrinked_light.png" />
     <Content Include="Images\rifugio_slide1.jpg" />
     <Content Include="Images\rifugio_slide2.jpg" />
+    <Content Include="Images\ru\logo_shrinked_winter.png" />
     <Content Include="Images\shuttle.jpg" />
     <Content Include="Images\skating.jpg" />
     <Content Include="Images\ski.jpg" />

@@ -187,6 +187,7 @@ header {
         height: 174px;
         flex-shrink: 0;
         margin-right: 2rem;
+        transition: background-image 0.2s;
     }
 
         header .logo-container.it {
@@ -262,40 +263,56 @@ header.show-actions {
             background-image: url("/images/ru/logo_shrinked.png");
         }
 
-    header.show-actions #showAppBar {
-        display: block;
-        z-index: 9999;
-    }
+.winter header.show-actions .logo-container.it {
+    background-image: url("/images/it/logo_shrinked_winter.png");
+}
 
-    header.show-actions .actions {
-        position: fixed;
-        flex-direction: column;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 100vw;
-        box-sizing: border-box;
-        transition: left 0.4s;
-        background-color: var(--surface);
-        justify-content: flex-end;
-        padding-bottom: 8rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
+.winter header.show-actions .logo-container.en {
+    background-image: url("/images/en/logo_shrinked_winter.png");
+}
 
-    header.show-actions .primary-actions {
-        position: absolute;
-        bottom: 1rem;
-        flex-direction: column;
-        gap: 1rem;
-        width: calc(100% - 2rem);
-        max-width: 400px;
-    }
+.winter header.show-actions .logo-container.de {
+    background-image: url("/images/de/logo_shrinked_winter.png");
+}
 
-    header.show-actions .button-tonal-dark,
-    header.show-actions .button-filled-dark {
-        width: 100%;
-    }
+.winter header.show-actions .logo-container.ru {
+    background-image: url("/images/ru/logo_shrinked_winter.png");
+}
+
+header.show-actions #showAppBar {
+    display: block;
+    z-index: 9999;
+}
+
+header.show-actions .actions {
+    position: fixed;
+    flex-direction: column;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    box-sizing: border-box;
+    transition: left 0.4s;
+    background-color: var(--surface);
+    justify-content: flex-end;
+    padding-bottom: 8rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+header.show-actions .primary-actions {
+    position: absolute;
+    bottom: 1rem;
+    flex-direction: column;
+    gap: 1rem;
+    width: calc(100% - 2rem);
+    max-width: 400px;
+}
+
+header.show-actions .button-tonal-dark,
+header.show-actions .button-filled-dark {
+    width: 100%;
+}
 
 header.hidden {
     top: -14rem;
@@ -326,17 +343,33 @@ header.shrinked {
             background-image: url("/images/ru/logo_shrinked.png");
         }
 
-    header.shrinked .actions {
-        padding-top: 0;
-    }
+.winter header.shrinked .logo-container.it {
+    background-image: url("/images/it/logo_shrinked_winter.png");
+}
 
-    header.shrinked .primary-actions {
-        gap: 0;
-    }
+.winter header.shrinked .logo-container.en {
+    background-image: url("/images/en/logo_shrinked_winter.png");
+}
 
-    header.shrinked #languagesMenuButton {
-        display: none;
-    }
+.winter header.shrinked .logo-container.de {
+    background-image: url("/images/de/logo_shrinked_winter.png");
+}
+
+.winter header.shrinked .logo-container.ru {
+    background-image: url("/images/ru/logo_shrinked_winter.png");
+}
+
+header.shrinked .actions {
+    padding-top: 0;
+}
+
+header.shrinked .primary-actions {
+    gap: 0;
+}
+
+header.shrinked #languagesMenuButton {
+    display: none;
+}
 
 .languages-menu {
     position: relative;
@@ -2041,9 +2074,29 @@ header.show-actions .button-outlined-dark:active .state-layer {
                     background-image: url("/images/ru/logo_shrinked.png");
                 }
 
-        header.shrinked #languagesMenuButton {
-            display: block;
-        }
+    .winter header.show-actions .logo-container.it,
+    .winter header.shrinked .logo-container.it {
+        background-image: url("/images/it/logo_shrinked_winter.png");
+    }
+
+    .winter header.show-actions .logo-container.en,
+    .winter header.shrinked .logo-container.en {
+        background-image: url("/images/en/logo_shrinked_winter.png");
+    }
+
+    .winter header.show-actions .logo-container.de,
+    .winter header.shrinked .logo-container.de {
+        background-image: url("/images/de/logo_shrinked_winter.png");
+    }
+
+    .winter header.show-actions .logo-container.ru,
+    .winter header.shrinked .logo-container.ru {
+        background-image: url("/images/ru/logo_shrinked_winter.png");
+    }
+
+    header.shrinked #languagesMenuButton {
+        display: block;
+    }
 
     #showAppBar {
         display: block;
