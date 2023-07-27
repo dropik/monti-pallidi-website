@@ -2161,6 +2161,13 @@ header.show-actions .button-outlined-dark:active .state-layer {
         border-radius: 12px;
     }
 
+    .card.locally-expandable.expanding {
+        position: relative;
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+    }
+
     #dialogBackdrop {
         background-color: var(--surface);
     }
@@ -2306,15 +2313,33 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     #restaurant .dishes-container > .row {
         padding: 0;
+        overflow: visible;
     }
 
-    #restaurant .dish-card .image-container {
+    #restaurant .dish-card {
         width: 100%;
+        max-width: none;
+        box-shadow: none;
     }
 
-    #restaurant .dish-card .row {
-        flex-direction: row;
-    }
+        #restaurant .dish-card .row {
+            flex-direction: row;
+        }
+
+        #restaurant .dish-card.expanded {
+            border-radius: 12px;
+            z-index: auto;
+        }
+
+            #restaurant .dish-card.expanded .image-container {
+                border-radius: 12px;
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+            }
+
+        #restaurant .dish-card.shrinking .image-container {
+            border-radius: 12px;
+        }
 
     #shuttle .section-container {
         padding-left: 1rem;

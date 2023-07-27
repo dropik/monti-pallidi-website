@@ -509,12 +509,12 @@ function initCards() {
     const backdrop = document.querySelector("#dialogBackdrop");
     if (backdrop) {
         backdrop.addEventListener("click", () => closeDialog(backdrop));
-        dialogState.listeners.push(() => renderDialogBackdrop(backdrop));
     }
 
     const cards = document.querySelectorAll(".card");
     cards.forEach((card) => {
         const parent = card.parentElement;
+        const moreContainer = card.querySelector(".more-container");
 
         const expandableClass = card.classList.contains("fully-expandable")
             ? "fullyExpandable"
@@ -538,7 +538,10 @@ function initCards() {
             freeSpace.style.setProperty("width", `${originalWidth}px`);
             freeSpace.style.setProperty("height", `${originalHeight}px`);
             freeSpace.style.setProperty("flex-shrink", "0");
-            parent.insertBefore(freeSpace, card);
+            if (expandableClass === "fullyExpandable" || window.innerWidth > MOBILE_BREAKPOINT) {
+                parent.insertBefore(freeSpace, card);
+            }
+
             card.classList.add("expanding");
             card.style.setProperty("width", `${rect.width}px`);
             if (window.innerWidth <= MOBILE_BREAKPOINT) {
@@ -546,6 +549,11 @@ function initCards() {
             }
             card.style.setProperty("transform", `translateX(${rect.x}px) translateY(${rect.y}px)`);
             dialogState.update(true, card, freeSpace);
+            if (expandableClass === "fullyExpandable" || window.innerWidth > MOBILE_BREAKPOINT) {
+                backdrop.classList.remove("hidden");
+                document.body.classList.add("show-dialog");
+            }
+
             setTimeout(() => {
                 card.classList.add("expanded");
                 const buttonText = card.querySelector(".icon-button span");
@@ -569,9 +577,9 @@ function initCards() {
                     const originalImageHeight = imageRect.height;
                     const newImageHeight = Math.min(window.innerWidth <= LAPTOP_BREAKPOINT ? 375 : 550, (window.innerWidth - remToPx(8)) / 2);
                     const imageHeightIncrease = newImageHeight - originalImageHeight;
+                    newHeight += imageHeightIncrease;
                 }
 
-                const moreContainer = card.querySelector(".more-container");
                 if (moreContainer) {
                     const firstChild = moreContainer.firstElementChild;
                     if (firstChild) {
@@ -617,7 +625,15 @@ function initCards() {
 
         card.addEventListener("transitionend", (event) => {
             if (!dialogState.isOpen) {
-                if (event.target === card && event.elapsedTime > 0.1 && event.propertyName === "width") {
+                if (event.target === card && event.elapsedTime > 0.1 &&
+                    event.propertyName === "width" ||
+
+                    window.innerWidth <= MOBILE_BREAKPOINT &&
+                    expandableClass === "locallyExpandable" &&
+                    event.target === moreContainer &&
+                    event.elapsedTime > 0.1 &&
+                    event.propertyName === "height") {
+
                     card.classList.remove("expanded");
                     setTimeout(() => {
                         card.classList.remove("shrinking");
@@ -632,6 +648,7 @@ function initCards() {
                             backdrop.style.removeProperty("opacity");
                             backdrop.classList.add("hidden");
                         }
+                        document.body.classList.remove("show-dialog");
                         setTimeout(() => {
                             card.classList.remove("expanding");
                             card.style.removeProperty("position");
@@ -767,8 +784,6 @@ function initCards() {
             });
         });
     });
-
-    dialogState.listeners.push(renderBodyScrollDisable);
 }
 
 function closeDialog(backdrop) {
@@ -795,20 +810,6 @@ function closeDialog(backdrop) {
             backdrop.style.setProperty("opacity", "0");
         }
         dialogState.update(false, dialogState.card, dialogState.freeSpace);
-    }
-}
-
-function renderDialogBackdrop(backdrop) {
-    if (dialogState.isOpen) {
-        backdrop.classList.remove("hidden");
-    }
-}
-
-function renderBodyScrollDisable() {
-    if (dialogState.isOpen) {
-        document.body.classList.add("show-dialog");
-    } else {
-        document.body.classList.remove("show-dialog");
     }
 }
 
