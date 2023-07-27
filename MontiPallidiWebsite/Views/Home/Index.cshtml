@@ -497,7 +497,12 @@
                         <div id="@dish.Id" class="card locally-expandable dish-card">
                             <div class="image-container"></div>
                             <div class="row">
-                                <h5>@dish.Name</h5>
+                                <div class="content">
+                                    <h5>@dish.Name</h5>
+                                    <div class="more-container">
+                                        <p>@dish.Description</p>
+                                    </div>
+                                </div>
                                 <div class="button icon-button button-text">
                                     <div class="state-layer">
                                         <i class="fa-solid fa-angle-down"></i>

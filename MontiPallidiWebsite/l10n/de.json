@@ -101,23 +101,28 @@
   "dishes": [
     {
       "id": "spatzle",
-      "name": "Tiroler Spätzle"
+      "name": "Tiroler Spätzle",
+      "description": "Tiroler Spätzle ist ein perfektes Comfort-Food, um mit den strengen Alpen-Temperaturen umzugehen. Seine Güte und Einfachheit machen es zu einem Gericht, das von Groß und Klein geliebt wird. Es handelt sich um eine Art frischer Pasta, ähnlich Tagliatelle oder Gnocchi, jedoch mit einer unregelmäßigen und rustikalen Form. In der Tiroler Version werden die Spätzle mit Speck (geräuchertem Schinken), Sahne und Grana-Käse verfeinert."
     },
     {
       "id": "polenta",
-      "name": "Polenta mit Pilzen"
+      "name": "Polenta mit Pilzen",
+      "description": "Polenta mit Pilzen ist ein traditionelles und köstliches Gericht, das seine Wurzeln in der bäuerlichen Küche der italienischen Alpenregionen hat. Dieses Gericht ist in ganz Norditalien beliebt, besonders in den Berg- und Voralpengebieten, wo köstliche Pilze wachsen."
     },
     {
       "id": "tagliere",
-      "name": "Schneiderbrett aus Lokalem Schinken"
+      "name": "Brett mit lokalen Wurstwaren",
+      "description": "Das Brett mit lokalen Wurstwaren ist ein köstliches und traditionelles italienisches Gericht, das eine Auswahl an verschiedenen und leckeren Wurstwaren bietet. In unserer Tiroler Version dieses Gerichts fügen wir Speck (geräucherten Schinken), gekochten Schinken, Salami und verschiedene lokale Käsesorten aus der Region hinzu."
     },
     {
       "id": "kaiser",
-      "name": "Kaiserschmarren"
+      "name": "Kaiserschmarren",
+      "description": "Der Kaiserschmarren ist ein köstliches und klassisches österreichisches Gericht, das seine Wurzeln in der Tiroler Küche hat. Es handelt sich um einen leckeren und fluffigen süßen Pfannkuchen, verfeinert mit Rosinen und serviert mit einer großzügigen Portion Preiselbeermarmelade."
     },
     {
       "id": "dolce",
-      "name": "Hausgemachter Kuchen"
+      "name": "Hausgemachte Torte",
+      "description": "Keine im Geschäft gekaufte Torte kann die Echtheit und Authentizität einer hausgemachten Torte erreichen. Es ist eine wahrhaft köstliche Erfahrung, die weit über den einfachen Geschmack hinausgeht. Es ist eine Demonstration von Liebe, Hingabe und kulinarischer Kunst, die jede Scheibe hausgemachter Torte einzigartig und unvergesslich macht."
     }
   ],
   "shuttleSection": {

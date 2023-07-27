@@ -112,15 +112,17 @@
     {
       "id": "tagliere",
       "name": "Tagliere di Salumi Locali",
-      "description": "Il tagliere di salumi è un delizioso e tradizionale piatto italiano che offre una selezione di salumi vari e gustosi. Nella nostra versione tirolese di questo piatto aggiungiamo lo speck (prosciutto affumicato), prosciutto cotto, salame e formaggi locali."
+      "description": "Il tagliere di salumi è un delizioso e tradizionale piatto italiano che offre una selezione di salumi vari e gustosi. Nella nostra versione tirolese di questo piatto aggiungiamo lo speck (prosciutto affumicato), prosciutto cotto, salame e vari formaggi locali della zona."
     },
     {
       "id": "kaiser",
-      "name": "Kaiserschmarren"
+      "name": "Kaiserschmarren",
+      "description": "Il Kaiserschmarren è un delizioso e classico piatto austriaco che ha le sue radici nella cucina tirolese. Si tratta di una gustosa e soffice frittata dolce, arricchita con uvetta e servito con una generosa porzione di marmellata ai mirtilli rossi."
     },
     {
       "id": "dolce",
-      "name": "Torta della Casa"
+      "name": "Torta della Casa",
+      "description": "Nessuna torta comprata in negozio può eguagliare la genuinità e l'autenticità di una torta fatta in casa. È una vera e propria esperienza deliziosa che va ben oltre il semplice gusto. È una dimostrazione di amore, dedizione e arte culinaria che rende ogni fetta di torta fatta in casa unica e indimenticabile."
     }
   ],
   "shuttleSection": {
