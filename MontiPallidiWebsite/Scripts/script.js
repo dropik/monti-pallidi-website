@@ -564,12 +564,11 @@ function initCards() {
 
                 let newHeight = originalHeight;
                 const image = card.querySelector(".image-container");
-                if (image) {
+                if (image && expandableClass === "fullyExpandable") {
                     const imageRect = image.getBoundingClientRect();
                     const originalImageHeight = imageRect.height;
                     const newImageHeight = Math.min(window.innerWidth <= LAPTOP_BREAKPOINT ? 375 : 550, (window.innerWidth - remToPx(8)) / 2);
                     const imageHeightIncrease = newImageHeight - originalImageHeight;
-                    newHeight += imageHeightIncrease;
                 }
 
                 const moreContainer = card.querySelector(".more-container");
@@ -602,13 +601,12 @@ function initCards() {
                     y = (window.innerHeight - newHeight) / 2;
                 } else if (expandableClass === "locallyExpandable") {
                     const centerX = rect.x + rect.width / 2;
-                    const centerY = rect.y + rect.height / 2;
                     x = Math.max(remToPx(2), centerX - newWidth / 2);
-                    y = Math.max(remToPx(2), centerY - newHeight / 2);
-
                     if (x + newWidth > window.innerWidth - remToPx(2)) {
                         x = window.innerWidth - remToPx(2) - newWidth;
                     }
+
+                    y = Math.max(remToPx(2), rect.y);
                     if (y + newHeight > window.innerHeight - remToPx(2)) {
                         y = window.innerHeight - remToPx(2) - newHeight;
                     }

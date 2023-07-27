@@ -1443,19 +1443,50 @@ header.show-actions .button-outlined-dark:active .state-layer {
     #restaurant .dish-card {
         background-color: var(--surfaceVariant);
         border-radius: 12px;
+        width: calc(100vw / 3);
+        max-width: 500px;
+        flex-shrink: 0;
+        box-sizing: border-box;
     }
 
         #restaurant .dish-card .image-container {
-            width: calc(100vw / 3);
-            max-width: 500px;
+            width: 100%;
         }
 
         #restaurant .dish-card .row {
-            align-items: center;
+            align-items: flex-end;
             width: 100%;
             box-sizing: border-box;
             justify-content: space-between;
             padding: 1rem;
+        }
+
+            #restaurant .dish-card .row .content {
+                flex: 1;
+                padding-right: 1rem;
+                min-height: 2.5rem;
+            }
+
+                #restaurant .dish-card .row .content p {
+                    padding-top: 1rem;
+                    padding-bottom: 1rem;
+                }
+
+            #restaurant .dish-card .row i {
+                transition: transform 0.3s var(--emphasized);
+            }
+
+        #restaurant .dish-card.expanded {
+            max-width: none;
+        }
+
+            #restaurant .dish-card.expanded .row i {
+                transform: scaleY(-1);
+            }
+
+        #restaurant .dish-card.shrinking .row i {
+            transition: transform 0.2s var(--emphasized);
+            transform: none;
         }
 
     #restaurant h5 {
