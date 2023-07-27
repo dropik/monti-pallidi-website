@@ -516,6 +516,10 @@ function initCards() {
     cards.forEach((card) => {
         const parent = card.parentElement;
 
+        const expandableClass = card.classList.contains("fully-expandable")
+            ? "fullyExpandable"
+            : (card.classList.contains("locally-expandable") ? "locallyExpandable" : "notExpandable");
+
         card.addEventListener("click", (event) => {
             if (card.classList.contains("expanding")) {
                 return;
@@ -551,7 +555,13 @@ function initCards() {
                     buttonText.style.setProperty("width", `calc(${getTextWidth(text, font)}px + 0.75rem)`);
                 }
 
-                let newWidth = Math.min(MOBILE_BREAKPOINT, window.innerWidth - remToPx(8));
+                let newWidth = originalWidth;
+                if (expandableClass === "fullyExpandable") {
+                    newWidth = Math.min(MOBILE_BREAKPOINT, window.innerWidth - remToPx(8));
+                } else if (expandableClass === "locallyExpandable") {
+                    newWidth = 550;
+                }
+
                 let newHeight = originalHeight;
                 const image = card.querySelector(".image-container");
                 if (image) {
@@ -573,15 +583,36 @@ function initCards() {
                 }
 
                 if (window.innerWidth <= MOBILE_BREAKPOINT) {
-                    newWidth = window.innerWidth;
-                    newHeight = window.innerHeight;
-                    card.style.setProperty("height", `${newHeight}px`);
+                    if (expandableClass === "fullyExpandable") {
+                        newWidth = window.innerWidth;
+                        newHeight = window.innerHeight;
+                        card.style.setProperty("height", `${newHeight}px`);
+                    } else if (expandableClass === "locallyExpandable") {
+                        newWidth = originalWidth;
+                    }
                 }
 
                 card.style.setProperty("width", `${newWidth}px`);
 
-                const x = (window.innerWidth - newWidth) / 2;
-                const y = (window.innerHeight - newHeight) / 2;
+                let x = rect.x;
+                let y = rect.y;
+
+                if (expandableClass === "fullyExpandable") {
+                    x = (window.innerWidth - newWidth) / 2;
+                    y = (window.innerHeight - newHeight) / 2;
+                } else if (expandableClass === "locallyExpandable") {
+                    const centerX = rect.x + rect.width / 2;
+                    const centerY = rect.y + rect.height / 2;
+                    x = Math.max(remToPx(2), centerX - newWidth / 2);
+                    y = Math.max(remToPx(2), centerY - newHeight / 2);
+
+                    if (x + newWidth > window.innerWidth - remToPx(2)) {
+                        x = window.innerWidth - remToPx(2) - newWidth;
+                    }
+                    if (y + newHeight > window.innerHeight - remToPx(2)) {
+                        y = window.innerHeight - remToPx(2) - newHeight;
+                    }
+                }
                 card.style.setProperty("transform", `translateX(${x}px) translateY(${y}px)`);
             }, 1);
         });

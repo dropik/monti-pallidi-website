@@ -218,7 +218,7 @@
             </div>
             <div class="rooms-container">
                 <div class="row">
-                    <div id="doubleRoom" class="card room-card col-span-2">
+                    <div id="doubleRoom" class="card fully-expandable room-card col-span-2">
                         <div class="image-container slider slide-0">
                             <span>@localization.RoomsSection.BestSeller</span>
                             <div class="controls">
@@ -272,7 +272,7 @@
                             </div>
                         </div>
                     </div>
-                    <div id="economyRoom" class="card room-card col-span-1">
+                    <div id="economyRoom" class="card fully-expandable room-card col-span-1">
                         <div class="image-container slider slide-0">
                             <div class="controls">
                                 <div class="slider-control active" data-slide="0">
@@ -315,7 +315,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div id="tripleRoom" class="card room-card col-span-1">
+                    <div id="tripleRoom" class="card fully-expandable room-card col-span-1">
                         <div class="image-container slider slide-0">
                             <div class="controls">
                                 <div class="slider-control active" data-slide="0">
@@ -362,7 +362,7 @@
                             </div>
                         </div>
                     </div>
-                    <div id="alpineRoom" class="card room-card col-span-1">
+                    <div id="alpineRoom" class="card fully-expandable room-card col-span-1">
                         <div class="image-container slider slide-0">
                             <div class="controls">
                                 <div class="slider-control active" data-slide="0">
@@ -409,7 +409,7 @@
                             </div>
                         </div>
                     </div>
-                    <div id="apartment" class="card room-card col-span-1">
+                    <div id="apartment" class="card fully-expandable room-card col-span-1">
                         <div class="image-container slider slide-0">
                             <div class="controls">
                                 <div class="slider-control active" data-slide="0">
@@ -494,7 +494,7 @@
                 <div class="row">
                     @foreach (var dish in localization.Dishes)
                     {
-                        <div id="@dish.Id" class="card dish-card">
+                        <div id="@dish.Id" class="card locally-expandable dish-card">
                             <div class="image-container"></div>
                             <div class="row">
                                 <h5>@dish.Name</h5>
