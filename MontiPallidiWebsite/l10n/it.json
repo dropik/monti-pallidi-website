@@ -101,15 +101,18 @@
   "dishes": [
     {
       "id": "spatzle",
-      "name": "Spätzle alla Tirolese"
+      "name": "Spätzle alla Tirolese",
+      "description": "Lo Spätzle alla tirolese è un comfort food perfetto per affrontare le rigide temperature alpine. La sua bontà e semplicità lo rendono un piatto amato da grandi e piccini. Sono una specie di pasta fresca, simile alle tagliatelle o agli gnocchi, ma con una forma irregolare e rustica. Nella versione alla tirolese, gli Spätzle vengono arricchiti con lo speck (prosciutto affumicato), panna e formaggio grana."
     },
     {
       "id": "polenta",
-      "name": "Polenta con Funghi"
+      "name": "Polenta con Funghi",
+      "description": "La polenta con funghi è un piatto tradizionale e gustoso che trova le sue radici nella cucina contadina delle regioni alpine italiane. Questa pietanza è molto amata in tutto il nord Italia, soprattutto nelle zone montane e prealpine dove crescono prelibati funghi."
     },
     {
       "id": "tagliere",
-      "name": "Tagliere di Salumi Locali"
+      "name": "Tagliere di Salumi Locali",
+      "description": "Il tagliere di salumi è un delizioso e tradizionale piatto italiano che offre una selezione di salumi vari e gustosi. Nella nostra versione tirolese di questo piatto aggiungiamo lo speck (prosciutto affumicato), prosciutto cotto, salame e formaggi locali."
     },
     {
       "id": "kaiser",
