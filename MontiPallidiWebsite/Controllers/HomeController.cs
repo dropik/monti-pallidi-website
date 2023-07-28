@@ -1,4 +1,5 @@
 ﻿using MontiPallidiWebsite.Models;
+using Newtonsoft.Json;
 using System.Globalization;
 using System.Linq;
 using System.Web.Mvc;
@@ -21,7 +22,7 @@ namespace MontiPallidiWebsite.Controllers
             using (var sr = System.IO.File.OpenText(Server.MapPath(string.Format(LOCALE_PATH, locale))))
             {
                 var json = sr.ReadToEnd();
-                localization = Newtonsoft.Json.JsonConvert.DeserializeObject<Localization>(json);
+                localization = JsonConvert.DeserializeObject<Localization>(json);
             }
 
             ViewBag.Localization = localization;
