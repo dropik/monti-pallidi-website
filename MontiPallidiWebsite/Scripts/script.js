@@ -524,6 +524,9 @@ function initCards() {
             if (card.classList.contains("expanding")) {
                 return;
             }
+            if (expandableClass === "notExpandable") {
+                return;
+            }
             if (dialogState.isOpen || dialogState.card || dialogState.freeSpace) {
                 return;
             }

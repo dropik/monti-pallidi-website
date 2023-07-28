@@ -518,7 +518,7 @@
     <section id="shuttle">
         <div class="section-container">
             <div class="row">
-                <div class="image-container"></div>
+                <div class="image-container card not-expandable"></div>
                 <div>
                     <h3>@localization.ShuttleSection.Title</h3>
                     <p>
@@ -592,7 +592,7 @@
                                     @for (var j = 0; j < season.Activities.Count; j++)
                                     {
                                         var activity = season.Activities[j];
-                                        <div id="@activity.Id" class="activity-card @(j == 0 ? "active" : "")" data-activity-card="@j">
+                                        <div id="@activity.Id" class="card not-expandable activity-card @(j == 0 ? "active" : "")" data-activity-card="@j">
                                             <div class="image-container"></div>
                                             <div class="description">
                                                 <div class="description-text">

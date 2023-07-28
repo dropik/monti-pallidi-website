@@ -767,6 +767,10 @@ i {
             position: absolute;
         }
 
+    .card.not-expandable {
+        cursor: default;
+    }
+
 #dialogBackdrop {
     position: fixed;
     top: 0;
@@ -1733,6 +1737,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
     border-radius: 12px;
     opacity: 0;
     width: 100%;
+    transition: none; /* blocks card default transition to allow sliding appearing transition */
 }
 
     #seasons .activity-card.left {
@@ -1746,7 +1751,6 @@ header.show-actions .button-outlined-dark:active .state-layer {
     #seasons .activity-card.active {
         opacity: 1;
         z-index: auto;
-        transform: none;
         transition: opacity 0.2s, transform 0.2s;
     }
 
