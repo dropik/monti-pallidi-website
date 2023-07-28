@@ -791,6 +791,10 @@ i {
         z-index: -9999;
     }
 
+    #dialogBackdrop.light {
+        background-color: rgba(0, 0, 0, 0.15);
+    }
+
 input,
 textarea {
     font-family: "Roboto", sans-serif;

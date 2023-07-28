@@ -554,6 +554,9 @@ function initCards() {
             dialogState.update(true, card, freeSpace);
             if (expandableClass === "fullyExpandable" || window.innerWidth > MOBILE_BREAKPOINT) {
                 backdrop.classList.remove("hidden");
+                if (expandableClass === "locallyExpandable") {
+                    backdrop.classList.add("light");
+                }
                 document.body.classList.add("show-dialog");
             }
 
@@ -649,6 +652,7 @@ function initCards() {
                         }
                         if (backdrop) {
                             backdrop.style.removeProperty("opacity");
+                            backdrop.classList.remove("light");
                             backdrop.classList.add("hidden");
                         }
                         document.body.classList.remove("show-dialog");
