@@ -1454,7 +1454,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         }
 
         #restaurant .dish-card .row {
-            align-items: flex-end;
+            align-items: flex-start;
             width: 100%;
             box-sizing: border-box;
             justify-content: space-between;
@@ -1468,8 +1468,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
             }
 
                 #restaurant .dish-card .row .content p {
-                    padding-top: 1rem;
-                    padding-bottom: 1rem;
+                    padding-top: 2rem;
                 }
 
             #restaurant .dish-card .row i {
