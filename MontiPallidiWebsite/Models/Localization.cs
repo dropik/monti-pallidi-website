@@ -1,10 +1,25 @@
-﻿using System.Collections.Generic;
+﻿using hbehr.recaptcha;
+using System.Collections.Generic;
 
 namespace MontiPallidiWebsite.Models
 {
     public class Localization
     {
         public string Locale { get; set; } = "";
+        public ReCaptchaLanguage ReCaptchaLanguage
+        {
+            get
+            {
+                switch (Locale)
+                {
+                    case "it": return ReCaptchaLanguage.Italian;
+                    case "en": return ReCaptchaLanguage.EnglishUk;
+                    case "de": return ReCaptchaLanguage.German;
+                    case "ru": return ReCaptchaLanguage.Russian;
+                    default: return ReCaptchaLanguage.Italian;
+                }
+            }
+        }
         public Head Head { get; set; } = new Head();
         public Header Header { get; set; } = new Header();
         public MainSection MainSection { get; set; } = new MainSection();

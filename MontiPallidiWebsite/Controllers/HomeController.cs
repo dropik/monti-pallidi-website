@@ -1,6 +1,5 @@
 ﻿using MontiPallidiWebsite.Models;
 using Newtonsoft.Json;
-using System.Configuration;
 using System.Globalization;
 using System.Linq;
 using System.Web.Mvc;
@@ -12,7 +11,6 @@ namespace MontiPallidiWebsite.Controllers
         private const string LOCALE_PATH = "~/l10n/{0}.json";
         private const string DEFAULT_LOCALE = "it";
         private const string LOCALE_COOKIE = "locale";
-        private const string SITE_KEY_CONFIG = "recaptcha_site_key";
 
         public ActionResult Index(string locale)
         {
@@ -27,7 +25,6 @@ namespace MontiPallidiWebsite.Controllers
             }
 
             ViewBag.Localization = localization;
-            ViewBag.SiteKey = ConfigurationManager.AppSettings[SITE_KEY_CONFIG];
 
             return View();
         }

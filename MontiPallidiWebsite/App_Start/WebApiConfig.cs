@@ -1,4 +1,6 @@
-﻿using System.Web.Http;
+﻿using hbehr.recaptcha;
+using System.Configuration;
+using System.Web.Http;
 
 namespace MontiPallidiWebsite
 {
@@ -16,6 +18,10 @@ namespace MontiPallidiWebsite
                 routeTemplate: "api/{controller}/{id}",
                 defaults: new { id = RouteParameter.Optional }
             );
+
+            var siteKey = ConfigurationManager.AppSettings["recaptcha_site_key"];
+            var secretKey = ConfigurationManager.AppSettings["recaptcha_secret_key"];
+            ReCaptcha.Configure(siteKey, secretKey);
         }
     }
 }

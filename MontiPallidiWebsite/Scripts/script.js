@@ -874,8 +874,8 @@ function initFormComponents() {
                     if (response.ok) {
                         console.log("Email sent!");
                     } else {
-                        const text = await response.json();
-                        console.error(`Error occured while sending email: ${text}`);
+                        const json = await response.json();
+                        console.error(`Error occured while sending email: ${JSON.stringify(json)}`);
                     }
                 } catch (exception) {
                     console.error(`Error occured while sending email: ${exception}`);

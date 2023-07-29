@@ -670,7 +670,7 @@
                         <input id="name" type="text" placeholder="@localization.ContactUs.Name" />
                         <input id="email" type="email" placeholder="@localization.ContactUs.Email" />
                         <textarea id="body" rows="5" placeholder="@localization.ContactUs.Request"></textarea>
-                        <div class="g-recaptcha" data-sitekey="@ViewBag.SiteKey"></div>
+                        @hbehr.recaptcha.ReCaptcha.GetCaptcha(localization.ReCaptchaLanguage)
                         <div id="sendEmail" class="button button-filled">
                             <div class="state-layer">
                                 <i class="fa-regular fa-paper-plane"></i>
