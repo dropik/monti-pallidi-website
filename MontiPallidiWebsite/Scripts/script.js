@@ -94,12 +94,14 @@ const formState = {
     email: "",
     body: "",
     recaptchaToken: "",
+    status: "compiling",
     listeners: [],
-    update: (name, email, body, recaptchaToken) => {
+    update: (name, email, body, recaptchaToken, status) => {
         formState.name = name;
         formState.email = email;
         formState.body = body;
         formState.recaptchaToken = recaptchaToken;
+        formState.status = status;
         formState.listeners.forEach(listener => listener());
     },
 };
@@ -871,7 +873,13 @@ function renderRoomCardGroup(contents) {
 }
 
 function initFormComponents() {
-    const sendEmailButton = document.querySelector("#sendEmail");
+    const form = document.querySelector("#contactUs .form");
+    if (!form) {
+        return;
+    }
+    formState.listeners.push(() => renderForm(form));
+
+    const sendEmailButton = form.querySelector("#sendEmail");
     if (sendEmailButton) {
         sendEmailButton.addEventListener("click", () => {
             if (sendEmailButton.classList.contains("disabled")) {
@@ -879,30 +887,41 @@ function initFormComponents() {
             }
             
             sendEmail();
+            formState.update(formState.name, formState.email, formState.body, formState.recaptchaToken, "sending");
         });
         formState.listeners.push(() => renderSendEmailButton(sendEmailButton));
         renderSendEmailButton(sendEmailButton);
     }
 
-    const nameField = document.querySelector("#name");
+    const nameField = form.querySelector("#name");
     if (nameField) {
         nameField.addEventListener("input", (event) => {
-            formState.update(event.target.value, formState.email, formState.body, formState.recaptchaToken);
+            formState.update(event.target.value, formState.email, formState.body, formState.recaptchaToken, "compiling");
         });
     }
 
-    const emailField = document.querySelector("#email");
+    const emailField = form.querySelector("#email");
     if (emailField) {
         emailField.addEventListener("input", (event) => {
-            formState.update(formState.name, event.target.value, formState.body, formState.recaptchaToken);
+            formState.update(formState.name, event.target.value, formState.body, formState.recaptchaToken, "compiling");
         });
     }
 
-    const bodyField = document.querySelector("#body");
+    const bodyField = form.querySelector("#body");
     if (bodyField) {
         bodyField.addEventListener("input", (event) => {
-            formState.update(formState.name, formState.email, event.target.value, formState.recaptchaToken);
+            formState.update(formState.name, formState.email, event.target.value, formState.recaptchaToken, "compiling");
         });
+    }
+
+    const loader = form.querySelector(".loader");
+    if (loader) {
+        formState.listeners.push(() => renderLoader(loader));
+    }
+
+    const sentSuccessfullyMessage = document.querySelector("#contactUs .send-success-message");
+    if (sentSuccessfullyMessage) {
+        formState.listeners.push(() => renderSendSuccessfullyMessage(sentSuccessfullyMessage));
     }
 }
 
@@ -924,6 +943,7 @@ async function sendEmail() {
         });
         if (response.ok) {
             console.log("Email sent!");
+            formState.update(formState.name, formState.email, formState.body, formState.recaptchaToken, "sent");
         } else {
             const json = await response.json();
             console.error(`Error occured while sending email: ${JSON.stringify(json)}`);
@@ -933,7 +953,17 @@ async function sendEmail() {
     }
 }
 
+function renderForm(form) {
+    if (formState.status === "sent") {
+        form.classList.add("hidden");
+    } else {
+        form.classList.remove("hidden");
+    }
+}
+
 function renderSendEmailButton(sendEmailButton) {
+    sendEmailButton.classList.remove("hidden");
+
     if (!formState.name || formState.name === "") {
         sendEmailButton.classList.add("disabled");
         return;
@@ -950,19 +980,44 @@ function renderSendEmailButton(sendEmailButton) {
         sendEmailButton.classList.add("disabled");
         return;
     }
+    if (formState.status === "sent") {
+        sendEmailButton.classList.add("disabled");
+        return;
+    }
+
     sendEmailButton.classList.remove("disabled");
+
+    if (formState.status === "sending") {
+        sendEmailButton.classList.add("hidden");
+    }
+}
+
+function renderLoader(loader) {
+    if (formState.status === "sending") {
+        loader.classList.remove("hidden");
+    } else {
+        loader.classList.add("hidden");
+    }
+}
+
+function renderSendSuccessfullyMessage(message) {
+    if (formState.status === "sent") {
+        message.classList.remove("hidden");
+    } else {
+        message.classList.add("hidden");
+    }
 }
 
 function onReCaptcha(response) {
-    formState.update(formState.name, formState.email, formState.body, response);
+    formState.update(formState.name, formState.email, formState.body, response, "compiling");
 }
 
 function onReCaptchaExpired() {
-    formState.update(formState.name, formState.email, formState.body, "");
+    formState.update(formState.name, formState.email, formState.body, "", formState.status);
 }
 
 function onReCaptchaError() {
-    formState.update(formState.name, formState.email, formState.body, "");
+    formState.update(formState.name, formState.email, formState.body, "", "compiling");
 }
 
 function getTextWidth(text, font) {

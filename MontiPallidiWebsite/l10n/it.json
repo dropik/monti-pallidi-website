@@ -233,7 +233,8 @@
     "name": "Nome",
     "email": "Email",
     "request": "Buongiorno! Volevo prenotare una stanza...",
-    "send": "Invia"
+    "send": "Invia",
+    "sentSuccessfully": "La tua richiesta è stata mandata correttamente!"
   },
   "footer": {
     "title": "Ti aspettiamo da noi",

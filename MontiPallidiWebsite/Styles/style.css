@@ -49,6 +49,7 @@ html {
     --darkOnSecondaryContainerFocus: rgba(255, 218, 212, 0.12);
     --darkInverseSurface: #fbeeeb;
     --darkOutline: 1px solid #a08c89;
+    --success: #1B6D00;
     --overlay: #414141;
     --warmOnSurface: #201a19;
     --warmSecondaryContainer: #ffdad4;
@@ -644,12 +645,12 @@ i {
     color: var(--onPrimary);
 }
 
-.button-filled.disabled {
-    cursor: default;
-    background-color: var(--onSurfaceFocus) !important;
-    color: var(--onSurfaceDisabled) !important;
-    box-shadow: none !important;
-}
+    .button-filled.disabled {
+        cursor: default;
+        background-color: var(--onSurfaceFocus) !important;
+        color: var(--onSurfaceDisabled) !important;
+        box-shadow: none !important;
+    }
 
 .button-filled-dark {
     background-color: var(--darkPrimary);
@@ -1915,6 +1916,10 @@ header.show-actions .button-outlined-dark:active .state-layer {
         gap: 0.5rem;
     }
 
+        #contactUs .form.hidden {
+            display: none;
+        }
+
     #contactUs h3 {
         font-size: 1.75rem;
         font-weight: normal;
@@ -1929,6 +1934,98 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     #contactUs textarea {
         height: 100%;
+    }
+
+    #contactUs .button.hidden {
+        display: none;
+    }
+
+    #contactUs .loader {
+        position: relative;
+        width: 3rem;
+    }
+
+        #contactUs .loader:before {
+            content: '';
+            display: block;
+            padding-top: 100%;
+        }
+
+        #contactUs .loader.hidden {
+            display: none;
+        }
+
+    #contactUs .circular {
+        animation: rotate 2s linear infinite;
+        height: 100%;
+        transform-origin: center center;
+        width: 100%;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: auto;
+    }
+
+    #contactUs .path {
+        stroke-dasharray: 1, 200;
+        stroke-dashoffset: 0;
+        animation: dash 1.5s ease-in-out infinite, color 6s ease-in-out infinite;
+        stroke-linecap: round;
+    }
+
+@keyframes rotate {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes dash {
+    0% {
+        stroke-dasharray: 1, 200;
+        stroke-dashoffset: 0;
+    }
+
+    50% {
+        stroke-dasharray: 89, 200;
+        stroke-dashoffset: -35px;
+    }
+
+    100% {
+        stroke-dasharray: 89, 200;
+        stroke-dashoffset: -124px;
+    }
+}
+
+@keyframes color {
+    100%, 0% {
+        stroke: var(--primary);
+    }
+}
+
+#contactUs .send-success-message {
+    max-width: 30rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+    #contactUs .send-success-message.hidden {
+        display: none;
+    }
+
+    #contactUs .send-success-message h3 {
+        color: var(--onSurfaceVariant);
+        text-align: center;
+        margin-top: 1rem;
+    }
+
+    #contactUs .send-success-message i {
+        font-size: 1.75rem;
+        line-height: 2.25rem;
+        color: var(--success);
     }
 
 #contacts {

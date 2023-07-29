@@ -233,7 +233,8 @@
     "name": "Name",
     "email": "Email",
     "request": "Good morning! I would like to book a room...",
-    "send": "Send"
+    "send": "Send",
+    "sentSuccessfully": "Your request has been sent successfully!"
   },
   "footer": {
     "title": "Whe are waiting for you",

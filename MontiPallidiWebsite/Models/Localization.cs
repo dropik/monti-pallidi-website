@@ -140,6 +140,7 @@ namespace MontiPallidiWebsite.Models
         public string Email { get; set; } = "";
         public string Request { get; set; } = "";
         public string Send { get; set; } = "";
+        public string SentSuccessfully { get; set; } = "";
     }
 
     public class Footer
