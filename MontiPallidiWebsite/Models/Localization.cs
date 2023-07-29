@@ -37,6 +37,7 @@ namespace MontiPallidiWebsite.Models
         public List<SeasonActivitiesGroup> SeasonActivities { get; set; } = new List<SeasonActivitiesGroup>();
         public ContactUs ContactUs { get; set; } = new ContactUs();
         public Footer Footer { get; set; } = new Footer();
+        public string Dismiss { get; set; } = "";
     }
 
     public class Head

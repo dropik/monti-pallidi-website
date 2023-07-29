@@ -106,6 +106,17 @@ const formState = {
     },
 };
 
+const errorState = {
+    message: "",
+    show: false,
+    listeners: [],
+    update: (message, show) => {
+        errorState.message = message;
+        errorState.show = show;
+        errorState.listeners.forEach(listener => listener());
+    },
+};
+
 function init() {
     initHeaderActions();
     initSliderControls();
@@ -115,6 +126,7 @@ function init() {
     initCards();
     initRoomCards();
     initFormComponents();
+    initSnackbar();
 }
 
 function initHeaderActions() {
@@ -885,7 +897,7 @@ function initFormComponents() {
             if (sendEmailButton.classList.contains("disabled")) {
                 return;
             }
-            
+
             sendEmail();
             formState.update(formState.name, formState.email, formState.body, formState.recaptchaToken, "sending");
         });
@@ -947,10 +959,16 @@ async function sendEmail() {
             formState.update(formState.name, formState.email, formState.body, formState.recaptchaToken, "sent");
         } else {
             const json = await response.json();
-            console.error(`Error occured while sending email: ${JSON.stringify(json)}`);
+            const errorMessage = `Error occured while sending email: ${JSON.stringify(json)}`;
+            console.error(errorMessage);
+            formState.update(formState.name, formState.email, formState.body, formState.recaptchaToken, "compiling");
+            errorState.update(errorMessage, true);
         }
     } catch (exception) {
-        console.error(`Error occured while sending email: ${exception}`);
+        const errorMessage = `Error occured while sending email: ${JSON.stringify(exception)}`;
+        console.error(errorMessage);
+        formState.update(formState.name, formState.email, formState.body, formState.recaptchaToken, "compiling");
+        errorState.update(errorMessage, true);
     }
 }
 
@@ -1021,6 +1039,42 @@ function onReCaptchaExpired() {
 
 function onReCaptchaError() {
     formState.update(formState.name, formState.email, formState.body, "", "compiling");
+}
+
+function initSnackbar() {
+    const snackbar = document.querySelector(".snackbar");
+    if (!snackbar) {
+        return;
+    }
+
+    const snackbarMessage = snackbar.querySelector(".message");
+    if (snackbarMessage) {
+        errorState.listeners.push(() => renderSnackbar(snackbar, snackbarMessage));
+    }
+
+    const dismissButton = snackbar.querySelector(".button");
+    if (dismissButton) {
+        dismissButton.addEventListener("click", () => {
+            errorState.update(errorState.message, false);
+        });
+    }
+}
+
+function renderSnackbar(snackbar, messageEl) {
+    if (errorState.show) {
+        if (!snackbar.classList.contains("show")) {
+            messageEl.innerHTML = errorState.message;
+            snackbar.classList.add("show");
+        } else {
+            snackbar.classList.remove("show");
+            setTimeout(() => {
+                messageEl.innerHTML = errorState.message;
+                snackbar.classList.add("show");
+            }, 300);
+        }
+    } else {
+        snackbar.classList.remove("show");
+    }
 }
 
 function getTextWidth(text, font) {

@@ -26,6 +26,10 @@ html {
     --surfaceVariant: #f5ddd9;
     --onSurfaceVariant: #534340;
     --inverseSurface: #362f2d;
+    --inverseOnSurface: #FBEEEB;
+    --inversePrimary: #FFB4A6;
+    --inversePrimaryHover: rgba(255, 180, 166, 0.08);
+    --inversePrimaryFocus: rgba(255, 180, 166, 0.12);
     --primaryHover: rgba(156, 66, 51, 0.08);
     --primaryFocus: rgba(156, 66, 51, 0.12);
     --onPrimaryHover: rgba(255, 255, 255, 0.08);
@@ -80,6 +84,10 @@ html {
         --surfaceVariant: #E1E2EC;
         --onSurfaceVariant: #44474F;
         --inverseSurface: #303033;
+        --inverseOnSurface: #F2F0F4;
+        --inversePrimary: #ADC6FF;
+        --inversePrimaryHover: rgba(173, 198, 255, 0.08);
+        --inversePrimaryFocus: rgba(173, 198, 255, 0.12);
         --primaryHover: rgba(43, 92, 173, 0.08);
         --primaryFocus: rgba(43, 92, 173, 0.12);
         --onPrimaryHover: rgba(255, 255, 255, 0.08);
@@ -804,6 +812,55 @@ i {
     #dialogBackdrop.light {
         background-color: rgba(0, 0, 0, 0.15);
     }
+
+.snackbar {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    background-color: var(--inverseSurface);
+    color: var(--inverseOnSurface);
+    border-radius: 4px;
+    height: 3rem;
+    align-items: center;
+    padding-right: 0.5rem;
+    padding-left: 1rem;
+    width: 27rem;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    font-weight: normal;
+    line-height: 1.25rem;
+    letter-spacing: 0.25px;
+    box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.30), 0px 4px 8px 3px rgba(0, 0, 0, 0.15);
+    transition: opacity 0.2s var(--emphasizedAccelerate), transform 0.2s var(--emphasizedAccelerate);
+    transform-origin: bottom;
+    opacity: 0;
+    transform: scaleY(0);
+    z-index: 9999;
+}
+
+.snackbar.show {
+    transition: opacity 0.3s var(--emphasizedDecelerate), transform 0.3s var(--emphasizedDecelerate);
+    transform: none;
+    opacity: 1;
+}
+
+    .snackbar .button-text {
+        color: var(--inversePrimary);
+    }
+
+        .snackbar .button-text .state-layer {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+
+        .snackbar .button-text:hover .state-layer {
+            background-color: var(--inversePrimaryHover);
+        }
+
+        .snackbar .button-text:focus-visible .state-layer,
+        .snackbar .button-text:active .state-layer {
+            background-color: var(--inversePrimaryFocus);
+        }
 
 input,
 textarea {
