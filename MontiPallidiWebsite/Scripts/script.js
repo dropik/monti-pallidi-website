@@ -921,7 +921,8 @@ function initFormComponents() {
 
     const sentSuccessfullyMessage = document.querySelector("#contactUs .send-success-message");
     if (sentSuccessfullyMessage) {
-        formState.listeners.push(() => renderSendSuccessfullyMessage(sentSuccessfullyMessage));
+        const formRect = form.getBoundingClientRect();
+        formState.listeners.push(() => renderSendSuccessfullyMessage(formRect.height, sentSuccessfullyMessage));
     }
 }
 
@@ -1000,11 +1001,13 @@ function renderLoader(loader) {
     }
 }
 
-function renderSendSuccessfullyMessage(message) {
+function renderSendSuccessfullyMessage(formHeight, message) {
     if (formState.status === "sent") {
         message.classList.remove("hidden");
+        message.style.setProperty("min-height", `${formHeight}px`);
     } else {
         message.classList.add("hidden");
+        message.style.removeProperty("min-height");
     }
 }
 
