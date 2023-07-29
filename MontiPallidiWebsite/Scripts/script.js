@@ -97,6 +97,7 @@ function init() {
     initLanguagesMenu();
     initCards();
     initRoomCards();
+    initFormComponents();
 }
 
 function initHeaderActions() {
@@ -852,6 +853,37 @@ function renderRoomCardGroup(contents) {
     contents.filter(content => content != maxSizeContent).forEach(content => {
         content.style.setProperty("min-height", `${maxHeight}px`);
     });
+}
+
+function initFormComponents() {
+    const sendEmailButton = document.querySelector("#sendEmail");
+    if (sendEmailButton) {
+        sendEmailButton.addEventListener("click", () => {
+            const recaptchaToken = grecaptcha.getResponse();
+            async function sendEmail() {
+                try {
+                    const response = await fetch("/api/email", {
+                        method: "POST",
+                        mode: "same-origin",
+                        cache: "no-cache",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({ recaptchaToken }),
+                    });
+                    if (response.ok) {
+                        console.log("Email sent!");
+                    } else {
+                        const text = await response.json();
+                        console.error(`Error occured while sending email: ${text}`);
+                    }
+                } catch (exception) {
+                    console.error(`Error occured while sending email: ${exception}`);
+                }
+            }
+            sendEmail();
+        });
+    }
 }
 
 function getTextWidth(text, font) {

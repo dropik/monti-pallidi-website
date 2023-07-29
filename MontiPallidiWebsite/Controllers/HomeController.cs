@@ -12,11 +12,10 @@ namespace MontiPallidiWebsite.Controllers
         private const string LOCALE_PATH = "~/l10n/{0}.json";
         private const string DEFAULT_LOCALE = "it";
         private const string LOCALE_COOKIE = "locale";
+        private const string SITE_KEY_CONFIG = "recaptcha_site_key";
 
         public ActionResult Index(string locale)
         {
-            var siteKey = ConfigurationManager.AppSettings["recaptcha_site_key"];
-
             locale = DeduceLocale(locale);
             HttpContext.Response.SetCookie(new System.Web.HttpCookie(LOCALE_COOKIE, locale));
 
@@ -27,8 +26,8 @@ namespace MontiPallidiWebsite.Controllers
                 localization = JsonConvert.DeserializeObject<Localization>(json);
             }
 
-            ViewBag.SiteKey = siteKey;
             ViewBag.Localization = localization;
+            ViewBag.SiteKey = ConfigurationManager.AppSettings[SITE_KEY_CONFIG];
 
             return View();
         }

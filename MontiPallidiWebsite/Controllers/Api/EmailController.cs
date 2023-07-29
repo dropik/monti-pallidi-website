@@ -1,4 +1,5 @@
-﻿using Persits.Email;
+﻿using MontiPallidiWebsite.Models;
+using Persits.Email;
 using System;
 using System.Threading.Tasks;
 using System.Web.Http;
@@ -7,7 +8,8 @@ namespace MontiPallidiWebsite.Controllers.Api
 {
     public class EmailController : ApiController
     {
-        public async Task<IHttpActionResult> SendEmail()
+        [HttpPost]
+        public async Task<IHttpActionResult> SendEmail([FromBody] EmailDTO email)
         {
             try
             {
