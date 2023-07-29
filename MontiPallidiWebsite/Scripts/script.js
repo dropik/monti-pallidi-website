@@ -859,6 +859,10 @@ function initFormComponents() {
     const sendEmailButton = document.querySelector("#sendEmail");
     if (sendEmailButton) {
         sendEmailButton.addEventListener("click", () => {
+            if (sendEmailButton.classList.contains("disabled")) {
+                return;
+            }
+
             const recaptchaToken = grecaptcha.getResponse();
             async function sendEmail() {
                 try {
@@ -883,6 +887,29 @@ function initFormComponents() {
             }
             sendEmail();
         });
+    }
+}
+
+function onReCaptcha(response) {
+    if (response && response !== "") {
+        const sendEmailButton = document.querySelector("#sendEmail");
+        if (sendEmailButton) {
+            sendEmailButton.classList.remove("disabled");
+        }
+    }
+}
+
+function onReCaptchaExpired() {
+    const sendEmailButton = document.querySelector("#sendEmail");
+    if (sendEmailButton) {
+        sendEmailButton.classList.add("disabled");
+    }
+}
+
+function onReCaptchaError() {
+    const sendEmailButton = document.querySelector("#sendEmail");
+    if (sendEmailButton) {
+        sendEmailButton.classList.add("disabled");
     }
 }
 

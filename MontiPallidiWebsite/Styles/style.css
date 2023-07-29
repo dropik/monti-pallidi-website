@@ -34,6 +34,7 @@ html {
     --onSecondaryContainerFocus: rgba(44, 21, 17, 0.12);
     --onSurfaceHover: rgba(32, 26, 25, 0.08);
     --onSurfaceFocus: rgba(32, 26, 25, 0.12);
+    --onSurfaceDisabled: rgba(32, 26, 25, 0.38);
     --outlineColor: #857370;
     --outline: 1px solid var(--outlineColor);
     --darkPrimary: #ffb4a6;
@@ -86,6 +87,7 @@ html {
         --onSecondaryContainerFocus: rgba(20, 27, 44, 0.12);
         --onSurfaceHover: rgba(27, 27, 31, 0.08);
         --onSurfaceFocus: rgba(27, 27, 31, 0.12);
+        --onSurfaceDisabled: rgba(27, 27, 31, 0.38);
         --outlineColor: #75777F;
         --darkPrimary: #ADC6FF;
         --darkOnPrimary: #002E69;
@@ -640,6 +642,13 @@ i {
 .button-filled {
     background-color: var(--primary);
     color: var(--onPrimary);
+}
+
+.button-filled.disabled {
+    cursor: default;
+    background-color: var(--onSurfaceFocus) !important;
+    color: var(--onSurfaceDisabled) !important;
+    box-shadow: none !important;
 }
 
 .button-filled-dark {
@@ -1911,6 +1920,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         font-weight: normal;
         line-height: 2.25rem;
         margin-bottom: 0.5rem;
+        margin-top: 0;
     }
 
     #contactUs input {

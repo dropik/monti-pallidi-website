@@ -670,8 +670,8 @@
                         <input id="name" type="text" placeholder="@localization.ContactUs.Name" />
                         <input id="email" type="email" placeholder="@localization.ContactUs.Email" />
                         <textarea id="body" rows="5" placeholder="@localization.ContactUs.Request"></textarea>
-                        @hbehr.recaptcha.ReCaptcha.GetCaptcha(localization.ReCaptchaLanguage)
-                        <div id="sendEmail" class="button button-filled">
+                        @hbehr.recaptcha.ReCaptcha.GetCaptcha(localization.ReCaptchaLanguage, "onReCaptcha", "onReCaptchaExpired", "onReCaptchaError")
+                        <div id="sendEmail" class="button button-filled disabled">
                             <div class="state-layer">
                                 <i class="fa-regular fa-paper-plane"></i>
                                 <span>@localization.ContactUs.Send</span>
