@@ -89,6 +89,21 @@ const dialogState = {
     },
 };
 
+const formState = {
+    name: "",
+    email: "",
+    body: "",
+    recaptchaToken: "",
+    listeners: [],
+    update: (name, email, body, recaptchaToken) => {
+        formState.name = name;
+        formState.email = email;
+        formState.body = body;
+        formState.recaptchaToken = recaptchaToken;
+        formState.listeners.forEach(listener => listener());
+    },
+};
+
 function init() {
     initHeaderActions();
     initSliderControls();
@@ -862,55 +877,92 @@ function initFormComponents() {
             if (sendEmailButton.classList.contains("disabled")) {
                 return;
             }
-
-            const recaptchaToken = grecaptcha.getResponse();
-            async function sendEmail() {
-                try {
-                    const response = await fetch("/api/email", {
-                        method: "POST",
-                        mode: "same-origin",
-                        cache: "no-cache",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify({ recaptchaToken }),
-                    });
-                    if (response.ok) {
-                        console.log("Email sent!");
-                    } else {
-                        const json = await response.json();
-                        console.error(`Error occured while sending email: ${JSON.stringify(json)}`);
-                    }
-                } catch (exception) {
-                    console.error(`Error occured while sending email: ${exception}`);
-                }
-            }
+            
             sendEmail();
+        });
+        formState.listeners.push(() => renderSendEmailButton(sendEmailButton));
+        renderSendEmailButton(sendEmailButton);
+    }
+
+    const nameField = document.querySelector("#name");
+    if (nameField) {
+        nameField.addEventListener("input", (event) => {
+            formState.update(event.target.value, formState.email, formState.body, formState.recaptchaToken);
+        });
+    }
+
+    const emailField = document.querySelector("#email");
+    if (emailField) {
+        emailField.addEventListener("input", (event) => {
+            formState.update(formState.name, event.target.value, formState.body, formState.recaptchaToken);
+        });
+    }
+
+    const bodyField = document.querySelector("#body");
+    if (bodyField) {
+        bodyField.addEventListener("input", (event) => {
+            formState.update(formState.name, formState.email, event.target.value, formState.recaptchaToken);
         });
     }
 }
 
-function onReCaptcha(response) {
-    if (response && response !== "") {
-        const sendEmailButton = document.querySelector("#sendEmail");
-        if (sendEmailButton) {
-            sendEmailButton.classList.remove("disabled");
+async function sendEmail() {
+    try {
+        const response = await fetch("/api/email", {
+            method: "POST",
+            mode: "same-origin",
+            cache: "no-cache",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                name: formState.name,
+                email: formState.email,
+                body: formState.body,
+                recaptchaToken: formState.recaptchaToken,
+            }),
+        });
+        if (response.ok) {
+            console.log("Email sent!");
+        } else {
+            const json = await response.json();
+            console.error(`Error occured while sending email: ${JSON.stringify(json)}`);
         }
+    } catch (exception) {
+        console.error(`Error occured while sending email: ${exception}`);
     }
+}
+
+function renderSendEmailButton(sendEmailButton) {
+    if (!formState.name || formState.name === "") {
+        sendEmailButton.classList.add("disabled");
+        return;
+    }
+    if (!formState.email || formState.email === "") {
+        sendEmailButton.classList.add("disabled");
+        return;
+    }
+    if (!formState.body || formState.body === "") {
+        sendEmailButton.classList.add("disabled");
+        return;
+    }
+    if (!formState.recaptchaToken || formState.recaptchaToken === "") {
+        sendEmailButton.classList.add("disabled");
+        return;
+    }
+    sendEmailButton.classList.remove("disabled");
+}
+
+function onReCaptcha(response) {
+    formState.update(formState.name, formState.email, formState.body, response);
 }
 
 function onReCaptchaExpired() {
-    const sendEmailButton = document.querySelector("#sendEmail");
-    if (sendEmailButton) {
-        sendEmailButton.classList.add("disabled");
-    }
+    formState.update(formState.name, formState.email, formState.body, "");
 }
 
 function onReCaptchaError() {
-    const sendEmailButton = document.querySelector("#sendEmail");
-    if (sendEmailButton) {
-        sendEmailButton.classList.add("disabled");
-    }
+    formState.update(formState.name, formState.email, formState.body, "");
 }
 
 function getTextWidth(text, font) {
