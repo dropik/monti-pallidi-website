@@ -1,0 +1,763 @@
+﻿@using MontiPallidiWebsite.Models
+@{
+    var localization = (Localization)ViewBag.Localization;
+    var bookingUrl = "https://secure.iperbooking.net/be/" + localization.Locale + "/rifugio-monti-pallidi/";
+}
+
+@functions {
+    public string GetLocaleImage(string locale)
+    {
+        switch (locale)
+        {
+            case "it":
+                return "italy.png";
+            case "de":
+                return "germany.png";
+            case "en":
+                return "uk.png";
+            case "ru":
+                return "russia.png";
+            default:
+                return "italy.png";
+        }
+    }
+
+    public string GetLocaleImageAlt(string locale)
+    {
+        switch (locale)
+        {
+            case "it":
+                return "italiano";
+            case "de":
+                return "Deutsch";
+            case "en":
+                return "english";
+            case "ru":
+                return "русский";
+            default:
+                return "italiano";
+        }
+    }
+
+    public string GetLocaleName(string locale)
+    {
+        switch (locale)
+        {
+            case "it":
+                return "Italiano";
+            case "de":
+                return "Deutsch";
+            case "en":
+                return "English";
+            case "ru":
+                return "Русский";
+            default:
+                return "Italiano";
+        }
+    }
+
+    public string GetLocalizationButtonClass(Localization localization, string locale)
+    {
+        if (localization.Locale == locale)
+        {
+            return "button active";
+        }
+        else
+        {
+            return "button";
+        }
+    }
+}
+<header>
+    <a title="Monti Pallidi" class="logo-container @localization.Locale" href="/"></a>
+    <div class="actions">
+        <div class="backdrop"></div>
+        <div class="navigation-selection hidden"></div>
+        <div class="button button-text-dark no-icon" data-target="rooms">
+            <div class="state-layer">
+                <span>@localization.Header.Rooms</span>
+            </div>
+        </div>
+        <div class="button button-text-dark no-icon" data-target="rifugio">
+            <div class="state-layer">
+                <span>@localization.Header.Rifugio</span>
+            </div>
+        </div>
+        <div class="button button-text-dark no-icon" data-target="activities">
+            <div class="state-layer">
+                <span>@localization.Header.Activities</span>
+            </div>
+        </div>
+        <div class="primary-actions">
+            <div>
+                <div id="languagesMenuButton"
+                     class="button button-tonal-dark with-leading-icon">
+                    <div class="state-layer">
+                        <img src="/images/@GetLocaleImage(localization.Locale)"
+                             alt="@GetLocaleImageAlt(localization.Locale)"
+                             width="20"
+                             height="20" />
+                        <span>@GetLocaleName(localization.Locale)</span>
+                        <i class="fa-solid fa-caret-down leading-icon"></i>
+                    </div>
+                </div>
+                <div class="languages-menu">
+                    <ul>
+                        <li>
+                            <a href="/?locale=it" class="@GetLocalizationButtonClass(localization, "it")">
+                                <div class="state-layer">
+                                    <img src="/images/italy.png"
+                                         alt="italiano"
+                                         width="20"
+                                         height="20" />
+                                    <span>Italiano</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/?locale=de" class="@GetLocalizationButtonClass(localization, "de")">
+                                <div class="state-layer">
+                                    <img src="/images/germany.png"
+                                         alt="Deutsch"
+                                         width="20"
+                                         height="20" />
+                                    <span>Deutsch</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/?locale=en" class="@GetLocalizationButtonClass(localization, "en")">
+                                <div class="state-layer">
+                                    <img src="/images/uk.png"
+                                         alt="english"
+                                         width="20"
+                                         height="20" />
+                                    <span>English</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/?locale=ru" class="@GetLocalizationButtonClass(localization, "ru")">
+                                <div class="state-layer">
+                                    <img src="/images/russia.png"
+                                         alt="русский"
+                                         width="20"
+                                         height="20" />
+                                    <span>Русский</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <a class="button button-filled-dark"
+               href="@bookingUrl"
+               target="_blank"
+               rel="noopener noreferrer">
+                <div class="state-layer">
+                    <i class="fa-regular fa-bookmark"></i>
+                    <span>@localization.Header.BookNow</span>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div id="showAppBar" class="button button-text-dark icon-button">
+        <div class="state-layer">
+            <i class="toggle-button-icon fa-solid fa-bars"></i>
+        </div>
+    </div>
+</header>
+<main>
+    <section id="main">
+        <div class="background-container">
+            <div class="overlay"></div>
+        </div>
+        <div class="headline-container">
+            <div class="free-space-half"></div>
+            <div class="headline-vertical-align">
+                <div class="headline-horizontal-align appearable">
+                    <h1>
+                        @localization.MainSection.Title
+                        <img src="/images/mountain.png"
+                             alt="montagna"
+                             width="57"
+                             height="57" />
+                    </h1>
+                </div>
+            </div>
+        </div>
+        <div class="secondary-container">
+            <div class="center-container">
+                <h2>
+                    @localization.MainSection.Description
+                </h2>
+            </div>
+            <div class="center-container button-container">
+                <a class="button button-filled-dark"
+                   href="@bookingUrl"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <div class="state-layer">
+                        <i class="fa-regular fa-bookmark"></i>
+                        <span>@localization.Header.BookNow</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section id="rooms">
+        <div class="section-container">
+            <h2>@localization.RoomsSection.Title</h2>
+            <div class="row heading-row">
+                <img src="/images/elf.png" alt="nano" class="elf-image" />
+                <div class="text-container appearable">
+                    <h3>@localization.RoomsSection.Headline</h3>
+                    <p>@localization.RoomsSection.Description</p>
+                </div>
+                <div class="free-space"></div>
+            </div>
+            <div class="rooms-container">
+                <div class="row">
+                    <div id="doubleRoom" class="card fully-expandable room-card col-span-2">
+                        <div class="image-container slider slide-0">
+                            <span>@localization.RoomsSection.BestSeller</span>
+                            <div class="controls">
+                                <div class="slider-control active" data-slide="0">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="1">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="2">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="3">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="4">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="5">
+                                    <div class="state-layer"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="room-description-heading">
+                            <h4>@localization.DoubleRoom.Name</h4>
+                            <span>@localization.DoubleRoom.Occupancy</span>
+                        </div>
+                        <div class="row">
+                            <div class="content">
+                                <p>@localization.DoubleRoom.Description</p>
+                                <div class="more-container">
+                                    <div class="services">
+                                        <h5>@localization.RoomsSection.Services</h5>
+                                        <p>@(string.Join(" | ", localization.DoubleRoom.Services))</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a class="button button-filled icon-button"
+                               href="@bookingUrl"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <div class="state-layer">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                    <span>@localization.Header.BookNow</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="button button-text-dark icon-button go-back">
+                            <div class="state-layer">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="economyRoom" class="card fully-expandable room-card col-span-1">
+                        <div class="image-container slider slide-0">
+                            <div class="controls">
+                                <div class="slider-control active" data-slide="0">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="1">
+                                    <div class="state-layer"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="room-description-heading">
+                            <h4>@localization.EconomyRoom.Name</h4>
+                            <span>@localization.EconomyRoom.Occupancy</span>
+                        </div>
+                        <div class="row">
+                            <div class="content">
+                                <p>@localization.EconomyRoom.Description</p>
+                                <div class="more-container">
+                                    <div class="services">
+                                        <h5>@localization.RoomsSection.Services</h5>
+                                        <p>@(string.Join(" | ", localization.EconomyRoom.Services))</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a class="button button-filled icon-button"
+                               href="@bookingUrl"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <div class="state-layer">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                    <span>@localization.Header.BookNow</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="button button-text-dark icon-button go-back">
+                            <div class="state-layer">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div id="tripleRoom" class="card fully-expandable room-card col-span-1">
+                        <div class="image-container slider slide-0">
+                            <div class="controls">
+                                <div class="slider-control active" data-slide="0">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="1">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="2">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="3">
+                                    <div class="state-layer"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="room-description-heading">
+                            <h4>@localization.TripleRoom.Name</h4>
+                            <span>@localization.TripleRoom.Occupancy</span>
+                        </div>
+                        <div class="row">
+                            <div class="content">
+                                <p>@localization.TripleRoom.Description</p>
+                                <div class="more-container">
+                                    <div class="services">
+                                        <h5>@localization.RoomsSection.Services</h5>
+                                        <p>@(string.Join(" | ", localization.TripleRoom.Services))</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a class="button button-filled icon-button"
+                               href="@bookingUrl"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <div class="state-layer">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                    <span>@localization.Header.BookNow</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="button button-text-dark icon-button go-back">
+                            <div class="state-layer">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="alpineRoom" class="card fully-expandable room-card col-span-1">
+                        <div class="image-container slider slide-0">
+                            <div class="controls">
+                                <div class="slider-control active" data-slide="0">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="1">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="2">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="3">
+                                    <div class="state-layer"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="room-description-heading">
+                            <h4>@localization.AlpineRoom.Name</h4>
+                            <span>@localization.AlpineRoom.Occupancy</span>
+                        </div>
+                        <div class="row">
+                            <div class="content">
+                                <p>@localization.AlpineRoom.Description</p>
+                                <div class="more-container">
+                                    <div class="services">
+                                        <h5>@localization.RoomsSection.Services</h5>
+                                        <p>@(string.Join(" | ", localization.AlpineRoom.Services))</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a class="button button-filled icon-button"
+                               href="@bookingUrl"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <div class="state-layer">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                    <span>@localization.Header.BookNow</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="button button-text-dark icon-button go-back">
+                            <div class="state-layer">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="apartment" class="card fully-expandable room-card col-span-1">
+                        <div class="image-container slider slide-0">
+                            <div class="controls">
+                                <div class="slider-control active" data-slide="0">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="1">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="2">
+                                    <div class="state-layer"></div>
+                                </div>
+                                <div class="slider-control" data-slide="3">
+                                    <div class="state-layer"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="room-description-heading">
+                            <h4>@localization.Apartment.Name</h4>
+                            <span>@localization.Apartment.Occupancy</span>
+                        </div>
+                        <div class="row">
+                            <div class="content">
+                                <p>@localization.Apartment.Description</p>
+                                <div class="more-container">
+                                    <div class="services">
+                                        <h5>@localization.RoomsSection.Services</h5>
+                                        <p>@(string.Join(" | ", localization.Apartment.Services))</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a class="button button-filled icon-button"
+                               href="@bookingUrl"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <div class="state-layer">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                    <span>@localization.Header.BookNow</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="button button-text-dark icon-button go-back">
+                            <div class="state-layer">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="rifugio">
+        <div class="background-container slider">
+            <div class="background-container slide active" data-slide="0"></div>
+            <div class="background-container slide" data-slide="1"></div>
+            <div class="overlay"></div>
+            <div class="controls">
+                <div class="slider-control active" data-slide="0">
+                    <div class="state-layer"></div>
+                </div>
+                <div class="slider-control" data-slide="1">
+                    <div class="state-layer"></div>
+                </div>
+            </div>
+        </div>
+        <div class="section-container">
+            <div class="center-container">
+                <div class="text-container">
+                    <h2>@localization.Header.Rifugio</h2>
+                    <div class="appearable">
+                        <h3>@localization.NatureSection.Title</h3>
+                        <p>@localization.NatureSection.Description</p>
+                    </div>
+                </div>
+            </div>
+            <div class="free-space-half"></div>
+        </div>
+    </section>
+    <section id="restaurant">
+        <div class="section-container">
+            <h3>@localization.RestaurantSection.Title</h3>
+            <p class="description">@localization.RestaurantSection.Description</p>
+            <div class="dishes-container">
+                <h4>@localization.RestaurantSection.DishesTitle</h4>
+                <div class="row">
+                    @foreach (var dish in localization.Dishes)
+                    {
+                        <div id="@dish.Id" class="card locally-expandable dish-card">
+                            <div class="image-container"></div>
+                            <div class="row">
+                                <div class="content">
+                                    <h5>@dish.Name</h5>
+                                    <div class="more-container">
+                                        <p>@dish.Description</p>
+                                    </div>
+                                </div>
+                                <div class="button icon-button button-text go-back">
+                                    <div class="state-layer">
+                                        <i class="fa-solid fa-angle-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="shuttle">
+        <div class="section-container">
+            <div class="row">
+                <div class="image-container card not-expandable"></div>
+                <div class="appearable">
+                    <h3>@localization.ShuttleSection.Title</h3>
+                    <p>
+                        @localization.ShuttleSection.DescriptionPart1
+                        <b>Pian Frataces</b>
+                        @localization.ShuttleSection.DescriptionPart2
+                        <b>Pecol</b>@localization.ShuttleSection.DescriptionPart3
+                    </p>
+                    <ul>
+                        @foreach (var step in localization.ShuttleSection.Steps)
+                        {
+                            <li>@step</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="activities">
+        <div class="background-container">
+            <div class="overlay"></div>
+        </div>
+        <div class="section-container">
+            <div class="row">
+                <div class="col-span-1"></div>
+                <div class="col-span-1 content">
+                    <div class="center-container">
+                        <div class="appearable">
+                            <h2>@localization.ActivitiesSection.Title</h2>
+                            <p>@localization.ActivitiesSection.Description</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="seasons">
+        <div class="section-container">
+            <h2>@localization.ActivitiesSection.SubTitle</h2>
+            <div class="activity-tabs">
+                @for (var i = 0; i < localization.SeasonActivities.Count; i++)
+                {
+                    var season = localization.SeasonActivities[i];
+                    <div class="button button-outlined @season.Id
+                @if (i == 0)
+                {
+                    <text>tab-left</text>
+                }
+                else if (i == localization.SeasonActivities.Count - 1)
+                {
+                    <text>tab-right</text>
+                }
+                else
+                {
+                    <text>tab-middle</text>
+                }
+                @(i == 0 ? "active" : "")" data-tab="@i">
+                        <div class="state-layer">
+                            <i class="@season.IconName"></i>
+                            <span>@season.Name</span>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="row tab-container">
+                @for (var i = 0; i < localization.SeasonActivities.Count; i++)
+                {
+                    var season = localization.SeasonActivities[i];
+                    <div class="tab @season.Id @(i == 0 ? "active" : "")" data-tab="@i" data-cards="@season.Activities.Count">
+                        <div class="row main">
+                            <div class="col-span-1 cards-column">
+                                <div class="row activity-cards-container">
+                                    @for (var j = 0; j < season.Activities.Count; j++)
+                                    {
+                                        var activity = season.Activities[j];
+                                        <div id="@activity.Id" class="card not-expandable activity-card @(j == 0 ? "active" : "")" data-activity-card="@j">
+                                            <div class="image-container"></div>
+                                            <div class="description">
+                                                <div class="description-text">
+                                                    <h4>@activity.Name</h4>
+                                                    <p>@activity.Description</p>
+                                                </div>
+                                                <div class="row">
+                                                    <a class="button button-text"
+                                                       href="@activity.Url"
+                                                       target="_blank"
+                                                       rel="noopener noreferrer">
+                                                        <div class="state-layer">
+                                                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                                            <span>@localization.ActivitiesSection.DiscoverMore</span>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="row navigation-buttons mobile">
+                                    <div class="button icon-button button-outlined navigation-left">
+                                        <div class="state-layer">
+                                            <i class="fa-solid fa-angle-left"></i>
+                                        </div>
+                                    </div>
+                                    <div class="button icon-button button-outlined navigation-right">
+                                        <div class="state-layer">
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-span-1">
+                                <div class="text-container appearable">
+                                    <h3>@season.Name</h3>
+                                    <p>@season.Description</p>
+                                </div>
+                                <div class="row navigation-buttons">
+                                    <div class="button icon-button button-outlined navigation-left">
+                                        <div class="state-layer">
+                                            <i class="fa-solid fa-angle-left"></i>
+                                        </div>
+                                    </div>
+                                    <div class="button icon-button button-outlined navigation-right">
+                                        <div class="state-layer">
+                                            <i class="fa-solid fa-angle-right"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+    <section id="contactUs">
+        <div class="section-container">
+            <h2>@localization.ContactUs.Title</h2>
+            <p>@localization.ContactUs.Description</p>
+            <div class="row">
+                <div class="map-card">
+                    <iframe style="border:0"
+                            loading="lazy"
+                            allowfullscreen
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://www.google.com/maps/embed/v1/place?key=@ViewBag.MapsApiKey&q=Rifugio+Monti+Pallidi">
+                    </iframe>
+                </div>
+                <div class="row form-container">
+                    <div class="form">
+                        <h3>@localization.ContactUs.SubTitle</h3>
+                        <input id="name" type="text" placeholder="@localization.ContactUs.Name" />
+                        <input id="email" type="email" placeholder="@localization.ContactUs.Email" />
+                        <textarea id="body" rows="5" placeholder="@localization.ContactUs.Request"></textarea>
+                        @hbehr.recaptcha.ReCaptcha.GetCaptcha(localization.ReCaptchaLanguage, "onReCaptcha", "onReCaptchaExpired", "onReCaptchaError")
+                        <div id="sendEmail" class="button button-filled disabled">
+                            <div class="state-layer">
+                                <i class="fa-regular fa-paper-plane"></i>
+                                <span>@localization.ContactUs.Send</span>
+                            </div>
+                        </div>
+                        <div class="loader hidden">
+                            <svg class="circular" viewBox="25 25 50 50">
+                                <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="4" stroke-miterlimit="10" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="send-success-message hidden">
+                        <i class="fa-solid fa-check"></i>
+                        <h3>@localization.ContactUs.SentSuccessfully</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<footer>
+    <section id="contacts">
+        <h2>@localization.Footer.Title</h2>
+        <div class="bottom-container">
+            <div class="contacts-container">
+                <a class="button button-text" href="mailto:rifugio@montipallidi.it">
+                    <div class="state-layer">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>rifugio@montipallidi.it</span>
+                    </div>
+                </a>
+                <a class="button button-text" href="tel:+390462602288">
+                    <div class="state-layer">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+39 0462 602288</span>
+                    </div>
+                </a>
+            </div>
+            <div class="logo-container"></div>
+            <h4>@localization.Footer.Address</h4>
+        </div>
+    </section>
+    <section id="refs">
+        <div class="external">
+            <a id="fassa"
+               class="logo-container"
+               title="Val di Fassa"
+               href="https://www.fassa.com/"
+               target="_blank"
+               rel="noopener noreferrer"></a>
+            <a id="trentino"
+               class="logo-container"
+               title="Trentino"
+               href="https://www.visittrentino.info/"
+               target="_blank"
+               rel="noopener noreferrer"></a>
+            <a id="superski"
+               class="logo-container"
+               title="Dolomiti Superski"
+               href="https://www.dolomitisuperski.com/"
+               target="_blank"
+               rel="noopener noreferrer"></a>
+        </div>
+        <div class="social">
+            <a class="button button-text-dark icon-button"
+               title="facebook"
+               href="https://www.facebook.com/rifugiomontipallidi/"
+               target="_blank"
+               rel="noopener noreferrer">
+                <div class="state-layer">
+                    <i class="fa-brands fa-facebook"></i>
+                </div>
+            </a>
+        </div>
+    </section>
+</footer>
+<div id="dialogBackdrop" class="hidden"></div>
+<div class="row snackbar">
+    <span class="message"></span>
+    <div class="button button-text">
+        <div class="state-layer">
+            <span>@localization.Dismiss</span>
+        </div>
+    </div>
+</div>

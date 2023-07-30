@@ -1,3 +1,3 @@
-# monti_pallidi_website
+# Monti Pallidi Web Site
 
-A new Flutter project.
+Web Site for Rifugio Monti Pallidi.

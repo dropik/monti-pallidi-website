@@ -1,0 +1,248 @@
+{
+  "locale": "en",
+  "head": {
+    "title": "Chalet in the Alps (1850m)",
+    "description": "Hiking chalet in Val di Fassa. It offers an excellent starting point for hiking, skiing, or climbing. And it's a peaceful place for a family vacation."
+  },
+  "header": {
+    "rooms": "Rooms",
+    "rifugio": "Chalet",
+    "activities": "Activities",
+    "bookNow": "Book now"
+  },
+  "mainSection": {
+    "title": "Your shelter in the Alps",
+    "description": "Hiking chalet in Val di Fassa. It offers an excellent starting point for hiking, skiing, or climbing. And it's a peaceful place for a family vacation."
+  },
+  "roomsSection": {
+    "title": "Rooms",
+    "headline": "Take your time for a miracle",
+    "description": "The ideal magical place to spend a vacation in the Alps together with your entire family. The rustic and traditional Ladin atmosphere of the Chalet will make yourself feel at home throughout your stay. And do not miss the opportunity to taste our tipical dishes of Val di Fassa and Trentino.",
+    "goToRooms": "Show rooms",
+    "bestSeller": "Best selling",
+    "services": "Available services"
+  },
+  "doubleRoom": {
+    "name": "Double room",
+    "occupancy": "1 - 2 persons",
+    "description": "A bright room with mountain view and a balcony. Ideal for a couple.",
+    "services": [
+      "Balcony",
+      "Wi-Fi",
+      "TV",
+      "Shower",
+      "Hairdryer",
+      "No smoking"
+    ]
+  },
+  "economyRoom": {
+    "name": "Double economy",
+    "occupancy": "1 - 2 persons",
+    "description": "The variant of the double room without a balcony.",
+    "services": [
+      "Wi-Fi",
+      "TV",
+      "Shower",
+      "Hairdryer",
+      "No smoking"
+    ]
+  },
+  "tripleRoom": {
+    "name": "Triple room standard",
+    "occupancy": "2 - 3 persons",
+    "description": "A triple room with an additional bed and a view of the Sella Pass is perfect for a family.",
+    "services": [
+      "Balcony",
+      "Sofa Bed",
+      "Wi-Fi",
+      "TV",
+      "Bathtub",
+      "Hairdryer",
+      "Access for disabled people",
+      "No smoking"
+    ]
+  },
+  "alpineRoom": {
+    "name": "Triple room “Alpine”",
+    "occupancy": "2 - 3 persons",
+    "description": "A room with a single bed and a bunk bed that kids will love.",
+    "services": [
+      "Balcony",
+      "Bunk Bed",
+      "Wi-Fi",
+      "TV",
+      "Shower",
+      "Hairdryer",
+      "No smoking"
+    ]
+  },
+  "apartment": {
+    "name": "Quadruple room",
+    "occupancy": "3 - 4 persons",
+    "description": "Our largest room consisting of two interconnecting double rooms. Perfect for a larger family or group.",
+    "services": [
+      "Balcony",
+      "Wi-Fi",
+      "TV",
+      "Shower",
+      "Hairdryer",
+      "No smoking"
+    ]
+  },
+  "natureSection": {
+    "title": "Enjoy the nature in peace",
+    "description": "We at Monti Pallidi do know how important it is to find yourself alone amidst the beauty of this places to truly appreciate the mountains, forests, waterfalls and rivers. And we at Monti Pallidi, located at an altitude of 1850m, just outside the town of Canazei, we are in a perfect place to momentarily forget about the cities and enjoy nature as it is."
+  },
+  "restaurantSection": {
+    "title": "Restaurant",
+    "description": "In our restaurant, which specializes in Ladin cuisine, you will find delicious dishes typical of this region, as well as homemade desserts made with passion.",
+    "dishesTitle": "Some of our typical dishes"
+  },
+  "dishes": [
+    {
+      "id": "spatzle",
+      "name": "Tyrolean Spätzle",
+      "description": "Tyrolean Spätzle is a perfect comfort food to face the harsh Alpine temperatures. Its goodness and simplicity make it a dish loved by both young and old. It is a kind of fresh pasta, similar to tagliatelle or gnocchi, but with an irregular and rustic shape. In the Tyrolean version, Spätzle is enriched with speck (smoked ham), cream, and grana cheese."
+    },
+    {
+      "id": "polenta",
+      "name": "Polenta with Mushrooms",
+      "description": "Polenta with mushrooms is a traditional and tasty dish that has its roots in the peasant cuisine of the Italian Alpine regions. This dish is beloved throughout northern Italy, especially in mountainous and pre-Alpine areas where delicious mushrooms grow."
+    },
+    {
+      "id": "tagliere",
+      "name": "Local Cold Cuts Platter",
+      "description": "The cold cuts platter is a delightful and traditional Italian dish that offers a selection of various and tasty cured meats. In our Tyrolean version of this dish, we add speck (smoked ham), cooked ham, salami, and various local cheeses from the area."
+    },
+    {
+      "id": "kaiser",
+      "name": "Kaiserschmarren",
+      "description": "Kaiserschmarren is a delicious and classic Austrian dish that has its roots in Tyrolean cuisine. It is a tasty and fluffy sweet pancake, enriched with raisins and served with a generous portion of cranberry jam."
+    },
+    {
+      "id": "dolce",
+      "name": "Homemade Cake",
+      "description": "No store-bought cake can match the genuineness and authenticity of a homemade cake. It is a truly delightful experience that goes far beyond mere taste. It is a demonstration of love, dedication, and culinary art that makes each slice of homemade cake unique and unforgettable."
+    }
+  ],
+  "shuttleSection": {
+    "title": "Shuttle Service",
+    "descriptionPart1": "The refuge is located near the ski lifts. However, our customers are offered a free shuttle service, which will take you to the ski lifts in the ",
+    "descriptionPart2": " or ",
+    "descriptionPart3": " areas. All you need to book a shuttle is:",
+    "steps": [
+      "Let the staff know about your intention to take the shuttle.",
+      "Arrange the departure and return times.",
+      "Be ready at the agreed time with your skis."
+    ]
+  },
+  "activitiesSection": {
+    "title": "Sports Activities",
+    "description": "The Rifugio Monti Pallidi is located in a strategic place to start your favorite sports activities both in summer and winter.",
+    "subTitle": "You will find both summer and winter sports activities with us.",
+    "discoverMore": "Discover more"
+  },
+  "seasonActivities": [
+    {
+      "id": "summer",
+      "name": "Summer",
+      "iconName": "fa-solid fa-temperature-high",
+      "description": "In the summer, you will never be bored with the vast array of things you can do in the mountains. Enjoy numerous trekking paths or easy summer walks. If you are passionate about cycling, the four Dolomite passes and mountain bike trails are waiting for you. Climbing, via ferratas, paragliding, and many other activities can be found near our refuge in the summer.",
+      "activities": [
+        {
+          "id": "trekking",
+          "name": "Trekking",
+          "description": "Numerous paths in the Sella Group that you can start directly from our chalet without even touching your car's steering wheel. Easily reach Passo Sella or Passo Pordoi and all connected trails.",
+          "url": "https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate"
+        },
+        {
+          "id": "ferrate",
+          "name": "Via Ferratas",
+          "description": "The Sella Group can certainly boast of its via ferratas. We highly recommend 'Mèsules' and 'Piazzetta'. The former is quite long but not too difficult, while the latter is shorter and more challenging. Both via ferratas are very popular among tourists.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori"
+        },
+        {
+          "id": "cycling",
+          "name": "Cycling",
+          "description": "The chalet is located directly on the road that connects Canazei with Passo Sella and Passo Pordoi, and the other two passes that together form the famous 'quattro passi' route. This road is very popular among both professional and amateur cyclists. Additionally, the chalet is close to the ascent to Passo Fedaia, which is one of the most popular climbs among cyclists.",
+          "url": "https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-bici-da-corsa"
+        },
+        {
+          "id": "mountainBike",
+          "name": "Mountain Biking",
+          "description": "The chalet is in the vicinity of many mountain bike trails. Discover the most famous routes in our area.",
+          "url": "https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-mountain-bike"
+        },
+        {
+          "id": "climbing",
+          "name": "Climbing",
+          "description": "Val di Fassa is a paradise for climbers. There are many climbing routes of various levels of difficulty. Additionally, the chalet is close to a climbing gym in Campitello di Fassa.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori"
+        },
+        {
+          "id": "marmots",
+          "name": "Marmots",
+          "description": "Feed the marmots. An absolutely valid activity reachable in a quarter of an hour from our chalet. Everyone will be happy: you, the kids, and certainly the marmots.",
+          "url": "https://www.viaggiosenzascalo.it/dove-incontrare-le-marmotte-in-val-di-fassa-e-vivere-unesperienza-incredibile/"
+        },
+        {
+          "id": "walks",
+          "name": "Walks",
+          "description": "For those who want a more relaxed activity but still want to be active, there are numerous paths and walks between the villages of Val di Fassa and the woods of these mountains.",
+          "url": "https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate/percorsi-a-piedi"
+        }
+      ]
+    },
+    {
+      "id": "winter",
+      "name": "Winter",
+      "iconName": "fa-regular fa-snowflake",
+      "description": "Winter is equally full of sports activities. The ski slopes are just minutes away from our chalet. And if those are not enough for you, we will be happy to accommodate experienced skiers who can start a splendid day of ski mountaineering from our refuge. But even if you don't know how to ski, you shouldn't miss the opportunity to go for a walk with snowshoes, which is a truly unique experience of enjoying the mountains in winter.",
+      "activities": [
+        {
+          "id": "ski",
+          "name": "Skiing",
+          "description": "Dolomiti Superski is in immediate proximity to the chalet. You can start from Pian Frataces or Pecol. And don't forget Marmolada, the highest peak in the Dolomites, which is also accessible by ski only.",
+          "url": "https://www.fassa.com/it/piste-e-impianti/skiarea"
+        },
+        {
+          "id": "ciaspole",
+          "name": "Snowshoeing",
+          "description": "Even if you don't know how to ski, it's not a reason to miss the opportunity to enjoy the mountains in winter. With snowshoes, you also have a chance to discover trails that you wouldn't have taken in the summer. Moreover, you can rent snowshoes from our refuge. Ask us for information.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/ciaspole"
+        },
+        {
+          "id": "skiAlpinism",
+          "name": "Ski Alpinism",
+          "description": "If 200km of ski slopes are not enough for you and you consider yourself an experienced skier, don't limit yourself to just the slopes! Take the opportunity to stay with us and find yourself in the morning right at the starting point of a ski mountaineering route.",
+          "url": "https://www.fassa.com/it/servizi/guide-alpine-val-di-fassa-scuola-di-alpinismo-e-sci-alpinismo"
+        },
+        {
+          "id": "iceSkating",
+          "name": "Ice Skating",
+          "description": "In Alba di Canazei, a village near our chalet, there is an ice rink that is open in winter to invite tourists to go ice skating.",
+          "url": "https://www.fassa.com/it/servizi/palaghiaccio-gianmario-scola"
+        }
+      ]
+    }
+  ],
+  "contactUs": {
+    "title": "Contact us",
+    "description": "We are located on the road that connects Canazei and Passo Sella. We are a fifteen-minute drive away from both the town and the pass.",
+    "subTitle": "Send your request",
+    "name": "Name",
+    "email": "Email",
+    "request": "Good morning! I would like to book a room...",
+    "send": "Send",
+    "sentSuccessfully": "Your request has been sent successfully!"
+  },
+  "footer": {
+    "title": "Whe are waiting for you",
+    "address": "Strada del Sella, 2, Canazei (TN), 38032, Italy"
+  },
+  "dismiss": "Dismiss",
+  "error": {
+    "title": "Page not found",
+    "headline": "404 - Page not found"
+  }
+}
