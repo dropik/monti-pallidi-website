@@ -426,6 +426,7 @@ header.show-actions .languages-menu {
         color: var(--onSurface);
         height: 3rem;
         width: auto;
+        border: none !important;
     }
 
 .backdrop {
@@ -2421,6 +2422,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         #rooms .room-card {
             display: flex;
             flex-direction: column;
+            overflow-y: hidden;
         }
 
             #rooms .room-card .row {
@@ -2435,6 +2437,10 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
             #rooms .room-card.expanded {
                 overflow-y: auto;
+            }
+
+            #rooms .room-card.shrinking {
+                overflow-y: hidden;
             }
 
             #rooms .room-card::-webkit-scrollbar {
