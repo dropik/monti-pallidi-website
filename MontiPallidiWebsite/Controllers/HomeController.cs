@@ -1,5 +1,6 @@
 ﻿using MontiPallidiWebsite.Models;
 using Newtonsoft.Json;
+using System.Configuration;
 using System.Globalization;
 using System.Linq;
 using System.Web.Mvc;
@@ -25,6 +26,7 @@ namespace MontiPallidiWebsite.Controllers
             }
 
             ViewBag.Localization = localization;
+            ViewBag.MapsApiKey = ConfigurationManager.AppSettings["maps_api_key"];
 
             return View();
         }
