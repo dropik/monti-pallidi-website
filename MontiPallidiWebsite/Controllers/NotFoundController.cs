@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using MontiPallidiWebsite.Models;
+using System.Web.Mvc;
 
 namespace MontiPallidiWebsite.Controllers
 {
@@ -6,6 +7,11 @@ namespace MontiPallidiWebsite.Controllers
     {
         public ActionResult Index()
         {
+            var localization = (Localization)ViewBag.Localization;
+            if (localization != null )
+            {
+                ViewBag.Title = localization.Error.Title;
+            }
             return View();
         }
     }

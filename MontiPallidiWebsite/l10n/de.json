@@ -240,5 +240,9 @@
     "title": "Wir erwarten dich",
     "address": "Strada del Sella, 2, Canazei (TN), 38032, Italien"
   },
-  "dismiss": "Entlassen"
+  "dismiss": "Entlassen",
+  "error": {
+    "title": "Seite nicht gefunden",
+    "headline": "404 - Seite nicht gefunden"
+  }
 }

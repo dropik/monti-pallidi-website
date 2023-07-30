@@ -1,8 +1,11 @@
 ﻿
 @{
-    ViewBag.Title = "Index";
     ViewBag.IsErrorPage = true;
+
+    var localization = (MontiPallidiWebsite.Models.Localization)ViewBag.Localization;
 }
 
-<h2>Index</h2>
-
+<div class="error-container">
+    <a href="/"><div class="logo-container"></div></a>
+    <h1>@localization.Error.Headline</h1>
+</div>

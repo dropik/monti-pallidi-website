@@ -869,10 +869,10 @@ i {
     transition: opacity 0.4s var(--emphasized), transform 0.4s var(--emphasizedDecelerate);
 }
 
-.appearable.show {
-    opacity: 1;
-    transform: none;
-}
+    .appearable.show {
+        opacity: 1;
+        transform: none;
+    }
 
 input,
 textarea {
@@ -1655,11 +1655,11 @@ header.show-actions .button-outlined-dark:active .state-layer {
         max-width: 35rem;
     }
 
-    #activities .center-container .appearable {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-    }
+        #activities .center-container .appearable {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
 
     #activities h2 {
         font-size: 3.5625rem;
@@ -2136,7 +2136,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
         flex-basis: 40%;
     }
 
-    #contacts .logo-container {
+    #contacts .logo-container,
+    .error-container .logo-container {
         background-image: url("/images/logo_dark.png");
         width: 74px;
         height: 60px;
@@ -2187,6 +2188,26 @@ header.show-actions .button-outlined-dark:active .state-layer {
         background-image: url("/images/dolomiti_superski.png");
         width: 150px;
         height: 38px;
+    }
+
+.error-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+    .error-container .logo-container {
+        width: 173px;
+        height: 140px;
+    }
+
+    .error-container h1 {
+        color: var(--onSurface);
+        margin-top: 1rem;
+        width: auto;
     }
 
 @media only screen and (max-width: 1550px) {
@@ -2692,7 +2713,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
         width: 100%;
     }
 
-    #contacts .logo-container {
+    #contacts .logo-container,
+    .error-container .logo-container {
         width: 173px;
         height: 140px;
     }

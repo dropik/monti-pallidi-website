@@ -240,5 +240,9 @@
     "title": "Whe are waiting for you",
     "address": "Strada del Sella, 2, Canazei (TN), 38032, Italy"
   },
-  "dismiss": "Dismiss"
+  "dismiss": "Dismiss",
+  "error": {
+    "title": "Page not found",
+    "headline": "404 - Page not found"
+  }
 }

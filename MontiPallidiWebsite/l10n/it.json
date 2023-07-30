@@ -240,5 +240,9 @@
     "title": "Ti aspettiamo da noi",
     "address": "Strada del Sella, 2, Canazei (TN), 38032, Italia"
   },
-  "dismiss": "Ignora"
+  "dismiss": "Ignora",
+  "error": {
+    "title": "Pagina non trovata",
+    "headline": "404 - Pagina non trovata"
+  }
 }

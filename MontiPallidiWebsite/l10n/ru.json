@@ -240,5 +240,9 @@
     "title": "Ждём вас",
     "address": "Strada del Sella, 2, Canazei (TN), 38032, Италия"
   },
-  "dismiss": "Закрыть"
+  "dismiss": "Закрыть",
+  "error": {
+    "title": "Страница не найдена",
+    "headline": "404 - Страница не найдена"
+  }
 }

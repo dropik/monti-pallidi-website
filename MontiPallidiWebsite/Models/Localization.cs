@@ -38,6 +38,7 @@ namespace MontiPallidiWebsite.Models
         public ContactUs ContactUs { get; set; } = new ContactUs();
         public Footer Footer { get; set; } = new Footer();
         public string Dismiss { get; set; } = "";
+        public Error Error { get; set; } = new Error();
     }
 
     public class Head
@@ -148,5 +149,11 @@ namespace MontiPallidiWebsite.Models
     {
         public string Title { get; set; } = "";
         public string Address { get; set; } = "";
+    }
+
+    public class Error
+    {
+        public string Title { get; set; } = "";
+        public string Headline { get; set; } = "";
     }
 }
