@@ -51,7 +51,10 @@
 </head>
 <body>
     @RenderBody()
-    @Scripts.Render("~/bundle/scripts")
-    @RenderSection("scripts", required: false)
+    @if (ViewBag.IsErrorPage == null || !ViewBag.IsErrorPage)
+    {
+        @Scripts.Render("~/bundle/scripts")
+        @RenderSection("scripts", required: false)
+    }
 </body>
 </html>

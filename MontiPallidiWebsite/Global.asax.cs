@@ -1,7 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using hbehr.recaptcha;
+using System.Configuration;
 using System.Web.Http;
 using System.Web.Mvc;
 using System.Web.Optimization;
@@ -18,6 +16,10 @@ namespace MontiPallidiWebsite
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+
+            var siteKey = ConfigurationManager.AppSettings["recaptcha_site_key"];
+            var secretKey = ConfigurationManager.AppSettings["recaptcha_secret_key"];
+            ReCaptcha.Configure(siteKey, secretKey);
         }
     }
 }
