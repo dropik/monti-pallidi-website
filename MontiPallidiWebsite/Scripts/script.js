@@ -127,6 +127,7 @@ function init() {
     initRoomCards();
     initFormComponents();
     initSnackbar();
+    initAppearables();
 }
 
 function initHeaderActions() {
@@ -1075,6 +1076,23 @@ function renderSnackbar(snackbar, messageEl) {
     } else {
         snackbar.classList.remove("show");
     }
+}
+
+function initAppearables() {
+    const appearables = document.querySelectorAll(".appearable");
+    window.addEventListener("scroll", () => renderAppearables(appearables));
+    renderAppearables(appearables);
+}
+
+function renderAppearables(appearables) {
+    appearables.forEach(appearable => {
+        const rect = appearable.getBoundingClientRect();
+        if (rect.y <= window.innerHeight * 0.7) {
+            appearable.classList.add("show");
+        } else {
+            appearable.classList.remove("show");
+        }
+    });
 }
 
 function getTextWidth(text, font) {

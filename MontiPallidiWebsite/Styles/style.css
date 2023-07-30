@@ -839,11 +839,11 @@ i {
     z-index: 9999;
 }
 
-.snackbar.show {
-    transition: opacity 0.3s var(--emphasizedDecelerate), transform 0.3s var(--emphasizedDecelerate);
-    transform: none;
-    opacity: 1;
-}
+    .snackbar.show {
+        transition: opacity 0.3s var(--emphasizedDecelerate), transform 0.3s var(--emphasizedDecelerate);
+        transform: none;
+        opacity: 1;
+    }
 
     .snackbar .button-text {
         color: var(--inversePrimary);
@@ -862,6 +862,17 @@ i {
         .snackbar .button-text:active .state-layer {
             background-color: var(--inversePrimaryFocus);
         }
+
+.appearable {
+    opacity: 0;
+    transform: translateY(100px);
+    transition: opacity 0.4s var(--emphasized), transform 0.4s var(--emphasizedDecelerate);
+}
+
+.appearable.show {
+    opacity: 1;
+    transform: none;
+}
 
 input,
 textarea {
@@ -1642,6 +1653,12 @@ header.show-actions .button-outlined-dark:active .state-layer {
         align-items: flex-start;
         justify-content: center;
         max-width: 35rem;
+    }
+
+    #activities .center-container .appearable {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     #activities h2 {
