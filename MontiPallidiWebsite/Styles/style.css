@@ -820,7 +820,7 @@ i {
     background-color: var(--inverseSurface);
     color: var(--inverseOnSurface);
     border-radius: 4px;
-    height: 3rem;
+    min-height: 3rem;
     align-items: center;
     padding-right: 0.5rem;
     padding-left: 1rem;
@@ -2341,6 +2341,12 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     #dialogBackdrop {
         background-color: var(--surface);
+    }
+
+    .snackbar {
+        flex-direction: row;
+        width: auto;
+        right: 1rem;
     }
 
     #main {
