@@ -181,9 +181,11 @@ function renderActionButtons(actions, targets, navigationSelection) {
             const action = actions[i];
             const actionRect = action.getBoundingClientRect();
             action.classList.add("active");
-            navigationSelection.classList.remove("hidden");
-            navigationSelection.style.setProperty("transform", `translateX(${actionRect.x}px)`);
-            navigationSelection.style.setProperty("width", `${actionRect.width}px`);
+            setTimeout(() => {
+                navigationSelection.classList.remove("hidden");
+                navigationSelection.style.setProperty("transform", `translateX(${actionRect.x}px)`);
+                navigationSelection.style.setProperty("width", `${actionRect.width}px`);
+            }, 1);
             break;
         }
         if (i == 0) {
@@ -1087,7 +1089,7 @@ function initAppearables() {
 function renderAppearables(appearables) {
     appearables.forEach(appearable => {
         const rect = appearable.getBoundingClientRect();
-        if (rect.y <= window.innerHeight * 0.7) {
+        if (rect.y <= window.innerHeight * 0.85) {
             appearable.classList.add("show");
         } else {
             appearable.classList.remove("show");

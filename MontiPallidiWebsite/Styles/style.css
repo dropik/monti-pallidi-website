@@ -1475,6 +1475,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
 #restaurant {
     justify-content: center;
     padding-top: 4rem;
+    padding-bottom: 4rem;
 }
 
     #restaurant .description {
