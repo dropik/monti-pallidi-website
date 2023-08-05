@@ -551,8 +551,9 @@ i {
 }
 
 .logo-container {
-    background-size: cover;
-    background-repeat: none;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
 .button {
