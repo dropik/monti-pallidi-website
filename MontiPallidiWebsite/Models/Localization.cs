@@ -50,6 +50,7 @@ namespace MontiPallidiWebsite.Models
     public class Header
     {
         public string Rooms { get; set; } = "";
+        public string Restaurant { get; set; } = "";
         public string Rifugio { get; set; } = "";
         public string Activities { get; set; } = "";
         public string BookNow { get; set; } = "";

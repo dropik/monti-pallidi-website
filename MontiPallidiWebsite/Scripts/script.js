@@ -181,11 +181,9 @@ function renderActionButtons(actions, targets, navigationSelection) {
             const action = actions[i];
             const actionRect = action.getBoundingClientRect();
             action.classList.add("active");
-            setTimeout(() => {
-                navigationSelection.classList.remove("hidden");
-                navigationSelection.style.setProperty("transform", `translateX(${actionRect.x}px)`);
-                navigationSelection.style.setProperty("width", `${actionRect.width}px`);
-            }, 1);
+            navigationSelection.classList.remove("hidden");
+            navigationSelection.style.setProperty("transform", `translateX(${actionRect.x}px)`);
+            navigationSelection.style.setProperty("width", `${actionRect.width}px`);
             break;
         }
         if (i == 0) {
