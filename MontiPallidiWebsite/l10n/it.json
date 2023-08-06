@@ -34,7 +34,8 @@
       "Doccia",
       "Fon",
       "No fumatori",
-      "Moquette"
+      "Moquette",
+      "Animali non ammessi"
     ]
   },
   "economyRoom": {
@@ -47,7 +48,8 @@
       "Doccia",
       "Fon",
       "No fumatori",
-      "Moquette"
+      "Moquette",
+      "Animali non ammessi"
     ]
   },
   "tripleRoom": {
@@ -63,7 +65,8 @@
       "Fon",
       "Accessibilità disabili",
       "No fumatori",
-      "Moquette"
+      "Moquette",
+      "Animali non ammessi"
     ]
   },
   "alpineRoom": {
@@ -78,7 +81,8 @@
       "Doccia",
       "Fon",
       "No fumatori",
-      "Moquette"
+      "Moquette",
+      "Animali non ammessi"
     ]
   },
   "apartment": {
@@ -92,7 +96,8 @@
       "Doccia",
       "Fon",
       "No fumatori",
-      "Moquette"
+      "Moquette",
+      "Animali non ammessi"
     ]
   },
   "natureSection": {

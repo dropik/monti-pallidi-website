@@ -34,7 +34,8 @@
       "Dusche",
       "Fön",
       "Rauchen verboten",
-      "Moquette"
+      "Moquette",
+      "Keine Tiere erlaubt"
     ]
   },
   "economyRoom": {
@@ -47,7 +48,8 @@
       "Dusche",
       "Fön",
       "Rauchen verboten",
-      "Moquette"
+      "Moquette",
+      "Keine Tiere erlaubt"
     ]
   },
   "tripleRoom": {
@@ -63,7 +65,8 @@
       "Fön",
       "Zugang für Menschen mit Behinderung",
       "Rauchen verboten",
-      "Moquette"
+      "Moquette",
+      "Keine Tiere erlaubt"
     ]
   },
   "alpineRoom": {
@@ -78,7 +81,8 @@
       "Dusche",
       "Fön",
       "Rauchen verboten",
-      "Moquette"
+      "Moquette",
+      "Keine Tiere erlaubt"
     ]
   },
   "apartment": {
@@ -92,7 +96,8 @@
       "Dusche",
       "Fön",
       "Rauchen verboten",
-      "Moquette"
+      "Moquette",
+      "Keine Tiere erlaubt"
     ]
   },
   "natureSection": {

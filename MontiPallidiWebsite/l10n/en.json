@@ -34,7 +34,8 @@
       "Shower",
       "Hairdryer",
       "No smoking",
-      "Moquette"
+      "Moquette",
+      "Animals not allowed"
     ]
   },
   "economyRoom": {
@@ -47,7 +48,8 @@
       "Shower",
       "Hairdryer",
       "No smoking",
-      "Moquette"
+      "Moquette",
+      "Animals not allowed"
     ]
   },
   "tripleRoom": {
@@ -63,7 +65,8 @@
       "Hairdryer",
       "Access for disabled people",
       "No smoking",
-      "Moquette"
+      "Moquette",
+      "Animals not allowed"
     ]
   },
   "alpineRoom": {
@@ -78,7 +81,8 @@
       "Shower",
       "Hairdryer",
       "No smoking",
-      "Moquette"
+      "Moquette",
+      "Animals not allowed"
     ]
   },
   "apartment": {
@@ -92,7 +96,8 @@
       "Shower",
       "Hairdryer",
       "No smoking",
-      "Moquette"
+      "Moquette",
+      "Animals not allowed"
     ]
   },
   "natureSection": {
