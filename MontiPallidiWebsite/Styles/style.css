@@ -41,6 +41,8 @@ html {
     --onSurfaceHover: rgba(32, 26, 26, 0.08);
     --onSurfaceFocus: rgba(32, 26, 26, 0.12);
     --onSurfaceDisabled: rgba(32, 26, 26, 0.38);
+    --onSurfaceVariantHover: rgba(82, 67, 67, 0.08);
+    --onSurfaceVariantFocus: rgba(82, 67, 67, 0.12);
     --outlineColor: #857373;
     --outline: 1px solid var(--outlineColor);
     --darkPrimary: #FFB3B5;
@@ -681,8 +683,8 @@ i {
 }
 
 .button-tonal-dark {
-    background-color: var(--darkSecondaryContainer);
-    color: var(--darkOnSecondaryContainer);
+    background-color: var(--surfaceDim);
+    color: var(--onSurfaceVariant);
     letter-spacing: 0.5px;
 }
 
@@ -720,13 +722,13 @@ i {
 }
 
 .button-tonal-dark:hover .state-layer {
-    background-color: var(--darkOnSecondaryContainerHover);
+    background-color: var(--onSurfaceVariantHover);
 }
 
 .button-tonal-dark:focus-visible .state-layer,
 .button-tonal-dark:active .state-layer,
 .button-tonal-dark.toggle .state-layer {
-    background-color: var(--darkOnSecondaryContainerFocus);
+    background-color: var(--onSurfaceVariantFocus);
 }
 
 .button-tonal-dark.toggle {
@@ -2313,7 +2315,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         }
 
         header .button-tonal-dark,
-        header .button-filled-dark {
+        header .button-filled {
             width: 100%;
         }
 
