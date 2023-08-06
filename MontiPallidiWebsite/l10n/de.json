@@ -25,7 +25,7 @@
   },
   "doubleRoom": {
     "name": "Doppelzimmer",
-    "occupancy": "1 - 2 Personen",
+    "occupancy": "1 - 2 Personen | 13 m²",
     "description": "Ein helles Zimmer mit Bergblick und Balkon. Ideal für zwei Personen.",
     "services": [
       "Balkon",
@@ -38,7 +38,7 @@
   },
   "economyRoom": {
     "name": "Doppelzimmer economy",
-    "occupancy": "1 - 2 Personen",
+    "occupancy": "1 - 2 Personen | 12 m²",
     "description": "Die Variante des Doppelzimmers ohne Balkon.",
     "services": [
       "WLAN",
@@ -50,7 +50,7 @@
   },
   "tripleRoom": {
     "name": "Dreibettzimmer",
-    "occupancy": "2 - 3 Personen",
+    "occupancy": "2 - 3 Personen | 19 m²",
     "description": "Ein Dreibettzimmer mit einem Zusatzbett und Blick auf das Sellajoch ist ideal für eine Familie.",
     "services": [
       "Balkon",
@@ -65,7 +65,7 @@
   },
   "alpineRoom": {
     "name": "Dreibettzimmer “Alpin”",
-    "occupancy": "2 - 3 Personen",
+    "occupancy": "2 - 3 Personen | 14 m²",
     "description": "Ein Zimmer mit einem Einzelbett und einem Etagenbett, das Kinder lieben werden.",
     "services": [
       "Balkon",
@@ -79,7 +79,7 @@
   },
   "apartment": {
     "name": "Vierbettzimmer",
-    "occupancy": "3 - 4 Personen",
+    "occupancy": "3 - 4 Personen | 29 m²",
     "description": "Unser größtes Zimmer, bestehend aus zwei miteinander verbundenen Doppelzimmern. Perfekt für eine größere Familie oder eine Gruppe.",
     "services": [
       "Balkon",

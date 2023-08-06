@@ -25,7 +25,7 @@
   },
   "doubleRoom": {
     "name": "Double room",
-    "occupancy": "1 - 2 persons",
+    "occupancy": "1 - 2 persons | 13 m²",
     "description": "A bright room with mountain view and a balcony. Ideal for a couple.",
     "services": [
       "Balcony",
@@ -38,7 +38,7 @@
   },
   "economyRoom": {
     "name": "Double economy",
-    "occupancy": "1 - 2 persons",
+    "occupancy": "1 - 2 persons | 12 m²",
     "description": "The variant of the double room without a balcony.",
     "services": [
       "Wi-Fi",
@@ -50,7 +50,7 @@
   },
   "tripleRoom": {
     "name": "Triple room standard",
-    "occupancy": "2 - 3 persons",
+    "occupancy": "2 - 3 persons | 19 m²",
     "description": "A triple room with an additional bed and a view of the Sella Pass is perfect for a family.",
     "services": [
       "Balcony",
@@ -65,7 +65,7 @@
   },
   "alpineRoom": {
     "name": "Triple room “Alpine”",
-    "occupancy": "2 - 3 persons",
+    "occupancy": "2 - 3 persons | 14 m²",
     "description": "A room with a single bed and a bunk bed that kids will love.",
     "services": [
       "Balcony",
@@ -79,7 +79,7 @@
   },
   "apartment": {
     "name": "Quadruple room",
-    "occupancy": "3 - 4 persons",
+    "occupancy": "3 - 4 persons | 29 m²",
     "description": "Our largest room consisting of two interconnecting double rooms. Perfect for a larger family or group.",
     "services": [
       "Balcony",

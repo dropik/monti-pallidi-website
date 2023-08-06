@@ -25,7 +25,7 @@
   },
   "doubleRoom": {
     "name": "Camera matrimoniale",
-    "occupancy": "1 - 2 persone",
+    "occupancy": "1 - 2 persone | 13 m²",
     "description": "Una camera luminosa con la vista montagna con balcone. Ideale per due persone.",
     "services": [
       "Balcone",
@@ -38,7 +38,7 @@
   },
   "economyRoom": {
     "name": "Camera matrimoniale economy",
-    "occupancy": "1 - 2 persone",
+    "occupancy": "1 - 2 persone | 12 m²",
     "description": "La variante della camera doppia senza balcone.",
     "services": [
       "Wi-Fi",
@@ -50,7 +50,7 @@
   },
   "tripleRoom": {
     "name": "Camera tripla standard",
-    "occupancy": "2 - 3 persone",
+    "occupancy": "2 - 3 persone | 19 m²",
     "description": "Una camera tripla con un letto aggiuntivo e la vista sul passo Sella è perfetta per una famiglia.",
     "services": [
       "Balcone",
@@ -65,7 +65,7 @@
   },
   "alpineRoom": {
     "name": "Camera tripla “Alpina”",
-    "occupancy": "2 - 3 persone",
+    "occupancy": "2 - 3 persone | 14 m²",
     "description": "Una camera con un letto single e uno a castello che adoreranno i bimbi.",
     "services": [
       "Balcone",
@@ -79,7 +79,7 @@
   },
   "apartment": {
     "name": "Camera quadrupla",
-    "occupancy": "3 - 4 persone",
+    "occupancy": "3 - 4 persone | 29 m²",
     "description": "La nostra camera più grande che consiste di due camere doppie communicanti. Perfetta per una famiglia più grande o per una compagnia.",
     "services": [
       "Balcone",
