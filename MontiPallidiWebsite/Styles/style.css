@@ -1096,7 +1096,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
 }
 
     #rooms h2,
-    #rifugio h2 {
+    #rifugio h2,
+    #history h2 {
         font-size: 2.81rem;
         font-weight: normal;
         line-height: 3.25rem;
@@ -1607,12 +1608,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
 }
 
 #history .section-container {
-    padding-top: 8rem;
-    padding-bottom: 8rem;
-}
-
-#history .row {
-    align-items: center;
+    padding-top: 6rem;
+    padding-bottom: 10rem;
 }
 
 #history .image-container {
@@ -1622,6 +1619,18 @@ header.show-actions .button-outlined-dark:active .state-layer {
     flex-shrink: 0;
     background-image: url('/Images/history.jpg');
     margin: auto;
+}
+
+#history h2 {
+    margin-top: 0;
+    margin-bottom: 6rem;
+    color: var(--onSurface);
+}
+
+#history h3 {
+    font-size: 2rem;
+    font-weight: normal;
+    line-height: 2.5rem;
 }
 
 #shuttle .image-container {
@@ -2587,8 +2596,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
     #history .section-container {
         padding-left: 1rem;
         padding-right: 1rem;
-        padding-top: 4rem;
-        padding-bottom: 4rem;
+        padding-top: 0;
+        padding-bottom: 8rem;
     }
 
     #history .row {
