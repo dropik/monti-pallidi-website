@@ -24,7 +24,7 @@
     "services": "Servizi disponibili"
   },
   "doubleRoom": {
-    "name": "Camera matrimoniale",
+    "name": "Camera matrimoniale/doppia",
     "occupancy": "1 - 2 persone | 13 m²",
     "description": "Una camera luminosa con la vista montagna con balcone. Ideale per due persone.",
     "services": [
@@ -39,7 +39,7 @@
     ]
   },
   "economyRoom": {
-    "name": "Camera matrimoniale economy",
+    "name": "Camera matrimoniale/doppia economy",
     "occupancy": "1 - 2 persone | 12 m²",
     "description": "La variante della camera doppia senza balcone.",
     "services": [
@@ -53,7 +53,7 @@
     ]
   },
   "tripleRoom": {
-    "name": "Camera tripla standard",
+    "name": "Camera tripla “Panoramica”",
     "occupancy": "2 - 3 persone | 19 m²",
     "description": "Una camera tripla con un letto aggiuntivo e la vista sul passo Sella è perfetta per una famiglia.",
     "services": [
@@ -86,7 +86,7 @@
     ]
   },
   "apartment": {
-    "name": "Camera quadrupla",
+    "name": "Camera quadrupla “Famigliare”",
     "occupancy": "3 - 4 persone | 29 m²",
     "description": "La nostra camera più grande che consiste di due camere doppie communicanti. Perfetta per una famiglia più grande o per una compagnia.",
     "services": [

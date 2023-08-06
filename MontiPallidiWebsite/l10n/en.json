@@ -53,7 +53,7 @@
     ]
   },
   "tripleRoom": {
-    "name": "Triple room standard",
+    "name": "Triple room “Panoramic”",
     "occupancy": "2 - 3 persons | 19 m²",
     "description": "A triple room with an additional bed and a view of the Sella Pass is perfect for a family.",
     "services": [
@@ -86,7 +86,7 @@
     ]
   },
   "apartment": {
-    "name": "Quadruple room",
+    "name": "Quadruple room “Family”",
     "occupancy": "3 - 4 persons | 29 m²",
     "description": "Our largest room consisting of two interconnecting double rooms. Perfect for a larger family or group.",
     "services": [

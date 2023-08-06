@@ -53,7 +53,7 @@
     ]
   },
   "tripleRoom": {
-    "name": "Dreibettzimmer",
+    "name": "Dreibettzimmer “Panorama”",
     "occupancy": "2 - 3 Personen | 19 m²",
     "description": "Ein Dreibettzimmer mit einem Zusatzbett und Blick auf das Sellajoch ist ideal für eine Familie.",
     "services": [
@@ -86,7 +86,7 @@
     ]
   },
   "apartment": {
-    "name": "Vierbettzimmer",
+    "name": "Vierbettzimmer “Family”",
     "occupancy": "3 - 4 Personen | 29 m²",
     "description": "Unser größtes Zimmer, bestehend aus zwei miteinander verbundenen Doppelzimmern. Perfekt für eine größere Familie oder eine Gruppe.",
     "services": [
