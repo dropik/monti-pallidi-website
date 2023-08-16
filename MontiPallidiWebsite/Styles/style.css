@@ -1609,6 +1609,10 @@ header.show-actions .button-outlined-dark:active .state-layer {
     background-image: url('/Images/dolce.jpg');
 }
 
+#strudel .image-container {
+    background-image: url('/Images/strudel.jpg');
+}
+
 #history .section-container {
     padding-top: 6rem;
     padding-bottom: 10rem;
