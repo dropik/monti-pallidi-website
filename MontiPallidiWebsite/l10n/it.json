@@ -122,13 +122,13 @@
     },
     {
       "id": "tagliere",
-      "name": "Tagliere di Salumi Locali",
+      "name": "Tagliere Tirolese",
       "description": "Il tagliere di salumi è un delizioso e tradizionale piatto italiano che offre una selezione di salumi vari e gustosi. Nella nostra versione tirolese di questo piatto aggiungiamo lo speck (prosciutto affumicato), prosciutto cotto, salame e vari formaggi locali della zona."
     },
     {
       "id": "strudel",
-      "name": "Strudel della Casa",
-      "description": "Immergiti nell'incantevole mondo dello strudel, un capolavoro della maestria pasticciera europea che promette un'esperienza culinaria indimenticabile. Originario dal cuore dell'Europa centrale e celebrato per la sua eredità austriaca, lo strudel incarna la perfetta fusione tra delicate strati di pasta frolla e un ripieno squisitamente curato. L'essenza del nostro strudel risiede nel suo ripieno, dove fettine succose di mele si mescolano con la calda cannella, la dolcezza dello zucchero e l'abbraccio delicato dell'uvetta. Racchiuso nella sua croccante esterno dorato, ogni morso è una sinfonia di consistenze e gusti."
+      "name": "Strudel di Mele",
+      "description": "Originario dal cuore dell'Europa centrale e celebrato per la sua eredità austriaca, lo strudel incarna la perfetta fusione tra delicata pasta frolla e un ripieno squisitamente curato. L'essenza del nostro strudel risiede nel suo ripieno, dove fettine succose di mele si mescolano con la calda cannella, la dolcezza dello zucchero e l'abbraccio delicato dell'uvetta. Racchiuso nella sua croccante esterno dorato, ogni pezzettino è una sinfonia di consistenze e gusti."
     },
     {
       "id": "kaiser",

@@ -122,13 +122,13 @@
     },
     {
       "id": "tagliere",
-      "name": "Brett mit lokalen Wurstwaren",
+      "name": "Tiroles Brett",
       "description": "Das Brett mit lokalen Wurstwaren ist ein köstliches und traditionelles italienisches Gericht, das eine Auswahl an verschiedenen und leckeren Wurstwaren bietet. In unserer Tiroler Version dieses Gerichts fügen wir Speck (geräucherten Schinken), gekochten Schinken, Salami und verschiedene lokale Käsesorten aus der Region hinzu."
     },
     {
       "id": "strudel",
-      "name": "Hausgemachter Strudel",
-      "description": "Tauchen Sie ein in die bezaubernde Welt des Strudels, ein Meisterwerk europäischer Backkunst, das ein unvergessliches kulinarisches Erlebnis verspricht. Ursprünglich aus dem Herzen Mitteleuropas stammend und für sein österreichisches Erbe bekannt, verkörpert der Strudel die perfekte Fusion aus zarten Schichten von Teig und exquisit zubereiteter Füllung. Die Essenz unseres Strudels liegt in seiner Füllung, in der saftige Apfelscheiben mit warmem Zimt, der Süße des Zuckers und der sanften Umarmung von Rosinen verschmelzen. Umhüllt von seiner knusprig goldenen Hülle, ist jeder Bissen eine Symphonie aus Texturen und Geschmacksrichtungen."
+      "name": "Apfelstrudel",
+      "description": "Ursprünglich aus dem Herzen Mitteleuropas stammend und für sein österreichisches Erbe bekannt, verkörpert der Strudel die perfekte Fusion aus zarter Teig und exquisit zubereiteter Füllung. Die Essenz unseres Strudels liegt in seiner Füllung, in der saftige Apfelscheiben mit warmem Zimt, der Süße des Zuckers und der sanften Umarmung von Rosinen verschmelzen. Umhüllt von seiner knusprig goldenen Hülle, ist jeder Bissen eine Symphonie aus Texturen und Geschmacksrichtungen."
     },
     {
       "id": "kaiser",
