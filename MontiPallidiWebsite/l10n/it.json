@@ -1,11 +1,12 @@
 {
   "locale": "it",
   "head": {
-    "title": "Rifugio nelle Alpi (1850m)",
+    "title": "Rifugio nelle Alpi a 1850 m",
     "description": "Rifugio escursionistico in Val di Fassa. Offre un ottimo punto di partenza per trekking, sci o arrampicata. Ed è un posto tranquillo per una vacanza con la famiglia."
   },
   "header": {
     "rooms": "Stanze",
+    "restaurant": "Ristorante",
     "rifugio": "Rifugio",
     "activities": "Attività",
     "bookNow": "Prenota ora"
@@ -23,8 +24,8 @@
     "services": "Servizi disponibili"
   },
   "doubleRoom": {
-    "name": "Camera matrimoniale",
-    "occupancy": "1 - 2 persone",
+    "name": "Camera matrimoniale/doppia",
+    "occupancy": "1 - 2 persone | 13 m²",
     "description": "Una camera luminosa con la vista montagna con balcone. Ideale per due persone.",
     "services": [
       "Balcone",
@@ -32,24 +33,28 @@
       "TV",
       "Doccia",
       "Fon",
-      "No fumatori"
+      "No fumatori",
+      "Moquette",
+      "Animali non ammessi"
     ]
   },
   "economyRoom": {
-    "name": "Camera matrimoniale economy",
-    "occupancy": "1 - 2 persone",
+    "name": "Camera matrimoniale/doppia economy",
+    "occupancy": "1 - 2 persone | 12 m²",
     "description": "La variante della camera doppia senza balcone.",
     "services": [
       "Wi-Fi",
       "TV",
       "Doccia",
       "Fon",
-      "No fumatori"
+      "No fumatori",
+      "Moquette",
+      "Animali non ammessi"
     ]
   },
   "tripleRoom": {
-    "name": "Camera tripla standard",
-    "occupancy": "2 - 3 persone",
+    "name": "Camera tripla “Panoramica”",
+    "occupancy": "2 - 3 persone | 19 m²",
     "description": "Una camera tripla con un letto aggiuntivo e la vista sul passo Sella è perfetta per una famiglia.",
     "services": [
       "Balcone",
@@ -59,13 +64,15 @@
       "Vasca bagno",
       "Fon",
       "Accessibilità disabili",
-      "No fumatori"
+      "No fumatori",
+      "Moquette",
+      "Animali non ammessi"
     ]
   },
   "alpineRoom": {
     "name": "Camera tripla “Alpina”",
-    "occupancy": "2 - 3 persone",
-    "description": "Una camera con un letto single e uno a castello che adoreranno i bimbi.",
+    "occupancy": "2 - 3 persone | 14 m²",
+    "description": "Una camera con un letto a castello (2 posti letto) più un letto singolo, che adoreranno i bimbi.",
     "services": [
       "Balcone",
       "Letto a castello",
@@ -73,12 +80,14 @@
       "TV",
       "Doccia",
       "Fon",
-      "No fumatori"
+      "No fumatori",
+      "Moquette",
+      "Animali non ammessi"
     ]
   },
   "apartment": {
-    "name": "Camera quadrupla",
-    "occupancy": "3 - 4 persone",
+    "name": "Camera quadrupla “Famigliare”",
+    "occupancy": "3 - 4 persone | 29 m²",
     "description": "La nostra camera più grande che consiste di due camere doppie communicanti. Perfetta per una famiglia più grande o per una compagnia.",
     "services": [
       "Balcone",
@@ -86,7 +95,9 @@
       "TV",
       "Doccia",
       "Fon",
-      "No fumatori"
+      "No fumatori",
+      "Moquette",
+      "Animali non ammessi"
     ]
   },
   "natureSection": {
@@ -111,8 +122,13 @@
     },
     {
       "id": "tagliere",
-      "name": "Tagliere di Salumi Locali",
+      "name": "Tagliere Tirolese",
       "description": "Il tagliere di salumi è un delizioso e tradizionale piatto italiano che offre una selezione di salumi vari e gustosi. Nella nostra versione tirolese di questo piatto aggiungiamo lo speck (prosciutto affumicato), prosciutto cotto, salame e vari formaggi locali della zona."
+    },
+    {
+      "id": "strudel",
+      "name": "Strudel di Mele",
+      "description": "Originario dal cuore dell'Europa centrale e celebrato per la sua eredità austriaca, lo strudel incarna la perfetta fusione tra delicata pasta frolla e un ripieno squisitamente curato. L'essenza del nostro strudel risiede nel suo ripieno, dove fettine succose di mele si mescolano con la calda cannella, la dolcezza dello zucchero e l'abbraccio delicato dell'uvetta. Racchiuso nella sua croccante esterno dorato, ogni pezzettino è una sinfonia di consistenze e gusti."
     },
     {
       "id": "kaiser",
@@ -125,6 +141,10 @@
       "description": "Nessuna torta comprata in negozio può eguagliare la genuinità e l'autenticità di una torta fatta in casa. È una vera e propria esperienza deliziosa che va ben oltre il semplice gusto. È una dimostrazione di amore, dedizione e arte culinaria che rende ogni fetta di torta fatta in casa unica e indimenticabile."
     }
   ],
+  "historySection": {
+    "title": "Dove tutto ebbe l'inizio",
+    "description": ""
+  },
   "shuttleSection": {
     "title": "Servizio Navetta",
     "descriptionPart1": "Il nostro rifugio si trova in vicinanza dagli impianti sciistici. Tuttavia ai nostri clienti è offerto il servizio gratuito della navetta, che vi porterà agli impianti di risalita in località ",

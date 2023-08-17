@@ -13,53 +13,57 @@
 }
 
 html {
-    --primary: #9c4233;
+    --primary: #A43944;
     --onPrimary: #ffffff;
-    --primaryContainer: #ffdad4;
-    --secondaryContainer: #ffdad4;
-    --onSecondaryContainer: #2c1511;
-    --surface: #fff8f6;
-    --onSurface: #201a19;
-    --surfaceContainerHighest: #EDE0DD;
-    --surfaceContainer: #f8ebe9;
-    --surfaceContainerLow: #FEF1EE;
-    --surfaceVariant: #f5ddd9;
-    --onSurfaceVariant: #534340;
-    --inverseSurface: #362f2d;
-    --inverseOnSurface: #FBEEEB;
-    --inversePrimary: #FFB4A6;
-    --inversePrimaryHover: rgba(255, 180, 166, 0.08);
-    --inversePrimaryFocus: rgba(255, 180, 166, 0.12);
-    --primaryHover: rgba(156, 66, 51, 0.08);
-    --primaryFocus: rgba(156, 66, 51, 0.12);
+    --primaryContainer: #FFDADA;
+    --secondaryContainer: #FFDADA;
+    --onSecondaryContainer: #2C1516;
+    --surface: #FFF8F7;
+    --onSurface: #201A1A;
+    --surfaceContainerHighest: #ECE0DF;
+    --surfaceContainer: #F8EBEA;
+    --surfaceContainerLow: #FEF1F0;
+    --surfaceContainerLowest: #FFFFFF;
+    --surfaceDim: #E4D7D7;
+    --surfaceVariant: #F8EBEA;
+    --onSurfaceVariant: #524343;
+    --inverseSurface: #362F2F;
+    --inverseOnSurface: #FBEEED;
+    --inversePrimary: #FFB3B5;
+    --inversePrimaryHover: rgba(255, 179, 181, 0.08);
+    --inversePrimaryFocus: rgba(255, 179, 181, 0.12);
+    --primaryHover: rgba(164, 57, 68, 0.08);
+    --primaryFocus: rgba(164, 57, 68, 0.12);
     --onPrimaryHover: rgba(255, 255, 255, 0.08);
     --onPrimaryFocus: rgba(255, 255, 255, 0.12);
-    --onSecondaryContainerHover: rgba(44, 21, 17, 0.08);
-    --onSecondaryContainerFocus: rgba(44, 21, 17, 0.12);
-    --onSurfaceHover: rgba(32, 26, 25, 0.08);
-    --onSurfaceFocus: rgba(32, 26, 25, 0.12);
-    --onSurfaceDisabled: rgba(32, 26, 25, 0.38);
-    --outlineColor: #857370;
+    --onSecondaryContainerHover: rgba(44, 21, 22, 0.08);
+    --onSecondaryContainerFocus: rgba(44, 21, 22, 0.12);
+    --onSurfaceHover: rgba(32, 26, 26, 0.08);
+    --onSurfaceFocus: rgba(32, 26, 26, 0.12);
+    --onSurfaceDisabled: rgba(32, 26, 26, 0.38);
+    --onSurfaceVariantHover: rgba(82, 67, 67, 0.08);
+    --onSurfaceVariantFocus: rgba(82, 67, 67, 0.12);
+    --outlineColor: #857373;
     --outline: 1px solid var(--outlineColor);
-    --darkPrimary: #ffb4a6;
-    --darkOnPrimary: #5f150a;
-    --darkSecondaryContainer: #5d3f3a;
-    --darkOnSecondaryContainer: #ffdad4;
-    --darkPrimaryHover: rgba(255, 180, 166, 0.08);
-    --darkPrimaryFocus: rgba(255, 180, 166, 0.12);
-    --darkOnPrimaryHover: rgba(95, 21, 10, 0.08);
-    --darkOnPrimaryFocus: rgba(95, 21, 10, 0.12);
-    --darkOnSecondaryContainerHover: rgba(255, 218, 212, 0.08);
-    --darkOnSecondaryContainerFocus: rgba(255, 218, 212, 0.12);
-    --darkInverseSurface: #fbeeeb;
-    --darkOutline: 1px solid #a08c89;
+    --darkPrimary: #FFB3B5;
+    --darkOnPrimary: #65071A;
+    --darkSecondaryContainer: #5D3F40;
+    --darkOnSecondaryContainer: #FFDADA;
+    --darkPrimaryHover: rgba(255, 179, 181, 0.08);
+    --darkPrimaryFocus: rgba(255, 179, 181, 0.12);
+    --darkOnPrimaryHover: rgba(101, 7, 26, 0.08);
+    --darkOnPrimaryFocus: rgba(101, 7, 26, 0.12);
+    --darkOnSecondaryContainerHover: rgba(255, 218, 218, 0.08);
+    --darkOnSecondaryContainerFocus: rgba(255, 218, 218, 0.12);
+    --darkInverseSurface: #ECE0DF;
+    --darkOutline: 1px solid #9F8C8C;
     --success: #1B6D00;
     --overlay: #414141;
-    --warmOnSurface: #201a19;
-    --warmSecondaryContainer: #ffdad4;
-    --warmOnSecondaryContainer: #2c1511;
-    --warmPrimaryHover: rgba(156, 66, 51, 0.08);
-    --warmPrimaryFocus: rgba(156, 66, 51, 0.12);
+    --warmOnSurface: #201A1A;
+    --warmSecondaryContainer: #FFDADA;
+    --warmOnSecondaryContainer: #2C1516;
+    --warmPrimaryHover: rgba(164, 57, 68, 0.08);
+    --warmPrimaryFocus: rgba(164, 57, 68, 0.12);
     --coldOnSurface: #1B1B1F;
     --coldSecondaryContainer: #DBE2F9;
     --coldOnSecondaryContainer: #141B2C;
@@ -551,8 +555,9 @@ i {
 }
 
 .logo-container {
-    background-size: cover;
-    background-repeat: none;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
 .button {
@@ -678,8 +683,8 @@ i {
 }
 
 .button-tonal-dark {
-    background-color: var(--darkSecondaryContainer);
-    color: var(--darkOnSecondaryContainer);
+    background-color: var(--surfaceDim);
+    color: var(--onSurfaceVariant);
     letter-spacing: 0.5px;
 }
 
@@ -717,13 +722,13 @@ i {
 }
 
 .button-tonal-dark:hover .state-layer {
-    background-color: var(--darkOnSecondaryContainerHover);
+    background-color: var(--onSurfaceVariantHover);
 }
 
 .button-tonal-dark:focus-visible .state-layer,
 .button-tonal-dark:active .state-layer,
 .button-tonal-dark.toggle .state-layer {
-    background-color: var(--darkOnSecondaryContainerFocus);
+    background-color: var(--onSurfaceVariantFocus);
 }
 
 .button-tonal-dark.toggle {
@@ -1093,7 +1098,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
 }
 
     #rooms h2,
-    #rifugio h2 {
+    #rifugio h2,
+    #history h2 {
         font-size: 2.81rem;
         font-weight: normal;
         line-height: 3.25rem;
@@ -1474,7 +1480,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
 #restaurant {
     justify-content: center;
-    padding-top: 4rem;
+    padding-top: 0;
+    padding-bottom: 8rem;
 }
 
     #restaurant .description {
@@ -1487,8 +1494,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
         gap: 4rem;
         padding-top: 4rem;
         margin-top: 4rem;
-        background-color: var(--surfaceContainer);
-        border-radius: 12px;
+        background-color: var(--surfaceDim);
+        border-radius: 24px;
         color: var(--onSurfaceVariant);
         overflow: hidden;
     }
@@ -1528,7 +1535,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
     }
 
     #restaurant .dish-card {
-        background-color: var(--surfaceVariant);
+        background-color: var(--surfaceContainer);
         border-radius: 12px;
         width: calc(100vw / 3);
         max-width: 500px;
@@ -1600,6 +1607,36 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
 #dolce .image-container {
     background-image: url('/Images/dolce.jpg');
+}
+
+#strudel .image-container {
+    background-image: url('/Images/strudel.jpg');
+}
+
+#history .section-container {
+    padding-top: 6rem;
+    padding-bottom: 10rem;
+}
+
+#history .image-container {
+    width: calc(100vw / 3);
+    max-width: 600px;
+    max-height: 450px;
+    flex-shrink: 0;
+    background-image: url('/Images/history.jpg');
+    margin: auto;
+}
+
+#history h2 {
+    margin-top: 0;
+    margin-bottom: 6rem;
+    color: var(--onSurface);
+}
+
+#history h3 {
+    font-size: 2rem;
+    font-weight: normal;
+    line-height: 2.5rem;
 }
 
 #shuttle .image-container {
@@ -2156,7 +2193,6 @@ header.show-actions .button-outlined-dark:active .state-layer {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
     background-color: var(--inverseSurface);
     padding-left: 4rem;
     padding-right: 4rem;
@@ -2167,9 +2203,14 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     #refs .external {
         display: flex;
-        align-items: center;
+        flex-direction: column;
         flex-wrap: wrap;
         gap: 4rem;
+    }
+
+    #refs .external .row {
+        gap: 4rem;
+        align-items: center;
     }
 
     #refs #fassa {
@@ -2188,6 +2229,24 @@ header.show-actions .button-outlined-dark:active .state-layer {
         background-image: url("/images/dolomiti_superski.png");
         width: 150px;
         height: 38px;
+    }
+
+    #refs #vfd {
+        background-image: url("/images/vfd.png");
+        width: 183px;
+        height: 30px;
+    }
+
+    #refs #ssd {
+        background-image: url("/images/ssd.png");
+        width: 183px;
+        height: 30px;
+    }
+
+    #refs #dd {
+        background-image: url("/images/dd.png");
+        width: 183px;
+        height: 30px;
     }
 
 .error-container {
@@ -2282,7 +2341,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         }
 
         header .button-tonal-dark,
-        header .button-filled-dark {
+        header .button-filled {
             width: 100%;
         }
 
@@ -2562,6 +2621,26 @@ header.show-actions .button-outlined-dark:active .state-layer {
             border-radius: 12px;
         }
 
+    #history .section-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-top: 0;
+        padding-bottom: 8rem;
+    }
+
+    #history .row {
+        gap: 2rem;
+    }
+
+    #history .col-span-1 {
+        width: 100%;
+    }
+
+    #history .image-container {
+        width: 100%;
+        max-width: unset;
+    }
+
     #shuttle .section-container {
         padding-left: 1rem;
         padding-right: 1rem;
@@ -2727,5 +2806,16 @@ header.show-actions .button-outlined-dark:active .state-layer {
     #refs {
         padding-top: 4rem;
         padding-bottom: 4rem;
+        flex-direction: column-reverse;
+        gap: 8rem;
+    }
+
+    #refs .external {
+        align-items: flex-start;
+    }
+
+    #refs .external .row {
+        flex-direction: row;
+        flex-wrap: wrap;
     }
 }

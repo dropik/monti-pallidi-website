@@ -1,11 +1,12 @@
 {
   "locale": "en",
   "head": {
-    "title": "Chalet in the Alps (1850m)",
+    "title": "Chalet in the Alps at 1850 m",
     "description": "Hiking chalet in Val di Fassa. It offers an excellent starting point for hiking, skiing, or climbing. And it's a peaceful place for a family vacation."
   },
   "header": {
     "rooms": "Rooms",
+    "restaurant": "Restaurant",
     "rifugio": "Chalet",
     "activities": "Activities",
     "bookNow": "Book now"
@@ -24,7 +25,7 @@
   },
   "doubleRoom": {
     "name": "Double room",
-    "occupancy": "1 - 2 persons",
+    "occupancy": "1 - 2 persons | 13 m²",
     "description": "A bright room with mountain view and a balcony. Ideal for a couple.",
     "services": [
       "Balcony",
@@ -32,24 +33,28 @@
       "TV",
       "Shower",
       "Hairdryer",
-      "No smoking"
+      "No smoking",
+      "Moquette",
+      "Animals not allowed"
     ]
   },
   "economyRoom": {
     "name": "Double economy",
-    "occupancy": "1 - 2 persons",
+    "occupancy": "1 - 2 persons | 12 m²",
     "description": "The variant of the double room without a balcony.",
     "services": [
       "Wi-Fi",
       "TV",
       "Shower",
       "Hairdryer",
-      "No smoking"
+      "No smoking",
+      "Moquette",
+      "Animals not allowed"
     ]
   },
   "tripleRoom": {
-    "name": "Triple room standard",
-    "occupancy": "2 - 3 persons",
+    "name": "Triple room “Panoramic”",
+    "occupancy": "2 - 3 persons | 19 m²",
     "description": "A triple room with an additional bed and a view of the Sella Pass is perfect for a family.",
     "services": [
       "Balcony",
@@ -59,13 +64,15 @@
       "Bathtub",
       "Hairdryer",
       "Access for disabled people",
-      "No smoking"
+      "No smoking",
+      "Moquette",
+      "Animals not allowed"
     ]
   },
   "alpineRoom": {
     "name": "Triple room “Alpine”",
-    "occupancy": "2 - 3 persons",
-    "description": "A room with a single bed and a bunk bed that kids will love.",
+    "occupancy": "2 - 3 persons | 14 m²",
+    "description": "A room with a bunk bed (2 beds) plus a single bed, which kids will love.",
     "services": [
       "Balcony",
       "Bunk Bed",
@@ -73,12 +80,14 @@
       "TV",
       "Shower",
       "Hairdryer",
-      "No smoking"
+      "No smoking",
+      "Moquette",
+      "Animals not allowed"
     ]
   },
   "apartment": {
-    "name": "Quadruple room",
-    "occupancy": "3 - 4 persons",
+    "name": "Quadruple room “Family”",
+    "occupancy": "3 - 4 persons | 29 m²",
     "description": "Our largest room consisting of two interconnecting double rooms. Perfect for a larger family or group.",
     "services": [
       "Balcony",
@@ -86,7 +95,9 @@
       "TV",
       "Shower",
       "Hairdryer",
-      "No smoking"
+      "No smoking",
+      "Moquette",
+      "Animals not allowed"
     ]
   },
   "natureSection": {
@@ -111,8 +122,13 @@
     },
     {
       "id": "tagliere",
-      "name": "Local Cold Cuts Platter",
+      "name": "Tyrolean Platter",
       "description": "The cold cuts platter is a delightful and traditional Italian dish that offers a selection of various and tasty cured meats. In our Tyrolean version of this dish, we add speck (smoked ham), cooked ham, salami, and various local cheeses from the area."
+    },
+    {
+      "id": "strudel",
+      "name": "Apple Strudel",
+      "description": "Originating from the heart of Central Europe and celebrated for its Austrian heritage, strudel embodies the perfect fusion of delicate pastry dough and exquisitely curated filling. The essence of our strudel resides in its filling, where succulent apple slices mingle with warm cinnamon, the sweetness of sugar, and the gentle embrace of raisins. Encased in its crispy golden exterior, every bite is a symphony of textures and flavors."
     },
     {
       "id": "kaiser",
@@ -125,6 +141,10 @@
       "description": "No store-bought cake can match the genuineness and authenticity of a homemade cake. It is a truly delightful experience that goes far beyond mere taste. It is a demonstration of love, dedication, and culinary art that makes each slice of homemade cake unique and unforgettable."
     }
   ],
+  "historySection": {
+    "title": "Where it all began",
+    "description": ""
+  },
   "shuttleSection": {
     "title": "Shuttle Service",
     "descriptionPart1": "The refuge is located near the ski lifts. However, our customers are offered a free shuttle service, which will take you to the ski lifts in the ",

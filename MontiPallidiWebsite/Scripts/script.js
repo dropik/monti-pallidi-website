@@ -1087,7 +1087,7 @@ function initAppearables() {
 function renderAppearables(appearables) {
     appearables.forEach(appearable => {
         const rect = appearable.getBoundingClientRect();
-        if (rect.y <= window.innerHeight * 0.7) {
+        if (rect.y <= window.innerHeight * 0.85) {
             appearable.classList.add("show");
         } else {
             appearable.classList.remove("show");

@@ -78,6 +78,11 @@
                 <span>@localization.Header.Rooms</span>
             </div>
         </div>
+        <div class="button button-text-dark no-icon" data-target="restaurant">
+            <div class="state-layer">
+                <span>@localization.Header.Restaurant</span>
+            </div>
+        </div>
         <div class="button button-text-dark no-icon" data-target="rifugio">
             <div class="state-layer">
                 <span>@localization.Header.Rifugio</span>
@@ -150,7 +155,7 @@
                     </ul>
                 </div>
             </div>
-            <a class="button button-filled-dark"
+            <a class="button button-filled"
                href="@bookingUrl"
                target="_blank"
                rel="noopener noreferrer">
@@ -193,7 +198,7 @@
                 </h2>
             </div>
             <div class="center-container button-container">
-                <a class="button button-filled-dark"
+                <a class="button button-filled"
                    href="@bookingUrl"
                    target="_blank"
                    rel="noopener noreferrer">
@@ -460,33 +465,6 @@
             </div>
         </div>
     </section>
-    <section id="rifugio">
-        <div class="background-container slider">
-            <div class="background-container slide active" data-slide="0"></div>
-            <div class="background-container slide" data-slide="1"></div>
-            <div class="overlay"></div>
-            <div class="controls">
-                <div class="slider-control active" data-slide="0">
-                    <div class="state-layer"></div>
-                </div>
-                <div class="slider-control" data-slide="1">
-                    <div class="state-layer"></div>
-                </div>
-            </div>
-        </div>
-        <div class="section-container">
-            <div class="center-container">
-                <div class="text-container">
-                    <h2>@localization.Header.Rifugio</h2>
-                    <div class="appearable">
-                        <h3>@localization.NatureSection.Title</h3>
-                        <p>@localization.NatureSection.Description</p>
-                    </div>
-                </div>
-            </div>
-            <div class="free-space-half"></div>
-        </div>
-    </section>
     <section id="restaurant">
         <div class="section-container">
             <h3>@localization.RestaurantSection.Title</h3>
@@ -515,6 +493,53 @@
                     }
                 </div>
             </div>
+        </div>
+    </section>
+    @{ 
+        @*<section id="history">
+            <div class="section-container">
+                <div class="row">
+                    <div class="col-span-1">
+                        <h2>@localization.Header.Rifugio</h2>
+                        <div class="appearable">
+                            <h3>@localization.HistorySection.Title</h3>
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-span-1">
+                        <div class="image-container card not-expandable"></div>
+                    </div>
+                </div>
+            </div>
+        </section>*@
+    }
+    <section id="rifugio">
+        <div class="background-container slider">
+            <div class="background-container slide active" data-slide="0"></div>
+            <div class="background-container slide" data-slide="1"></div>
+            <div class="overlay"></div>
+            <div class="controls">
+                <div class="slider-control active" data-slide="0">
+                    <div class="state-layer"></div>
+                </div>
+                <div class="slider-control" data-slide="1">
+                    <div class="state-layer"></div>
+                </div>
+            </div>
+        </div>
+        <div class="section-container">
+            <div class="center-container">
+                <div class="text-container">
+                    <h2>@localization.Header.Rifugio</h2>
+                    <div class="appearable">
+                        <h3>@localization.NatureSection.Title</h3>
+                        <p>@localization.NatureSection.Description</p>
+                    </div>
+                </div>
+            </div>
+            <div class="free-space-half"></div>
         </div>
     </section>
     <section id="shuttle">
@@ -720,24 +745,46 @@
     </section>
     <section id="refs">
         <div class="external">
-            <a id="fassa"
-               class="logo-container"
-               title="Val di Fassa"
-               href="https://www.fassa.com/"
-               target="_blank"
-               rel="noopener noreferrer"></a>
-            <a id="trentino"
-               class="logo-container"
-               title="Trentino"
-               href="https://www.visittrentino.info/"
-               target="_blank"
-               rel="noopener noreferrer"></a>
-            <a id="superski"
-               class="logo-container"
-               title="Dolomiti Superski"
-               href="https://www.dolomitisuperski.com/"
-               target="_blank"
-               rel="noopener noreferrer"></a>
+            <div class="row">
+                <a id="fassa"
+                   class="logo-container"
+                   title="Val di Fassa"
+                   href="https://www.fassa.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"></a>
+                <a id="trentino"
+                   class="logo-container"
+                   title="Trentino"
+                   href="https://www.visittrentino.info/"
+                   target="_blank"
+                   rel="noopener noreferrer"></a>
+                <a id="superski"
+                   class="logo-container"
+                   title="Dolomiti Superski"
+                   href="https://www.dolomitisuperski.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"></a>
+            </div>
+            <div class="row">
+                <a id="vfd"
+                   class="logo-container"
+                   title="Via Ferrata Dolomites"
+                   href="https://via-ferrata-dolomites.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"></a>
+                <a id="ssd"
+                   class="logo-container"
+                   title="Ski Safari Dolomites"
+                   href="https://ski-safari-dolomites.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"></a>
+                <a id="dd"
+                   class="logo-container"
+                   title="Discovery Dolomites"
+                   href="https://www.discoverydolomites.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"></a>
+            </div>
         </div>
         <div class="social">
             <a class="button button-text-dark icon-button"

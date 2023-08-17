@@ -1,11 +1,12 @@
 {
   "locale": "de",
   "head": {
-    "title": "Hütte in den Alpen (1850m)",
+    "title": "Hütte in den Alpen auf 1850 m",
     "description": "Wanderhütte im Fassatal. Bietet einen hervorragenden Ausgangspunkt für Wanderungen, Skifahren oder Klettern. Und es ist ein ruhiger Ort für einen Familienurlaub."
   },
   "header": {
     "rooms": "Zimmer",
+    "restaurant": "Restaurant",
     "rifugio": "Hütte",
     "activities": "Aktivitäten",
     "bookNow": "Jetzt buchen"
@@ -24,7 +25,7 @@
   },
   "doubleRoom": {
     "name": "Doppelzimmer",
-    "occupancy": "1 - 2 Personen",
+    "occupancy": "1 - 2 Personen | 13 m²",
     "description": "Ein helles Zimmer mit Bergblick und Balkon. Ideal für zwei Personen.",
     "services": [
       "Balkon",
@@ -32,24 +33,28 @@
       "Fernseher",
       "Dusche",
       "Fön",
-      "Rauchen verboten"
+      "Rauchen verboten",
+      "Moquette",
+      "Keine Tiere erlaubt"
     ]
   },
   "economyRoom": {
     "name": "Doppelzimmer economy",
-    "occupancy": "1 - 2 Personen",
+    "occupancy": "1 - 2 Personen | 12 m²",
     "description": "Die Variante des Doppelzimmers ohne Balkon.",
     "services": [
       "WLAN",
       "Fernseher",
       "Dusche",
       "Fön",
-      "Rauchen verboten"
+      "Rauchen verboten",
+      "Moquette",
+      "Keine Tiere erlaubt"
     ]
   },
   "tripleRoom": {
-    "name": "Dreibettzimmer",
-    "occupancy": "2 - 3 Personen",
+    "name": "Dreibettzimmer “Panorama”",
+    "occupancy": "2 - 3 Personen | 19 m²",
     "description": "Ein Dreibettzimmer mit einem Zusatzbett und Blick auf das Sellajoch ist ideal für eine Familie.",
     "services": [
       "Balkon",
@@ -59,13 +64,15 @@
       "Badewanne",
       "Fön",
       "Zugang für Menschen mit Behinderung",
-      "Rauchen verboten"
+      "Rauchen verboten",
+      "Moquette",
+      "Keine Tiere erlaubt"
     ]
   },
   "alpineRoom": {
     "name": "Dreibettzimmer “Alpin”",
-    "occupancy": "2 - 3 Personen",
-    "description": "Ein Zimmer mit einem Einzelbett und einem Etagenbett, das Kinder lieben werden.",
+    "occupancy": "2 - 3 Personen | 14 m²",
+    "description": "Ein Zimmer mit einem Etagenbett (2 Betten) und einem Einzelbett, das Kinder lieben werden.",
     "services": [
       "Balkon",
       "Stockbett",
@@ -73,12 +80,14 @@
       "Fernseher",
       "Dusche",
       "Fön",
-      "Rauchen verboten"
+      "Rauchen verboten",
+      "Moquette",
+      "Keine Tiere erlaubt"
     ]
   },
   "apartment": {
-    "name": "Vierbettzimmer",
-    "occupancy": "3 - 4 Personen",
+    "name": "Vierbettzimmer “Family”",
+    "occupancy": "3 - 4 Personen | 29 m²",
     "description": "Unser größtes Zimmer, bestehend aus zwei miteinander verbundenen Doppelzimmern. Perfekt für eine größere Familie oder eine Gruppe.",
     "services": [
       "Balkon",
@@ -86,7 +95,9 @@
       "Fernseher",
       "Dusche",
       "Fön",
-      "Rauchen verboten"
+      "Rauchen verboten",
+      "Moquette",
+      "Keine Tiere erlaubt"
     ]
   },
   "natureSection": {
@@ -111,8 +122,13 @@
     },
     {
       "id": "tagliere",
-      "name": "Brett mit lokalen Wurstwaren",
+      "name": "Tiroles Brett",
       "description": "Das Brett mit lokalen Wurstwaren ist ein köstliches und traditionelles italienisches Gericht, das eine Auswahl an verschiedenen und leckeren Wurstwaren bietet. In unserer Tiroler Version dieses Gerichts fügen wir Speck (geräucherten Schinken), gekochten Schinken, Salami und verschiedene lokale Käsesorten aus der Region hinzu."
+    },
+    {
+      "id": "strudel",
+      "name": "Apfelstrudel",
+      "description": "Ursprünglich aus dem Herzen Mitteleuropas stammend und für sein österreichisches Erbe bekannt, verkörpert der Strudel die perfekte Fusion aus zarter Teig und exquisit zubereiteter Füllung. Die Essenz unseres Strudels liegt in seiner Füllung, in der saftige Apfelscheiben mit warmem Zimt, der Süße des Zuckers und der sanften Umarmung von Rosinen verschmelzen. Umhüllt von seiner knusprig goldenen Hülle, ist jeder Bissen eine Symphonie aus Texturen und Geschmacksrichtungen."
     },
     {
       "id": "kaiser",
@@ -125,6 +141,10 @@
       "description": "Keine im Geschäft gekaufte Torte kann die Echtheit und Authentizität einer hausgemachten Torte erreichen. Es ist eine wahrhaft köstliche Erfahrung, die weit über den einfachen Geschmack hinausgeht. Es ist eine Demonstration von Liebe, Hingabe und kulinarischer Kunst, die jede Scheibe hausgemachter Torte einzigartig und unvergesslich macht."
     }
   ],
+  "historySection": {
+    "title": "Wo alles begann",
+    "description": ""
+  },
   "shuttleSection": {
     "title": "Shuttleservice",
     "descriptionPart1": "Unsere Hütte befindet sich in der Nähe der Skilifte. Dennoch bieten wir unseren Gästen einen kostenlosen Shuttleservice, der euch zu den Liftanlagen in den Orten ",
