@@ -2193,7 +2193,6 @@ header.show-actions .button-outlined-dark:active .state-layer {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
     background-color: var(--inverseSurface);
     padding-left: 4rem;
     padding-right: 4rem;
@@ -2204,9 +2203,14 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     #refs .external {
         display: flex;
-        align-items: center;
+        flex-direction: column;
         flex-wrap: wrap;
         gap: 4rem;
+    }
+
+    #refs .external .row {
+        gap: 4rem;
+        align-items: center;
     }
 
     #refs #fassa {
@@ -2225,6 +2229,24 @@ header.show-actions .button-outlined-dark:active .state-layer {
         background-image: url("/images/dolomiti_superski.png");
         width: 150px;
         height: 38px;
+    }
+
+    #refs #vfd {
+        background-image: url("/images/vfd.png");
+        width: 183px;
+        height: 30px;
+    }
+
+    #refs #ssd {
+        background-image: url("/images/ssd.png");
+        width: 183px;
+        height: 30px;
+    }
+
+    #refs #dd {
+        background-image: url("/images/dd.png");
+        width: 183px;
+        height: 30px;
     }
 
 .error-container {
@@ -2784,5 +2806,16 @@ header.show-actions .button-outlined-dark:active .state-layer {
     #refs {
         padding-top: 4rem;
         padding-bottom: 4rem;
+        flex-direction: column-reverse;
+        gap: 8rem;
+    }
+
+    #refs .external {
+        align-items: flex-start;
+    }
+
+    #refs .external .row {
+        flex-direction: row;
+        flex-wrap: wrap;
     }
 }

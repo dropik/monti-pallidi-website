@@ -256,6 +256,7 @@
     <Content Include="Images\ciaspole.jpg" />
     <Content Include="Images\climbing.jpg" />
     <Content Include="Images\cycling.jpg" />
+    <Content Include="Images\dd.png" />
     <Content Include="Images\de\logo_main.png" />
     <Content Include="Images\de\logo_shrinked.png" />
     <Content Include="Images\de\logo_shrinked_light.png" />
@@ -302,6 +303,7 @@
     <Content Include="Images\ski.jpg" />
     <Content Include="Images\ski_alpinism.jpg" />
     <Content Include="Images\spatzle.jpg" />
+    <Content Include="Images\ssd.png" />
     <Content Include="Images\strudel.jpg" />
     <Content Include="Images\tagliere.jpg" />
     <Content Include="Images\trekking.jpg" />
@@ -312,6 +314,7 @@
     <Content Include="Images\triple_3.jpg" />
     <Content Include="Images\uk.png" />
     <Content Include="Images\val_di_fassa.png" />
+    <Content Include="Images\vfd.png" />
     <Content Include="Images\walks.jpg" />
     <Content Include="Images\wellness.jpg" />
     <Content Include="robots.txt" />
