@@ -17,12 +17,22 @@ namespace MontiPallidiWebsiteCore.Controllers
         {
             ViewBag.RecaptchaSiteKey = _secrets.RecaptchaSiteKey;
             ViewBag.MapsApiKey = _secrets.MapsApiKey;
+            var localization = (Localization)ViewBag.Localization;
+            if (localization != null)
+            {
+                ViewBag.Title = $"Monti Pallidi - {localization.Head.Title}";
+            }
 
-			return View();
+            return View();
         }
 
         public IActionResult Error()
         {
+            var localization = (Localization)ViewBag.Localization;
+            if (localization != null)
+            {
+                ViewBag.Title = localization.Error.Title;
+            }
             return View("Error");
         }
     }
