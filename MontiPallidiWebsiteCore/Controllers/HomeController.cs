@@ -1,32 +1,24 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using MontiPallidiWebsiteCore.Models;
-using System.Diagnostics;
 
 namespace MontiPallidiWebsiteCore.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly Secrets _secrets;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(IOptions<Secrets> secrets)
         {
-            _logger = logger;
+            _secrets = secrets.Value;
         }
 
         public IActionResult Index()
         {
-            return View();
-        }
+            ViewBag.RecaptchaSiteKey = _secrets.RecaptchaSiteKey;
+            ViewBag.MapsApiKey = _secrets.MapsApiKey;
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+			return View();
         }
     }
 }
