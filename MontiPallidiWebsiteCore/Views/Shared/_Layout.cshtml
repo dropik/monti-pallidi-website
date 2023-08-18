@@ -1,6 +1,5 @@
 ﻿<!DOCTYPE html>
 @using MontiPallidiWebsiteCore.Models
-@using Recaptcha.Web.Mvc
 
 @{
     var localization = (Localization)ViewBag.Localization;
@@ -51,7 +50,7 @@
     <link rel="stylesheet" href="~/css/fontawesome/css/all.css" />
     @if (ViewBag.IsErrorPage == null || !ViewBag.IsErrorPage)
     {
-        @Html.RecaptchaApiScript(language: localization.Locale)
+        <script src="https://www.google.com/recaptcha/api.js?hl=@localization.Locale" async defer></script>
     }
 </head>
 <body>

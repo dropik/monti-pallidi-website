@@ -1,8 +1,6 @@
 using MontiPallidiWebsiteCore.Filters;
 using MontiPallidiWebsiteCore.Models;
 
-using Recaptcha.Web.Configuration;
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -10,7 +8,6 @@ builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add<LocalizationFilter>();
 });
-RecaptchaConfigurationManager.SetConfiguration(builder.Configuration);
 builder.Services.Configure<Secrets>(builder.Configuration);
 
 var app = builder.Build();

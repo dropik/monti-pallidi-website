@@ -959,13 +959,14 @@ async function sendEmail() {
             console.log("Email sent!");
             formState.update(formState.name, formState.email, formState.body, formState.recaptchaToken, "sent");
         } else {
-            const json = await response.json();
-            const errorMessage = `Error occured while sending email: ${JSON.stringify(json)}`;
+            const text = await response.text();
+            const errorMessage = `Error occured while sending email: ${text}`;
             console.error(errorMessage);
             formState.update(formState.name, formState.email, formState.body, formState.recaptchaToken, "compiling");
             errorState.update(errorMessage, true);
         }
     } catch (exception) {
+        console.log(exception);
         const errorMessage = `Error occured while sending email: ${JSON.stringify(exception)}`;
         console.error(errorMessage);
         formState.update(formState.name, formState.email, formState.body, formState.recaptchaToken, "compiling");
