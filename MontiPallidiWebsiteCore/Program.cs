@@ -11,11 +11,11 @@ builder.Services.AddControllersWithViews(options =>
 builder.Services.Configure<Secrets>(builder.Configuration);
 
 var app = builder.Build();
+app.UseExceptionHandler("/Home/Error");
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
