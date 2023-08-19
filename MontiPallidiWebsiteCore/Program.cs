@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Rewrite;
 using MontiPallidiWebsiteCore.Filters;
 using MontiPallidiWebsiteCore.Models;
+using System.Net;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +11,16 @@ builder.Services.AddControllersWithViews(options =>
     options.Filters.Add<LocalizationFilter>();
 });
 builder.Services.Configure<Secrets>(builder.Configuration);
+builder.Services.AddHsts(options =>
+{
+    options.Preload = true;
+    options.IncludeSubDomains = true;
+    options.MaxAge = TimeSpan.FromDays(60);
+});
+builder.Services.AddHttpsRedirection(options =>
+{
+    options.RedirectStatusCode = (int)HttpStatusCode.TemporaryRedirect;
+});
 
 var app = builder.Build();
 app.UseExceptionHandler("/Home/Error");
@@ -16,7 +28,6 @@ app.UseExceptionHandler("/Home/Error");
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -24,6 +35,10 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+
+var rewriteOptions = new RewriteOptions();
+rewriteOptions.AddRedirectToNonWww();
+app.UseRewriter(rewriteOptions);
 
 app.UseAuthorization();
 
