@@ -2296,6 +2296,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
             height: 30px;
             z-index: 9999;
             margin-left: 0.75rem;
+            flex-shrink: 1;
         }
 
             header .logo-container.it {
