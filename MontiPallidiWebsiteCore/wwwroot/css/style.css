@@ -844,6 +844,12 @@ i {
     z-index: 9999;
 }
 
+    .snackbar .message {
+        width: 22.5rem;
+        white-space: pre-line;
+        overflow-wrap: break-word;
+    }
+
     .snackbar.show {
         transition: opacity 0.3s var(--emphasizedDecelerate), transform 0.3s var(--emphasizedDecelerate);
         transform: none;
@@ -2208,10 +2214,10 @@ header.show-actions .button-outlined-dark:active .state-layer {
         gap: 4rem;
     }
 
-    #refs .external .row {
-        gap: 4rem;
-        align-items: center;
-    }
+        #refs .external .row {
+            gap: 4rem;
+            align-items: center;
+        }
 
     #refs #fassa {
         background-image: url("/images/val_di_fassa.png");
@@ -2810,12 +2816,12 @@ header.show-actions .button-outlined-dark:active .state-layer {
         gap: 8rem;
     }
 
-    #refs .external {
-        align-items: flex-start;
-    }
+        #refs .external {
+            align-items: flex-start;
+        }
 
-    #refs .external .row {
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
+            #refs .external .row {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
 }
