@@ -2293,8 +2293,9 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
         header .logo-container {
             width: 260px;
-            height: 61px;
+            height: 30px;
             z-index: 9999;
+            margin-left: 0.75rem;
         }
 
             header .logo-container.it {
@@ -2358,7 +2359,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
             header.show-actions .logo-container,
             header.shrinked .logo-container {
                 width: 260px;
-                height: 61px;
+                height: 30px;
+                background-position: bottom;
             }
 
                 header.show-actions .logo-container.it,
