@@ -1242,13 +1242,8 @@ header.show-actions .button-outlined-dark:active .state-layer {
             max-width: 35rem;
         }
 
-        #rooms .room-card h5 {
-            font-family: 'Roboto Medium';
-            font-size: 1rem;
-            font-weight: normal;
-            line-height: 1.5rem;
-            letter-spacing: 0.15px;
-            margin-bottom: 0;
+        #rooms .room-card .services {
+            padding-top: 1rem;
         }
 
         #rooms .room-card .services p {
