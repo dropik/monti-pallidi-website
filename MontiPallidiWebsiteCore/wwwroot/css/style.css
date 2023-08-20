@@ -1053,12 +1053,12 @@ header.show-actions .button-outlined-dark:active .state-layer {
 }
 
     #main .background-container {
-        background-image: url("/images/background_main.jpg");
+        background-image: url("/images/background_main.jpg?v1.0.0");
         height: 1300px;
     }
 
         #main .background-container .overlay {
-            background: linear-gradient( 180deg, #4a4c55 0%, rgba(127, 127, 127, 0) 23%, rgba(127, 127, 127, 0) 62%, #3a3a3a 81% );
+            background-color: rgba(0, 0, 0, 0.2);
         }
 
     #main .headline-container {
@@ -2463,7 +2463,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
     }
 
         #main .background-container {
-            background-image: url("/images/background_main_mobile.jpg");
+            background-image: url("/images/background_main_mobile.jpg?v=1.0.0");
         }
 
         #main .headline-container {
