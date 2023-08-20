@@ -150,8 +150,7 @@ html {
 }
 
 .dish-card h5::selection,
-#contacts h2::selection,
-#contacts h4::selection {
+#contacts span::selection {
     background-color: var(--darkPrimary);
 }
 
@@ -2130,10 +2129,14 @@ header.show-actions .button-outlined-dark:active .state-layer {
         display: none;
     }
 
-    #contactUs .send-success-message h3 {
+    #contactUs .send-success-message span {
         color: var(--onSurfaceVariant);
         text-align: center;
         margin-top: 1rem;
+        font-size: 1.5rem;
+        font-weight: normal;
+        line-height: 2rem;
+        transition: color 0.2s;
     }
 
     #contactUs .send-success-message i {
@@ -2148,11 +2151,12 @@ header.show-actions .button-outlined-dark:active .state-layer {
     align-items: center;
 }
 
-    #contacts h2 {
+    #contacts span.title {
         font-size: 2rem;
         line-height: 2.5rem;
         color: var(--onSurfaceVariant);
-        padding-top: 2rem;
+        padding-top: 3rem;
+        padding-bottom: 1rem;
     }
 
     #contacts .bottom-container {
@@ -2182,13 +2186,15 @@ header.show-actions .button-outlined-dark:active .state-layer {
         height: 60px;
     }
 
-    #contacts h4 {
+    #contacts span.address {
         flex-basis: 40%;
         font-size: 0.875rem;
         line-height: 1.25rem;
         font-family: "Roboto Medium", sans-serif;
         color: var(--onSurfaceVariant);
         padding-left: 2rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
     }
 
 #refs {
@@ -2803,7 +2809,7 @@ header.show-actions .button-outlined-dark:active .state-layer {
         height: 140px;
     }
 
-    #contacts h4 {
+    #contacts span.address {
         padding-left: 0;
         flex-basis: unset;
     }
