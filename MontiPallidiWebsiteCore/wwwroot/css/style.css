@@ -201,24 +201,10 @@ header {
         height: 174px;
         flex-shrink: 0;
         margin-right: 2rem;
-        transition: background-image 0.2s;
+        transition: filter 0.2s;
+        background-image: url("/images/logo_main.svg");
+        filter: invert(100%) sepia(3%) saturate(13%) hue-rotate(344deg) brightness(103%) contrast(103%);
     }
-
-        header .logo-container.it {
-            background-image: url("/images/it/logo_main.png");
-        }
-
-        header .logo-container.en {
-            background-image: url("/images/en/logo_main.png");
-        }
-
-        header .logo-container.de {
-            background-image: url("/images/de/logo_main.png");
-        }
-
-        header .logo-container.ru {
-            background-image: url("/images/ru/logo_main.png");
-        }
 
     header .actions {
         display: flex;
@@ -261,36 +247,21 @@ header.show-actions {
         z-index: 9999;
     }
 
-        header.show-actions .logo-container.it {
-            background-image: url("/images/it/logo_shrinked.png");
-        }
+    header.show-actions .logo-container,
+    header.shrinked .logo-container,
+    .winter header.show-actions .logo-container,
+    .winter header.shrinked .logo-container {
+        background-image: url("/images/logo_shrinked.svg");
+    }
 
-        header.show-actions .logo-container.en {
-            background-image: url("/images/en/logo_shrinked.png");
-        }
+    header.show-actions .logo-container,
+    header.shrinked .logo-container {
+        filter: invert(34%) sepia(27%) saturate(1698%) hue-rotate(308deg) brightness(82%) contrast(94%);
+    }
 
-        header.show-actions .logo-container.de {
-            background-image: url("/images/de/logo_shrinked.png");
-        }
-
-        header.show-actions .logo-container.ru {
-            background-image: url("/images/ru/logo_shrinked.png");
-        }
-
-.winter header.show-actions .logo-container.it {
-    background-image: url("/images/it/logo_shrinked_winter.png");
-}
-
-.winter header.show-actions .logo-container.en {
-    background-image: url("/images/en/logo_shrinked_winter.png");
-}
-
-.winter header.show-actions .logo-container.de {
-    background-image: url("/images/de/logo_shrinked_winter.png");
-}
-
-.winter header.show-actions .logo-container.ru {
-    background-image: url("/images/ru/logo_shrinked_winter.png");
+.winter header.show-actions .logo-container,
+.winter header.shrinked .logo-container {
+    filter: invert(25%) sepia(97%) saturate(896%) hue-rotate(193deg) brightness(101%) contrast(89%);
 }
 
 header.show-actions #showAppBar {
@@ -341,38 +312,6 @@ header.shrinked {
         width: 314px;
         height: 73px;
     }
-
-        header.shrinked .logo-container.it {
-            background-image: url("/images/it/logo_shrinked.png");
-        }
-
-        header.shrinked .logo-container.en {
-            background-image: url("/images/en/logo_shrinked.png");
-        }
-
-        header.shrinked .logo-container.de {
-            background-image: url("/images/de/logo_shrinked.png");
-        }
-
-        header.shrinked .logo-container.ru {
-            background-image: url("/images/ru/logo_shrinked.png");
-        }
-
-.winter header.shrinked .logo-container.it {
-    background-image: url("/images/it/logo_shrinked_winter.png");
-}
-
-.winter header.shrinked .logo-container.en {
-    background-image: url("/images/en/logo_shrinked_winter.png");
-}
-
-.winter header.shrinked .logo-container.de {
-    background-image: url("/images/de/logo_shrinked_winter.png");
-}
-
-.winter header.shrinked .logo-container.ru {
-    background-image: url("/images/ru/logo_shrinked_winter.png");
-}
 
 header.shrinked .actions {
     padding-top: 0;
@@ -1245,9 +1184,9 @@ header.show-actions .button-outlined-dark:active .state-layer {
             padding-top: 1rem;
         }
 
-        #rooms .room-card .services p {
-            margin-bottom: 2rem;
-        }
+            #rooms .room-card .services p {
+                margin-bottom: 2rem;
+            }
 
         #rooms .room-card span {
             font-size: 0.875rem;
@@ -2181,9 +2120,10 @@ header.show-actions .button-outlined-dark:active .state-layer {
 
     #contacts .logo-container,
     .error-container .logo-container {
-        background-image: url("/images/logo_dark.png");
-        width: 74px;
-        height: 60px;
+        background-image: url("/images/gnomo.svg");
+        filter: invert(18%) sepia(92%) saturate(123%) hue-rotate(314deg) brightness(103%) contrast(81%);
+        width: 100px;
+        height: 81px;
     }
 
     #contacts span.address {
@@ -2299,23 +2239,12 @@ header.show-actions .button-outlined-dark:active .state-layer {
             z-index: 9999;
             margin-left: 0.75rem;
             flex-shrink: 1;
+            background-image: url("/images/logo_shrinked.svg");
         }
 
-            header .logo-container.it {
-                background-image: url("/images/it/logo_shrinked_light.png");
-            }
-
-            header .logo-container.en {
-                background-image: url("/images/en/logo_shrinked_light.png");
-            }
-
-            header .logo-container.de {
-                background-image: url("/images/de/logo_shrinked_light.png");
-            }
-
-            header .logo-container.ru {
-                background-image: url("/images/ru/logo_shrinked_light.png");
-            }
+        header:not(.shrinked):not(.show-actions) .logo-container {
+            filter: invert(100%) sepia(3%) saturate(13%) hue-rotate(344deg) brightness(103%) contrast(103%);
+        }
 
         header .actions {
             position: fixed;
@@ -2365,46 +2294,6 @@ header.show-actions .button-outlined-dark:active .state-layer {
                 height: 30px;
                 background-position: bottom;
             }
-
-                header.show-actions .logo-container.it,
-                header.shrinked .logo-container.it {
-                    background-image: url("/images/it/logo_shrinked.png");
-                }
-
-                header.show-actions .logo-container.en,
-                header.shrinked .logo-container.en {
-                    background-image: url("/images/en/logo_shrinked.png");
-                }
-
-                header.show-actions .logo-container.de,
-                header.shrinked .logo-container.de {
-                    background-image: url("/images/de/logo_shrinked.png");
-                }
-
-                header.show-actions .logo-container.ru,
-                header.shrinked .logo-container.ru {
-                    background-image: url("/images/ru/logo_shrinked.png");
-                }
-
-    .winter header.show-actions .logo-container.it,
-    .winter header.shrinked .logo-container.it {
-        background-image: url("/images/it/logo_shrinked_winter.png");
-    }
-
-    .winter header.show-actions .logo-container.en,
-    .winter header.shrinked .logo-container.en {
-        background-image: url("/images/en/logo_shrinked_winter.png");
-    }
-
-    .winter header.show-actions .logo-container.de,
-    .winter header.shrinked .logo-container.de {
-        background-image: url("/images/de/logo_shrinked_winter.png");
-    }
-
-    .winter header.show-actions .logo-container.ru,
-    .winter header.shrinked .logo-container.ru {
-        background-image: url("/images/ru/logo_shrinked_winter.png");
-    }
 
     header.shrinked #languagesMenuButton {
         display: block;
