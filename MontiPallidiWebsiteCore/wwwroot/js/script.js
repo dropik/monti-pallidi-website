@@ -143,7 +143,9 @@ function initHeaderActions() {
             return;
         }
 
-        action.addEventListener("click", (_) => {
+        action.addEventListener("click", (event) => {
+            event.preventDefault();
+
             const bodyRect = document.body.getBoundingClientRect();
             const rect = target.getBoundingClientRect();
             const offset = rect.y - bodyRect.y - getHeaderHeight();
