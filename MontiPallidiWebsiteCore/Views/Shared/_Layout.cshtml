@@ -3,6 +3,7 @@
 
 @{
     var localization = (Localization)ViewBag.Localization;
+    var availableLocales = new List<string>() { "it", "de", "en", "ru" };
 }
 <html lang="@localization.Locale">
 <head>
@@ -18,11 +19,18 @@
     <meta name="description"
           content="@localization.Head.Description" />
 
-    <link rel="alternate" href="https://montipallidi.it/" hreflang="x-default" />
-    <link rel="alternate" href="https://montipallidi.it/it" hreflang="it" />
-    <link rel="alternate" href="https://montipallidi.it/de" hreflang="de" />
-    <link rel="alternate" href="https://montipallidi.it/en" hreflang="en" />
-    <link rel="alternate" href="https://montipallidi.it/ru" hreflang="ru" />
+    @if (Context.Request.Path != "/")
+    {
+        <link rel="canonical" href="https://montipallidi.it/" />
+    }
+    <link rel="alternate" href="https://montipallidi.it/" hreflang="@localization.Locale" />
+    @foreach(var locale in availableLocales)
+    {
+        if (locale != localization.Locale)
+        {
+            <link rel="alternate" href="https://montipallidi.it/@locale" hreflang="@locale" />
+        }
+    }
 
     <meta property="og:title"
           content="Monti Pallidi - @localization.Head.Title" />
