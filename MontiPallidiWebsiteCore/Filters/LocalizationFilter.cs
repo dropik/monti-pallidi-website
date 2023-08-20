@@ -15,14 +15,15 @@ namespace MontiPallidiWebsiteCore.Filters
             private const string LOCALE_PATH = "l10n/{0}.json";
             private const string DEFAULT_LOCALE = "it";
             private const string LOCALE_COOKIE = "locale";
-            private const string LOCALE_QUERY = "locale";
 
             public void OnActionExecuted(ActionExecutedContext context) { }
 
             public void OnActionExecuting(ActionExecutingContext context)
             {
                 var httpContext = context.HttpContext;
-                string locale = httpContext.Request.Query[LOCALE_QUERY];
+                var path = httpContext.Request.Path;
+                var pathParts = (path.Value ?? "").Split("/", StringSplitOptions.RemoveEmptyEntries);
+                string locale = pathParts.Length > 0 ? pathParts[0] : "";
                 locale = DeduceLocale(locale, httpContext);
                 httpContext.Response.Cookies.Append(LOCALE_COOKIE, locale);
 
@@ -90,7 +91,7 @@ namespace MontiPallidiWebsiteCore.Filters
 
             private static bool IsLocaleValid(string locale)
             {
-                return locale != null && File.Exists(string.Format(LOCALE_PATH, locale));
+                return !string.IsNullOrWhiteSpace(locale) && File.Exists(string.Format(LOCALE_PATH, locale));
             }
         }
     }

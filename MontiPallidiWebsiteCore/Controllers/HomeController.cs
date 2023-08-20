@@ -4,6 +4,7 @@ using MontiPallidiWebsiteCore.Models;
 
 namespace MontiPallidiWebsiteCore.Controllers
 {
+    [Route("")]
     public class HomeController : Controller
     {
         private readonly Secrets _secrets;
@@ -13,7 +14,9 @@ namespace MontiPallidiWebsiteCore.Controllers
             _secrets = secrets.Value;
         }
 
-        public IActionResult Index()
+        [HttpGet]
+        [HttpGet("{locale}")]
+        public IActionResult Index(string? locale)
         {
             ViewBag.RecaptchaSiteKey = _secrets.RecaptchaSiteKey;
             ViewBag.MapsApiKey = _secrets.MapsApiKey;
@@ -26,6 +29,7 @@ namespace MontiPallidiWebsiteCore.Controllers
             return View();
         }
 
+        [HttpGet("error")]
         public IActionResult Error()
         {
             var localization = (Localization)ViewBag.Localization;

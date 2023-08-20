@@ -23,7 +23,7 @@ builder.Services.AddHttpsRedirection(options =>
 });
 
 var app = builder.Build();
-app.UseExceptionHandler("/Home/Error");
+app.UseExceptionHandler("/error");
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
