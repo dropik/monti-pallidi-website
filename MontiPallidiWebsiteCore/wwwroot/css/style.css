@@ -186,10 +186,10 @@ header {
     justify-content: space-between;
     align-items: center;
     z-index: 9999;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-    padding-left: 4rem;
-    padding-right: 4rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
     top: 0;
     left: 0;
     right: 0;
