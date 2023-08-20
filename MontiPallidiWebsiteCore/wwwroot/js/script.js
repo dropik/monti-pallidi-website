@@ -1,7 +1,7 @@
 ﻿const MOBILE_BREAKPOINT = 1100;
 const LAPTOP_BREAKPOINT = 1550;
-const DESKTOP_HEADER_HEIGHT = 137;
-const MOBILE_HEADER_HEIGHT = 93;
+const DESKTOP_HEADER_HEIGHT = 105;
+const MOBILE_HEADER_HEIGHT = 72;
 
 window.onload = function () {
     if (window.location.href.includes("?locale")) {
