@@ -46,13 +46,15 @@ namespace MontiPallidiWebsiteCore.Controllers.Api
                 var port = _secrets.SmtpPort;
                 var username = _secrets.SmtpUsername;
                 var password = _secrets.SmtpPassword;
-                var myName = _secrets.RequestReceiverName;
+                var senderName = _secrets.RequestSenderName;
+                var destinationName = _secrets.RequestDestinationName;
+                var destinationAddress = _secrets.RequestDestinationAddress;
 
                 await client.ConnectAsync(server, port, MailKit.Security.SecureSocketOptions.SslOnConnect);
                 await client.AuthenticateAsync(username, password);
                 var message = new MimeMessage();
-                message.From.Add(new MailboxAddress("Richieste", username));
-                message.To.Add(new MailboxAddress(myName, username));
+                message.From.Add(new MailboxAddress(senderName, username));
+                message.To.Add(new MailboxAddress(destinationName, destinationAddress));
                 message.Subject = $"Nuova richiesta da {email.Name}";
                 message.Body = new TextPart("html")
                 {
