@@ -1,8 +1,9 @@
 ﻿<!DOCTYPE html>
-@using MontiPallidiWebsite.Models
+@using MontiPallidiWebsiteCore.Models
 
 @{
     var localization = (Localization)ViewBag.Localization;
+    var availableLocales = new List<string>() { "it", "de", "en", "ru" };
 }
 <html lang="@localization.Locale">
 <head>
@@ -18,22 +19,32 @@
     <meta name="description"
           content="@localization.Head.Description" />
 
-    <link rel="canonical" href="https://www.montipallidi.it/" />
+    @if (Context.Request.Path != "/")
+    {
+        <link rel="canonical" href="https://montipallidi.it/" />
+    }
+    <link rel="alternate" href="https://montipallidi.it/" hreflang="@localization.Locale" />
+    @foreach(var locale in availableLocales)
+    {
+        if (locale != localization.Locale)
+        {
+            <link rel="alternate" href="https://montipallidi.it/@locale" hreflang="@locale" />
+        }
+    }
 
     <meta property="og:title"
           content="Monti Pallidi - @localization.Head.Title" />
-    <meta property="og:url" content="https://www.montipallidi.it/" />
+    <meta property="og:url" content="https://montipallidi.it/" />
     <meta property="og:description"
           content="@localization.Head.Description" />
     <!--todo: change link on production-->
     <meta property="og:image"
-          content="https://static.wixstatic.com/media/43bef5_325317ddf44d4d4382f7f4b055dfb3b2.jpg/v1/fill/w_484,h_300,al_c,q_80,usm_0.66_1.00_0.01/43bef5_325317ddf44d4d4382f7f4b055dfb3b2.jpg" />
+          content="https://montipallidi.it/images/monti-pallidi-og-image.jpg" />
     <meta property="og:type" content="website" />
 
     <meta name="fb_admins_meta_tag" content="rifugiomontipallidi" />
     <meta property="fb:admins" content="rifugiomontipallidi" />
 
-    <!--todo: verify in google search console if that's still valid-->
     <meta name="google-site-verification"
           content="Wr_v3UKJhyX10UP-tEuX8ll6tIyxoSmFMnrxWGR_7k0" />
 
@@ -44,17 +55,20 @@
           content="@localization.Head.Description" />
     <!--todo: change link on production-->
     <meta name="twitter:image"
-          content="https://static.wixstatic.com/media/43bef5_325317ddf44d4d4382f7f4b055dfb3b2.jpg/v1/fill/w_484,h_300,al_c,q_80,usm_0.66_1.00_0.01/43bef5_325317ddf44d4d4382f7f4b055dfb3b2.jpg" />
+          content="https://montipallidi.it/images/monti-pallidi-og-image.jpg" />
 
-    @Styles.Render("~/bundle/styles")
-    @Styles.Render("~/styles/fontawesome/css/all")
+    <link rel="stylesheet" href="~/css/style.css?v=1.0.11" />
+    <link rel="stylesheet" href="~/css/fontawesome/css/all.css?v=1.0.0" />
+    @if (ViewBag.IsErrorPage == null || !ViewBag.IsErrorPage)
+    {
+        <script src="https://www.google.com/recaptcha/api.js?hl=@localization.Locale" async defer></script>
+    }
 </head>
 <body>
     @RenderBody()
     @if (ViewBag.IsErrorPage == null || !ViewBag.IsErrorPage)
     {
-        @Scripts.Render("~/bundle/scripts")
-        @RenderSection("scripts", required: false)
+        <script src="~/js/script.js?v=1.0.2"></script>
     }
 </body>
 </html>

@@ -1,86 +1,98 @@
-﻿using MontiPallidiWebsite.Models;
-using Newtonsoft.Json;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
+using MontiPallidiWebsiteCore.Models;
 using System.Globalization;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using System.Text.Json;
 
-namespace MontiPallidiWebsite.Filters
+namespace MontiPallidiWebsiteCore.Filters
 {
-    public class LocalizationFilter : ActionFilterAttribute
+    public class LocalizationFilter : TypeFilterAttribute
     {
-        private const string LOCALE_PATH = "~/l10n/{0}.json";
-        private const string DEFAULT_LOCALE = "it";
-        private const string LOCALE_COOKIE = "locale";
-        private const string LOCALE_QUERY = "locale";
+        public LocalizationFilter() : base(typeof(LocalizationFilterImpl)) { }
 
-        public override void OnActionExecuting(ActionExecutingContext filterContext)
+        private class LocalizationFilterImpl : IActionFilter
         {
-            var httpContext = filterContext.HttpContext;
-            var locale = httpContext.Request.QueryString[LOCALE_QUERY];
-            locale = DeduceLocale(locale, httpContext);
-            httpContext.Response.SetCookie(new HttpCookie(LOCALE_COOKIE, locale));
+            private const string LOCALE_PATH = "l10n/{0}.json";
+            private const string DEFAULT_LOCALE = "it";
+            private const string LOCALE_COOKIE = "locale";
 
-            var localization = new Localization();
-            using (var sr = System.IO.File.OpenText(httpContext.Server.MapPath(string.Format(LOCALE_PATH, locale))))
+            public void OnActionExecuted(ActionExecutedContext context) { }
+
+            public void OnActionExecuting(ActionExecutingContext context)
             {
-                var json = sr.ReadToEnd();
-                localization = JsonConvert.DeserializeObject<Localization>(json);
-            }
-            filterContext.Controller.ViewBag.Localization = localization;
+                var httpContext = context.HttpContext;
+                var path = httpContext.Request.Path;
+                var pathParts = (path.Value ?? "").Split("/", StringSplitOptions.RemoveEmptyEntries);
+                string locale = pathParts.Length > 0 ? pathParts[0] : "";
+                locale = DeduceLocale(locale, httpContext);
+                httpContext.Response.Cookies.Append(LOCALE_COOKIE, locale);
 
-            base.OnActionExecuting(filterContext);
-        }
-
-        private string DeduceLocale(string locale, HttpContextBase httpContext)
-        {
-            if (IsLocaleValid(locale, httpContext))
-            {
-                return locale;
-            }
-
-            locale = httpContext.Request.Cookies[LOCALE_COOKIE]?.Value;
-            if (IsLocaleValid(locale, httpContext))
-            {
-                return locale;
-            }
-
-            var acceptLanguage = httpContext.Request.Headers["Accept-Language"];
-            if (acceptLanguage != null)
-            {
-                var foundLocales = acceptLanguage.Split(',')
-                    .Select(g =>
-                    {
-                        var groupSplit = g.Split(new string[] { ";q=" }, System.StringSplitOptions.RemoveEmptyEntries);
-                        return new
-                        {
-                            Locale = groupSplit[0],
-                            Quality = groupSplit.Length > 1 ? double.Parse(groupSplit[1], CultureInfo.InvariantCulture) : 1,
-                        };
-                    })
-                    .OrderByDescending(l => l.Quality);
-
-                foreach (var foundLocale in foundLocales)
+                var localization = new Localization();
+                using (var sr = File.OpenText(string.Format(LOCALE_PATH, locale)))
                 {
-                    try
+                    var json = sr.ReadToEnd();
+                    localization = JsonSerializer.Deserialize<Localization>(json, new JsonSerializerOptions
                     {
-                        var culture = new CultureInfo(foundLocale.Locale);
-                        locale = culture.TwoLetterISOLanguageName;
-                        if (IsLocaleValid(locale, httpContext))
-                        {
-                            return locale;
-                        }
-                    }
-                    catch (System.Exception) { }
+                        PropertyNameCaseInsensitive = true,
+                    });
+                }
+
+                if (typeof(Controller).IsAssignableFrom(context.Controller.GetType()))
+                {
+                    ((Controller)context.Controller).ViewBag.Localization = localization;
                 }
             }
 
-            return DEFAULT_LOCALE;
-        }
+            private static string DeduceLocale(string locale, HttpContext httpContext)
+            {
+                if (IsLocaleValid(locale))
+                {
+                    return locale;
+                }
 
-        private bool IsLocaleValid(string locale, HttpContextBase httpContext)
-        {
-            return locale != null && System.IO.File.Exists(httpContext.Server.MapPath(string.Format(LOCALE_PATH, locale)));
+                locale = httpContext.Request.Cookies[LOCALE_COOKIE] ?? "";
+                if (IsLocaleValid(locale))
+                {
+                    return locale;
+                }
+
+                string acceptLanguage = httpContext.Request.Headers["Accept-Language"];
+                if (string.IsNullOrWhiteSpace(acceptLanguage))
+                {
+                    var foundLocales = acceptLanguage.Split(',')
+                        .Select(g =>
+                        {
+                            var groupSplit = g.Split(new string[] { ";q=" }, StringSplitOptions.RemoveEmptyEntries);
+                            return new
+                            {
+                                Locale = groupSplit[0],
+                                Quality = groupSplit.Length > 1 ? double.Parse(groupSplit[1], CultureInfo.InvariantCulture) : 1,
+                            };
+                        })
+                        .OrderByDescending(l => l.Quality);
+
+                    foreach (var foundLocale in foundLocales)
+                    {
+                        try
+                        {
+                            var culture = new CultureInfo(foundLocale.Locale);
+                            locale = culture.TwoLetterISOLanguageName;
+                            if (IsLocaleValid(locale))
+                            {
+                                return locale;
+                            }
+                        }
+                        catch (Exception) { }
+                    }
+                }
+
+                return DEFAULT_LOCALE;
+            }
+
+            private static bool IsLocaleValid(string locale)
+            {
+                return !string.IsNullOrWhiteSpace(locale) && File.Exists(string.Format(LOCALE_PATH, locale));
+            }
         }
     }
 }

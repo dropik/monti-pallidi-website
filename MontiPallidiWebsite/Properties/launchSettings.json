@@ -8,7 +8,7 @@
     }
   },
   "profiles": {
-    "MontiPallidiWebsiteCore": {
+    "MontiPallidiWebsite": {
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": true,

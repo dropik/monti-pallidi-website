@@ -1,20 +1,43 @@
-﻿using MontiPallidiWebsite.Models;
-using System.Configuration;
-using System.Web.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+using MontiPallidiWebsiteCore.Models;
 
-namespace MontiPallidiWebsite.Controllers
+namespace MontiPallidiWebsiteCore.Controllers
 {
+    [Route("")]
     public class HomeController : Controller
     {
-        public ActionResult Index()
+        private readonly Secrets _secrets;
+
+        public HomeController(IOptions<Secrets> secrets)
         {
-            ViewBag.MapsApiKey = ConfigurationManager.AppSettings["maps_api_key"];
+            _secrets = secrets.Value;
+        }
+
+        [HttpGet]
+        [HttpGet("{locale}")]
+        public IActionResult Index(string? locale)
+        {
+            ViewBag.RecaptchaSiteKey = _secrets.RecaptchaSiteKey;
+            ViewBag.MapsApiKey = _secrets.MapsApiKey;
             var localization = (Localization)ViewBag.Localization;
             if (localization != null)
             {
                 ViewBag.Title = $"Monti Pallidi - {localization.Head.Title}";
             }
+
             return View();
+        }
+
+        [HttpGet("error")]
+        public IActionResult Error()
+        {
+            var localization = (Localization)ViewBag.Localization;
+            if (localization != null)
+            {
+                ViewBag.Title = localization.Error.Title;
+            }
+            return View("Error");
         }
     }
 }
