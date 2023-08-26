@@ -57,7 +57,7 @@ namespace MontiPallidiWebsiteCore.Filters
                 }
 
                 string acceptLanguage = httpContext.Request.Headers["Accept-Language"];
-                if (string.IsNullOrWhiteSpace(acceptLanguage))
+                if (!string.IsNullOrWhiteSpace(acceptLanguage))
                 {
                     var foundLocales = acceptLanguage.Split(',')
                         .Select(g =>
