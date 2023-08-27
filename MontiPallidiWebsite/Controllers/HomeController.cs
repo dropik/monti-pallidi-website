@@ -15,8 +15,11 @@ namespace MontiPallidiWebsiteCore.Controllers
         }
 
         [HttpGet]
-        [HttpGet("{locale}")]
-        public IActionResult Index(string? locale)
+        [HttpGet("it")]
+        [HttpGet("de")]
+        [HttpGet("en")]
+        [HttpGet("ru")]
+        public IActionResult Index()
         {
             ViewBag.RecaptchaSiteKey = _secrets.RecaptchaSiteKey;
             ViewBag.MapsApiKey = _secrets.MapsApiKey;

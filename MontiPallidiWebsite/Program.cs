@@ -34,6 +34,16 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
+app.Use(async (context, next) =>
+{
+    await next();
+    if (context.Response.StatusCode == 404)
+    {
+        context.Request.Path = "/error";
+        await next();
+    }
+});
+
 app.UseRouting();
 
 var rewriteOptions = new RewriteOptions();
