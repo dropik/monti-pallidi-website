@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Rewrite;
 using MontiPallidiWebsiteCore.Filters;
 using MontiPallidiWebsiteCore.Models;
+using System.Net;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -41,7 +42,7 @@ app.Use(async (context, next) =>
 app.UseRouting();
 
 var rewriteOptions = new RewriteOptions();
-rewriteOptions.AddRedirectToNonWww();
+rewriteOptions.AddRedirectToNonWww((int)HttpStatusCode.MovedPermanently);
 rewriteOptions.AddRedirectToHttpsPermanent();
 app.UseRewriter(rewriteOptions);
 

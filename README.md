@@ -4,6 +4,9 @@ Web Site for Rifugio Monti Pallidi. Powered by .NET 6 and Razor Pages.
 
 ## Change log
 
+### v1.0.4
+- Redirection from www is permanent.
+
 ### v1.0.3
 - Fixed redirection to HTTPS.
 
