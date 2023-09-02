@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Rewrite;
 using MontiPallidiWebsiteCore.Filters;
 using MontiPallidiWebsiteCore.Models;
-using System.Net;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,10 +16,6 @@ builder.Services.AddHsts(options =>
     options.IncludeSubDomains = true;
     options.MaxAge = TimeSpan.FromDays(60);
 });
-builder.Services.AddHttpsRedirection(options =>
-{
-    options.RedirectStatusCode = (int)HttpStatusCode.TemporaryRedirect;
-});
 
 var app = builder.Build();
 app.UseExceptionHandler("/error");
@@ -31,7 +26,6 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.Use(async (context, next) =>
@@ -48,6 +42,7 @@ app.UseRouting();
 
 var rewriteOptions = new RewriteOptions();
 rewriteOptions.AddRedirectToNonWww();
+rewriteOptions.AddRedirectToHttpsPermanent();
 app.UseRewriter(rewriteOptions);
 
 app.UseAuthorization();
