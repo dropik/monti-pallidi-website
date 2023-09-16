@@ -15,7 +15,6 @@ namespace MontiPallidiWebsiteCore.Controllers
         }
 
         [HttpGet]
-        [HttpGet("it")]
         [HttpGet("de")]
         [HttpGet("en")]
         [HttpGet("ru")]

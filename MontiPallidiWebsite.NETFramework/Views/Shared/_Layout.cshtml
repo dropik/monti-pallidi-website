@@ -4,6 +4,7 @@
 @{
     var localization = (Localization)ViewBag.Localization;
     var availableLocales = new List<string>() { "it", "de", "en", "ru" };
+    var currentLocaleFolder = localization.Locale == "it" ? "" : localization.Locale;
 }
 <html lang="@localization.Locale">
 <head>
@@ -19,17 +20,11 @@
     <meta name="description"
           content="@localization.Head.Description" />
 
-    @if (Context.Request.Path != "/")
-    {
-        <link rel="canonical" href="https://montipallidi.it/" />
-    }
-    <link rel="alternate" href="https://montipallidi.it/" hreflang="@localization.Locale" />
+    <link rel="canonical" href="https://montipallidi.it/@currentLocaleFolder" />
     @foreach (var locale in availableLocales)
     {
-        if (locale != localization.Locale)
-        {
-            <link rel="alternate" href="https://montipallidi.it/@locale" hreflang="@locale" />
-        }
+        var localeFolder = locale == "it" ? "" : locale;
+        <link rel="alternate" href="https://montipallidi.it/@localeFolder" hreflang="@locale" />
     }
 
     <meta property="og:title"

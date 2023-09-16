@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using MontiPallidiWebsite.Models;
-using System.Globalization;
 using System.Text.Json;
 
 namespace MontiPallidiWebsiteCore.Filters
@@ -14,7 +13,6 @@ namespace MontiPallidiWebsiteCore.Filters
         {
             private const string LOCALE_PATH = "l10n/{0}.json";
             private const string DEFAULT_LOCALE = "it";
-            private const string LOCALE_COOKIE = "locale";
 
             public void OnActionExecuted(ActionExecutedContext context) { }
 
@@ -24,8 +22,10 @@ namespace MontiPallidiWebsiteCore.Filters
                 var path = httpContext.Request.Path;
                 var pathParts = (path.Value ?? "").Split("/", StringSplitOptions.RemoveEmptyEntries);
                 string locale = pathParts.Length > 0 ? pathParts[0] : "";
-                locale = DeduceLocale(locale, httpContext);
-                httpContext.Response.Cookies.Append(LOCALE_COOKIE, locale);
+                if (!IsLocaleValid(locale))
+                {
+                    locale = DEFAULT_LOCALE;
+                }
 
                 var localization = new Localization();
                 using (var reader = File.OpenText(string.Format(LOCALE_PATH, locale)))
@@ -41,52 +41,6 @@ namespace MontiPallidiWebsiteCore.Filters
                 {
                     ((Controller)context.Controller).ViewBag.Localization = localization;
                 }
-            }
-
-            private static string DeduceLocale(string locale, HttpContext httpContext)
-            {
-                if (IsLocaleValid(locale))
-                {
-                    return locale;
-                }
-
-                locale = httpContext.Request.Cookies[LOCALE_COOKIE] ?? "";
-                if (IsLocaleValid(locale))
-                {
-                    return locale;
-                }
-
-                string acceptLanguage = httpContext.Request.Headers["Accept-Language"];
-                if (!string.IsNullOrWhiteSpace(acceptLanguage))
-                {
-                    var foundLocales = acceptLanguage.Split(',')
-                        .Select(g =>
-                        {
-                            var groupSplit = g.Split(new string[] { ";q=" }, StringSplitOptions.RemoveEmptyEntries);
-                            return new
-                            {
-                                Locale = groupSplit[0],
-                                Quality = groupSplit.Length > 1 ? double.Parse(groupSplit[1], CultureInfo.InvariantCulture) : 1,
-                            };
-                        })
-                        .OrderByDescending(l => l.Quality);
-
-                    foreach (var foundLocale in foundLocales)
-                    {
-                        try
-                        {
-                            var culture = new CultureInfo(foundLocale.Locale);
-                            locale = culture.TwoLetterISOLanguageName;
-                            if (IsLocaleValid(locale))
-                            {
-                                return locale;
-                            }
-                        }
-                        catch (Exception) { }
-                    }
-                }
-
-                return DEFAULT_LOCALE;
             }
 
             private static bool IsLocaleValid(string locale)
