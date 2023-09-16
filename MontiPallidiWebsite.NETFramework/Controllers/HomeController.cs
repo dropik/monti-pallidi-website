@@ -24,6 +24,7 @@ namespace MontiPallidiWebsiteCore.Controllers
             return View();
         }
 
+        [Route("error")]
         public ActionResult Error()
         {
             var localization = (Localization)ViewBag.Localization;

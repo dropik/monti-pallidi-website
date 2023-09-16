@@ -15,7 +15,7 @@ builder.Services.AddHsts(options =>
 {
     options.Preload = true;
     options.IncludeSubDomains = true;
-    options.MaxAge = TimeSpan.FromDays(60);
+    options.MaxAge = TimeSpan.FromSeconds(31536000);
 });
 
 var app = builder.Build();
