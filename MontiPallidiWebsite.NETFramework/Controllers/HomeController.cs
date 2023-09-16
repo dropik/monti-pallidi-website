@@ -7,7 +7,6 @@ namespace MontiPallidiWebsiteCore.Controllers
     public class HomeController : Controller
     {
         [Route("")]
-        [Route("it")]
         [Route("de")]
         [Route("en")]
         [Route("ru")]
@@ -32,6 +31,7 @@ namespace MontiPallidiWebsiteCore.Controllers
             {
                 ViewBag.Title = localization.Error.Title;
             }
+            Response.StatusCode = 404;
             return View("Error");
         }
     }
