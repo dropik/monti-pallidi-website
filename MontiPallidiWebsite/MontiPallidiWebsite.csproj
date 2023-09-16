@@ -307,6 +307,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Controllers\Api\" />
     <Folder Include="l10n\" />
     <Folder Include="Views\Home\" />
     <Folder Include="Views\Shared\" />
@@ -352,6 +353,7 @@
 
 	<ItemGroup>
 		<Compile Include="..\MontiPallidiWebsite.NETFramework\Models\*.cs" LinkBase="Models" />
+		<Compile Include="..\MontiPallidiWebsite.NETFRamework\Controllers\Api\*.cs" LinkBase="Controllers\Api" />
 	</ItemGroup>
 
 </Project>
