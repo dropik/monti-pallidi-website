@@ -1,8 +1,11 @@
 # Monti Pallidi Web Site
 
-Web Site for Rifugio Monti Pallidi. Powered by .NET 6 and Razor Pages.
+Web Site for Rifugio Monti Pallidi. Powered by .NET 6 / .NET Framework 4 and Razor Pages.
 
 ## Change log
+
+### v1.1.0
+- Added support for .NET Framework 4.
 
 ### v1.0.4
 - Redirection from www is permanent.
