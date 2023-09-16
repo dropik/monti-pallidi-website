@@ -6,6 +6,7 @@ Web Site for Rifugio Monti Pallidi. Powered by .NET 6 / .NET Framework 4 and Raz
 
 ### v1.1.0
 - Added support for .NET Framework 4.
+- Removed dynamic content feature. Root page displays italian.
 
 ### v1.0.4
 - Redirection from www is permanent.
