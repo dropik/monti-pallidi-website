@@ -24,7 +24,7 @@
         <link rel="canonical" href="https://montipallidi.it/" />
     }
     <link rel="alternate" href="https://montipallidi.it/" hreflang="@localization.Locale" />
-    @foreach(var locale in availableLocales)
+    @foreach (var locale in availableLocales)
     {
         if (locale != localization.Locale)
         {
@@ -57,6 +57,7 @@
 
     <link rel="stylesheet" href="~/css/style.css?v=1.0.11" />
     <link rel="stylesheet" href="~/css/fontawesome/css/all.css?v=1.0.0" />
+
     @if (ViewBag.IsErrorPage == null || !ViewBag.IsErrorPage)
     {
         <script src="https://www.google.com/recaptcha/api.js?hl=@localization.Locale" async defer></script>

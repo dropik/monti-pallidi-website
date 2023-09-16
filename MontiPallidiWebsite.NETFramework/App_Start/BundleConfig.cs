@@ -1,13 +1,9 @@
-﻿using System.Web;
-using System.Web.Optimization;
+﻿using System.Web.Optimization;
 
-namespace MontiPallidiWebsite.NETFramework
+namespace MontiPallidiWebsite
 {
     public class BundleConfig
     {
-        // Per altre informazioni sulla creazione di bundle, vedere https://go.microsoft.com/fwlink/?LinkId=301862
-        public static void RegisterBundles(BundleCollection bundles)
-        {
-        }
+        public static void RegisterBundles(BundleCollection bundles) { }
     }
 }

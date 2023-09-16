@@ -247,7 +247,6 @@
     <Content Include="Views\_ViewStart.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Views\Shared\_Layout.bak.cshtml" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
