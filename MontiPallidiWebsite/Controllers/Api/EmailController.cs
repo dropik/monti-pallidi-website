@@ -2,8 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using MimeKit;
-using MontiPallidiWebsite.Models;
-using MontiPallidiWebsiteCore.Models;
+using MontiPallidiWebsite.Common.Models;
 
 namespace MontiPallidiWebsiteCore.Controllers.Api
 {

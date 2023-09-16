@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
-using MontiPallidiWebsiteCore.Models;
+using MontiPallidiWebsite.Common.Models;
 using System.Globalization;
 using System.Text.Json;
 
@@ -28,9 +28,11 @@ namespace MontiPallidiWebsiteCore.Filters
                 httpContext.Response.Cookies.Append(LOCALE_COOKIE, locale);
 
                 var localization = new Localization();
-                using (var sr = File.OpenText(string.Format(LOCALE_PATH, locale)))
+                var dir = Directory.GetCurrentDirectory();
+                using (var stream = File.Open(string.Format(LOCALE_PATH, locale), FileMode.Open))
                 {
-                    var json = sr.ReadToEnd();
+                    using var reader = new StreamReader(stream);
+                    var json = reader.ReadToEnd();
                     localization = JsonSerializer.Deserialize<Localization>(json, new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true,

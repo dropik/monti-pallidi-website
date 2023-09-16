@@ -1,4 +1,4 @@
-﻿namespace MontiPallidiWebsite.Models
+﻿namespace MontiPallidiWebsite.Common.Models
 {
     public class EmailDTO
     {

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
-using MontiPallidiWebsiteCore.Models;
+using MontiPallidiWebsite.Common.Models;
 
 namespace MontiPallidiWebsiteCore.Controllers
 {

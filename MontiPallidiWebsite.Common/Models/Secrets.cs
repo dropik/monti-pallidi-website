@@ -1,4 +1,4 @@
-﻿namespace MontiPallidiWebsiteCore.Models
+﻿namespace MontiPallidiWebsite.Common.Models
 {
     public class Secrets
     {
