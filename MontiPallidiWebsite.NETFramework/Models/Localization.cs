@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace MontiPallidiWebsite.Common.Models
+namespace MontiPallidiWebsite.Models
 {
     public class Localization
     {

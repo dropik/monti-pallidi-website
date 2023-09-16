@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Rewrite;
 using MontiPallidiWebsiteCore.Filters;
-using MontiPallidiWebsite.Common.Models;
+using MontiPallidiWebsite.Models;
 using System.Net;
 
 var builder = WebApplication.CreateBuilder(args);

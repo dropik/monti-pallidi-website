@@ -1,40 +1,72 @@
 ﻿<!DOCTYPE html>
-<html>
+@using MontiPallidiWebsite.Models
+
+@{
+    var localization = (Localization)ViewBag.Localization;
+    var availableLocales = new List<string>() { "it", "de", "en", "ru" };
+}
+<html lang="@localization.Locale">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - Applicazione ASP.NET</title>
-    @Styles.Render("~/Content/css")
-    @Scripts.Render("~/bundles/modernizr")
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="shortcut icon" href="/favicon.png" type="image/x-icon" />
+
+    <title>@ViewBag.Title</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta name="description"
+          content="@localization.Head.Description" />
+
+    @if (Context.Request.Path != "/")
+    {
+        <link rel="canonical" href="https://montipallidi.it/" />
+    }
+    <link rel="alternate" href="https://montipallidi.it/" hreflang="@localization.Locale" />
+    @foreach(var locale in availableLocales)
+    {
+        if (locale != localization.Locale)
+        {
+            <link rel="alternate" href="https://montipallidi.it/@locale" hreflang="@locale" />
+        }
+    }
+
+    <meta property="og:title"
+          content="Monti Pallidi - @localization.Head.Title" />
+    <meta property="og:url" content="https://montipallidi.it/" />
+    <meta property="og:description"
+          content="@localization.Head.Description" />
+    <meta property="og:image"
+          content="https://montipallidi.it/images/monti-pallidi-og-image.jpg" />
+    <meta property="og:type" content="website" />
+
+    <meta name="fb_admins_meta_tag" content="rifugiomontipallidi" />
+    <meta property="fb:admins" content="rifugiomontipallidi" />
+
+    <meta name="google-site-verification"
+          content="Wr_v3UKJhyX10UP-tEuX8ll6tIyxoSmFMnrxWGR_7k0" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title"
+          content="Monti Pallidi - @localization.Head.Title" />
+    <meta name="twitter:description"
+          content="@localization.Head.Description" />
+    <meta name="twitter:image"
+          content="https://montipallidi.it/images/monti-pallidi-og-image.jpg" />
+
+    <link rel="stylesheet" href="~/css/style.css?v=1.0.11" />
+    <link rel="stylesheet" href="~/css/fontawesome/css/all.css?v=1.0.0" />
+    @if (ViewBag.IsErrorPage == null || !ViewBag.IsErrorPage)
+    {
+        <script src="https://www.google.com/recaptcha/api.js?hl=@localization.Locale" async defer></script>
+    }
 </head>
 <body>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
-        <div class="container">
-            @Html.ActionLink("Nome dell'applicazione", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Attiva/Disattiva spostamento" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Informazioni", "About", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Contatto", "Contact", "Home", new { area = "" }, new { @class = "nav-link" })</li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <div class="container body-content">
-        @RenderBody()
-        <hr />
-        <footer>
-            <p>&copy; @DateTime.Now.Year - Applicazione ASP.NET</p>
-        </footer>
-    </div>
-
-    @Scripts.Render("~/bundles/jquery")
-    @Scripts.Render("~/bundles/bootstrap")
-    @RenderSection("scripts", required: false)
+    @RenderBody()
+    @if (ViewBag.IsErrorPage == null || !ViewBag.IsErrorPage)
+    {
+        <script src="~/js/script.js?v=1.0.2"></script>
+    }
 </body>
 </html>

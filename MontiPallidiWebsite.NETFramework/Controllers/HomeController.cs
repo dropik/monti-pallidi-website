@@ -1,30 +1,37 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using MontiPallidiWebsite.Models;
+using System.Configuration;
 using System.Web.Mvc;
 
-namespace MontiPallidiWebsite.NETFramework.Controllers
+namespace MontiPallidiWebsiteCore.Controllers
 {
     public class HomeController : Controller
     {
+        [Route("")]
+        [Route("it")]
+        [Route("de")]
+        [Route("en")]
+        [Route("ru")]
         public ActionResult Index()
         {
+            ViewBag.RecaptchaSiteKey = ConfigurationManager.AppSettings["RecaptchaSiteKey"];
+            ViewBag.MapsApiKey = ConfigurationManager.AppSettings["MapsApiKey"];
+            var localization = (Localization)ViewBag.Localization;
+            if (localization != null)
+            {
+                ViewBag.Title = $"Monti Pallidi - {localization.Head.Title}";
+            }
+
             return View();
         }
 
-        public ActionResult About()
+        public ActionResult Error()
         {
-            ViewBag.Message = "Your application description page.";
-
-            return View();
-        }
-
-        public ActionResult Contact()
-        {
-            ViewBag.Message = "Your contact page.";
-
-            return View();
+            var localization = (Localization)ViewBag.Localization;
+            if (localization != null)
+            {
+                ViewBag.Title = localization.Error.Title;
+            }
+            return View("Error");
         }
     }
 }

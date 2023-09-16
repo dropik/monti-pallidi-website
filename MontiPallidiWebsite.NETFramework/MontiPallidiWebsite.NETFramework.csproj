@@ -45,6 +45,13 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="netstandard" />
+    <Reference Include="Microsoft.Configuration.ConfigurationBuilders.Base, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Configuration.ConfigurationBuilders.Base.3.0.0\lib\Net471\Microsoft.Configuration.ConfigurationBuilders.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Configuration.ConfigurationBuilders.UserSecrets, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Configuration.ConfigurationBuilders.UserSecrets.3.0.0\lib\Net471\Microsoft.Configuration.ConfigurationBuilders.UserSecrets.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -134,14 +141,101 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Filters\LocalizationFilter.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\EmailDTO.cs" />
+    <Compile Include="Models\Localization.cs" />
+    <Compile Include="Models\Secrets.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="favicon.ico" />
+    <Content Include="css\fontawesome\css\all.css" />
+    <Content Include="css\fontawesome\css\all.min.css" />
+    <Content Include="css\fontawesome\css\brands.css" />
+    <Content Include="css\fontawesome\css\brands.min.css" />
+    <Content Include="css\fontawesome\css\fontawesome.css" />
+    <Content Include="css\fontawesome\css\fontawesome.min.css" />
+    <Content Include="css\fontawesome\css\regular.css" />
+    <Content Include="css\fontawesome\css\regular.min.css" />
+    <Content Include="css\fontawesome\css\solid.css" />
+    <Content Include="css\fontawesome\css\solid.min.css" />
+    <Content Include="css\fontawesome\css\svg-with-js.css" />
+    <Content Include="css\fontawesome\css\svg-with-js.min.css" />
+    <Content Include="css\fontawesome\css\v4-font-face.css" />
+    <Content Include="css\fontawesome\css\v4-font-face.min.css" />
+    <Content Include="css\fontawesome\css\v4-shims.css" />
+    <Content Include="css\fontawesome\css\v4-shims.min.css" />
+    <Content Include="css\fontawesome\css\v5-font-face.css" />
+    <Content Include="css\fontawesome\css\v5-font-face.min.css" />
+    <Content Include="css\style.css" />
+    <Content Include="favicon.png" />
     <Content Include="Global.asax" />
+    <Content Include="images\activities_main.jpg" />
+    <Content Include="images\alpine_0.jpg" />
+    <Content Include="images\alpine_1.jpg" />
+    <Content Include="images\alpine_2.jpg" />
+    <Content Include="images\alpine_3.jpg" />
+    <Content Include="images\apartment_0.jpg" />
+    <Content Include="images\apartment_1.jpg" />
+    <Content Include="images\apartment_2.jpg" />
+    <Content Include="images\apartment_3.jpg" />
+    <Content Include="images\background_main.jpg" />
+    <Content Include="images\background_main_mobile.jpg" />
+    <Content Include="images\ciaspole.jpg" />
+    <Content Include="images\climbing.jpg" />
+    <Content Include="images\cycling.jpg" />
+    <Content Include="images\dd.png" />
+    <Content Include="images\dolce.jpg" />
+    <Content Include="images\dolomiti_superski.png" />
+    <Content Include="images\economy_0.jpg" />
+    <Content Include="images\economy_1.jpg" />
+    <Content Include="images\elf.png" />
+    <Content Include="images\ferrate.jpg" />
+    <Content Include="images\germany.png" />
+    <Content Include="images\gnomo.svg" />
+    <Content Include="images\history.jpg" />
+    <Content Include="images\italy.png" />
+    <Content Include="images\kaiser.jpg" />
+    <Content Include="images\logo_dark.png" />
+    <Content Include="images\logo_main.svg" />
+    <Content Include="images\logo_shrinked.svg" />
+    <Content Include="images\marmots.jpg" />
+    <Content Include="images\matrimoniale_0.jpg" />
+    <Content Include="images\matrimoniale_1.jpg" />
+    <Content Include="images\matrimoniale_2.jpg" />
+    <Content Include="images\matrimoniale_3.jpg" />
+    <Content Include="images\matrimoniale_4.jpg" />
+    <Content Include="images\matrimoniale_5.jpg" />
+    <Content Include="images\monti-pallidi-og-image.jpg" />
+    <Content Include="images\mountain.png" />
+    <Content Include="images\mountain_bike.jpg" />
+    <Content Include="images\polenta.jpg" />
+    <Content Include="images\rifugio_slide1.jpg" />
+    <Content Include="images\rifugio_slide2.jpg" />
+    <Content Include="images\russia.png" />
+    <Content Include="images\shuttle.jpg" />
+    <Content Include="images\skating.jpg" />
+    <Content Include="images\ski.jpg" />
+    <Content Include="images\ski_alpinism.jpg" />
+    <Content Include="images\spatzle.jpg" />
+    <Content Include="images\ssd.png" />
+    <Content Include="images\strudel.jpg" />
+    <Content Include="images\tagliere.jpg" />
+    <Content Include="images\trekking.jpg" />
+    <Content Include="images\trentino.png" />
+    <Content Include="images\triple_0.jpg" />
+    <Content Include="images\triple_1.jpg" />
+    <Content Include="images\triple_2.jpg" />
+    <Content Include="images\triple_3.jpg" />
+    <Content Include="images\uk.png" />
+    <Content Include="images\val_di_fassa.png" />
+    <Content Include="images\vfd.png" />
+    <Content Include="images\walks.jpg" />
+    <Content Include="images\wellness.jpg" />
+    <Content Include="js\script.js" />
+    <Content Include="robots.txt" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -150,32 +244,41 @@
       <DependentUpon>Web.config</DependentUpon>
     </Content>
     <Content Include="Views\Web.config" />
-    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\_ViewStart.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\Shared\_Layout.bak.cshtml" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Content Include="l10n\de.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="l10n\en.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="l10n\it.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="l10n\ru.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="css\fontawesome\webfonts\fa-brands-400.ttf" />
+    <Content Include="css\fontawesome\webfonts\fa-brands-400.woff2" />
+    <Content Include="css\fontawesome\webfonts\fa-regular-400.ttf" />
+    <Content Include="css\fontawesome\webfonts\fa-regular-400.woff2" />
+    <Content Include="css\fontawesome\webfonts\fa-solid-900.ttf" />
+    <Content Include="css\fontawesome\webfonts\fa-solid-900.woff2" />
+    <Content Include="css\fontawesome\webfonts\fa-v4compatibility.ttf" />
+    <Content Include="css\fontawesome\webfonts\fa-v4compatibility.woff2" />
+    <Content Include="fonts\roboto\Roboto-Medium-webfont.ttf" />
+    <Content Include="fonts\roboto\Roboto-Medium-webfont.woff" />
+    <Content Include="fonts\roboto\Roboto-Regular-webfont.ttf" />
+    <Content Include="fonts\roboto\Roboto-Regular-webfont.woff" />
+    <None Include="packages.config" />
     <Content Include="Views\Shared\Error.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="App_Data\" />
-    <Folder Include="Views\Home\" />
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="..\MontiPallidiWebsite.Common\l10n\de.json">
-      <Link>l10n\de.json</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\MontiPallidiWebsite.Common\l10n\en.json">
-      <Link>l10n\en.json</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\MontiPallidiWebsite.Common\l10n\it.json">
-      <Link>l10n\it.json</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\MontiPallidiWebsite.Common\l10n\ru.json">
-      <Link>l10n\ru.json</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <None Include="packages.config" />
+    <Content Include="Views\Home\Index.cshtml" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

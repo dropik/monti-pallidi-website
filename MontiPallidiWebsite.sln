@@ -12,8 +12,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Elementi di soluzione", "El
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MontiPallidiWebsite.NETFramework", "MontiPallidiWebsite.NETFramework\MontiPallidiWebsite.NETFramework.csproj", "{B3D6E7E8-139D-4AF1-84E8-EB7701CF9296}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MontiPallidiWebsite.Common", "MontiPallidiWebsite.Common\MontiPallidiWebsite.Common.csproj", "{9DA07A9C-52A9-49EB-BC8F-14B388A7D3F2}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -28,10 +26,6 @@ Global
 		{B3D6E7E8-139D-4AF1-84E8-EB7701CF9296}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B3D6E7E8-139D-4AF1-84E8-EB7701CF9296}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B3D6E7E8-139D-4AF1-84E8-EB7701CF9296}.Release|Any CPU.Build.0 = Release|Any CPU
-		{9DA07A9C-52A9-49EB-BC8F-14B388A7D3F2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{9DA07A9C-52A9-49EB-BC8F-14B388A7D3F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{9DA07A9C-52A9-49EB-BC8F-14B388A7D3F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{9DA07A9C-52A9-49EB-BC8F-14B388A7D3F2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
