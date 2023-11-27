@@ -4,6 +4,9 @@ Web Site for Rifugio Monti Pallidi. Powered by .NET 6 / .NET Framework 4 and Raz
 
 ## Change log
 
+### v1.1.1
+- Added "Reply-To" header to mime message when sending email via contact form.
+
 ### v1.1.0
 - Added support for .NET Framework 4.
 - Removed dynamic content feature. Root page displays italian.
