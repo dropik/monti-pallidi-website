@@ -95,6 +95,7 @@ namespace MontiPallidiWebsiteCore.Controllers.Api
                     var message = new MimeMessage();
                     message.From.Add(new MailboxAddress(senderName, username));
                     message.To.Add(new MailboxAddress(destinationName, destinationAddress));
+                    message.ReplyTo.Add(new MailboxAddress(email.Name, email.Email));
                     message.Subject = $"Nuova richiesta da {email.Name}";
                     message.Body = new TextPart("html")
                     {
