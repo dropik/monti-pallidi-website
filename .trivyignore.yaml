@@ -1,0 +1,24 @@
+# Trivy suppressions — accepted / risk-managed findings. Re-evaluate when the related infra changes.
+# `paths` scopes an ignore to specific files, so the same rule firing ELSEWHERE is NOT suppressed.
+# (The legacy .NET site is excluded via `skip-dirs` in .github/workflows/ci.yml, not here.)
+misconfigurations:
+  # s3:* in the deploy IAM policy. Accepted ONLY in this file: the action is already
+  # resource-scoped to the single env website-bucket ARNs (not "*"). Path-scoped so a broad
+  # s3:* introduced anywhere else still fails the scan.
+  # https://avd.aquasec.com/misconfig/aws-0345
+  - id: AVD-AWS-0345
+    paths:
+      - "terraform/bootstrap/modules/environment/main.tf"
+    statement: "Resource-scoped to the deploy-owned website bucket; enumerating every S3 action a Terraform-managed bucket needs is brittle."
+
+  # S3 buckets use SSE-S3 (AES256) rather than an SSE-KMS customer-managed key. Accepted:
+  # public static-site assets + Terraform state; managing a KMS CMK isn't warranted.
+  # https://avd.aquasec.com/misconfig/aws-0132
+  - id: AVD-AWS-0132
+    statement: "SSE-S3 (AES256) enabled; KMS CMK not warranted for public static-site assets / Terraform state."
+
+  # CloudFront distribution has no WAF. Accepted: static marketing site; a WAFv2 web ACL adds
+  # monthly + per-request cost and rule upkeep for little benefit.
+  # https://avd.aquasec.com/misconfig/aws-0011
+  - id: AVD-AWS-0011
+    statement: "Static marketing site; WAFv2 cost and rule upkeep not warranted."

@@ -1,0 +1,233 @@
+name: CI/CD
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: eu-central-1
+  ARTIFACTS_BUCKET: monti-pallidi-ci-artifacts
+
+jobs:
+  build:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: nextjs-site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: nextjs-site
+
+      - name: Build static site (tokenized)
+        run: npm run build
+        working-directory: nextjs-site
+        env:
+          NEXT_PUBLIC_EMAIL_API_URL: __NEXT_PUBLIC_EMAIL_API_URL__
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: __NEXT_PUBLIC_TURNSTILE_SITE_KEY__
+          NEXT_PUBLIC_GOOGLE_MAPS_KEY: __NEXT_PUBLIC_GOOGLE_MAPS_KEY__
+          NEXT_PUBLIC_ASSET_PREFIX: __ASSET_PREFIX__
+          # A URL-shaped placeholder so Next can use it as `metadataBase` (it must parse as a
+          # valid URL); the real per-environment origin is sed-substituted at deploy time.
+          NEXT_PUBLIC_SITE_URL: https://site-url-placeholder.invalid
+          # Google Search Console verification token (repo-level Actions variable; read at build time).
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+
+      - name: Build email Lambda
+        run: npm ci && npm run build
+        working-directory: email-sender
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Download Terraform providers
+        run: terraform init -backend=false
+        working-directory: terraform
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: nextjs-site/out/
+          retention-days: 3
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: terraform
+          path: |
+            terraform/*.tf
+            terraform/environments/
+            terraform/lambda-build/
+            terraform/cloudfront-functions/
+            terraform/.terraform/
+            terraform/.terraform.lock.hcl
+          retention-days: 3
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: website
+          path: out
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: terraform
+          path: terraform
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_CI_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Upload artifacts to S3
+        run: |
+          tar czf /tmp/website.tar.gz -C out .
+          tar czf /tmp/terraform.tar.gz -C terraform .
+          aws s3 cp /tmp/website.tar.gz s3://${{ env.ARTIFACTS_BUCKET }}/${{ github.sha }}/website.tar.gz
+          aws s3 cp /tmp/terraform.tar.gz s3://${{ env.ARTIFACTS_BUCKET }}/${{ github.sha }}/terraform.tar.gz
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: stage
+    # Run inside the pinned Playwright image. The image tag MUST match @playwright/test in
+    # package.json exactly (pinned, no caret) — the image ships only that version's browsers, so a
+    # floating npm version would look for browsers the image doesn't have. The visual suite needs
+    # this image anyway (snapshots are renderer-specific; the -linux baselines are generated locally
+    # in the same image via scripts/update-linux-snapshots.sh). Browsers + Node ship in the image.
+    container: mcr.microsoft.com/playwright:v1.60.0-noble
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: nextjs-site
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: website
+          path: nextjs-site/out
+
+      - name: Replace environment tokens
+        # Uses a Node script instead of sed because Next.js splits RSC flight data
+        # across multiple inline <script> tags — a token can straddle the boundary
+        # between two chunks and sed (line-oriented) will miss the split occurrence.
+        # The Turnstile site key uses Cloudflare's published "always passes" test key
+        # (not a secret — see https://developers.cloudflare.com/turnstile/troubleshooting/testing/);
+        # Playwright blocks the Turnstile network call globally anyway (tests/fixtures.ts),
+        # so no real widget ever renders.
+        run: |
+          node scripts/replace-tokens.mjs out \
+            "__NEXT_PUBLIC_EMAIL_API_URL__=https://test.invalid" \
+            "__NEXT_PUBLIC_TURNSTILE_SITE_KEY__=1x00000000000000000000BB" \
+            "__NEXT_PUBLIC_GOOGLE_MAPS_KEY__=${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_KEY }}" \
+            "https://site-url-placeholder.invalid=https://test.invalid" \
+            "__ASSET_PREFIX__="
+        working-directory: nextjs-site
+
+      - name: Run Playwright tests (functional + visual)
+        run: npx playwright test
+        working-directory: nextjs-site
+        env:
+          # GitHub Actions container jobs default HOME to /github/home, which isn't owned by the
+          # container's root user — Firefox refuses to launch there. /root is root-owned. (Chromium
+          # works either way; this is needed for the cross-engine Firefox/WebKit projects.)
+          HOME: /root
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: nextjs-site/playwright-report/
+          retention-days: 7
+
+  email-sender-test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: email-sender/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: email-sender
+
+      - name: Typecheck
+        run: npm run typecheck
+        working-directory: email-sender
+
+      - name: Run email Lambda handler tests
+        run: npm test
+        working-directory: email-sender
+
+  trivy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # One filesystem pass covers all three: npm dependency CVEs (package-lock.json),
+      # Terraform IaC misconfigurations (terraform/*.tf), and committed secrets. Fails the
+      # check on CRITICAL/HIGH; `ignore-unfixed` skips vulns that have no patch available yet.
+      # Action pinned to a commit SHA (supply-chain hygiene for a security tool).
+      - name: Trivy scan (dependencies, IaC misconfig, secrets)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig,secret
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+          # Accepted findings, with AVD-AWS-0345 path-scoped to the one policy file (see file).
+          trivyignores: .trivyignore.yaml
+          # Skip dirs with nothing to find — secret-scanning the multi-MB committed PNG
+          # baselines (and .git) is slow and pointless; node_modules isn't installed here anyway.
+          # Accepted Terraform findings are suppressed in .trivyignore.yaml.
+          skip-dirs: "**/node_modules,**/visual.spec.ts-snapshots,**/.git"
+
+  deploy-stage:
+    needs: publish
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: stage
+    secrets: inherit
+
+  deploy-prod:
+    if: startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: prod
+    secrets: inherit
+
+  release:
+    needs: deploy-prod
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create GitHub release
+        run: gh release create "${{ github.ref_name }}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

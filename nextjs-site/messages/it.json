@@ -1,0 +1,336 @@
+{
+  "locale": "it",
+  "head": {
+    "title": "Rifugio nelle Alpi a 1850 m",
+    "description": "Rifugio escursionistico in Val di Fassa. Offre un ottimo punto di partenza per trekking, sci o arrampicata. Ed è un posto tranquillo per una vacanza con la famiglia."
+  },
+  "header": {
+    "rooms": "Stanze",
+    "restaurant": "Ristorante",
+    "rifugio": "Rifugio",
+    "activities": "Attività",
+    "bookNow": "Prenota ora"
+  },
+  "mainSection": {
+    "title": "Il tuo rifugio nelle Alpi",
+    "description": "Rifugio escursionistico in Val di Fassa. Offre un ottimo punto di partenza per trekking, sci o arrampicata. Ed è un posto tranquillo per una vacanza con la famiglia."
+  },
+  "roomsSection": {
+    "title": "Stanze",
+    "headline": "Prenditi il tempo per una favola",
+    "description": "Il posto magico ideale per passare una vacanza nelle Alpi insieme con tutta la tua famiglia. L'ambiente rustico e tradizionale ladino del Rifugio ti farà sentire a casa per tutta la permanenza. E non perdere l'occasione di assaggiare i nostri piatti tipici della Val di Fassa e Trentino.",
+    "goToRooms": "Scopri le stanze",
+    "bestSeller": "Più venduta",
+    "services": "Servizi disponibili"
+  },
+  "doubleRoom": {
+    "name": "Camera matrimoniale/doppia",
+    "occupancy": "1 - 2 persone | 13 m²",
+    "description": "Una camera luminosa con la vista montagna con balcone. Ideale per due persone.",
+    "services": [
+      "Balcone",
+      "Wi-Fi",
+      "TV",
+      "Doccia",
+      "Fon",
+      "No fumatori",
+      "Moquette",
+      "Animali non ammessi"
+    ]
+  },
+  "economyRoom": {
+    "name": "Camera matrimoniale/doppia economy",
+    "occupancy": "1 - 2 persone | 12 m²",
+    "description": "La variante della camera doppia senza balcone.",
+    "services": [
+      "Wi-Fi",
+      "TV",
+      "Doccia",
+      "Fon",
+      "No fumatori",
+      "Moquette",
+      "Animali non ammessi"
+    ]
+  },
+  "tripleRoom": {
+    "name": "Camera tripla “Panoramica”",
+    "occupancy": "2 - 3 persone | 19 m²",
+    "description": "Una camera tripla con un letto aggiuntivo e la vista sul passo Sella è perfetta per una famiglia.",
+    "services": [
+      "Balcone",
+      "Divano letto",
+      "Wi-Fi",
+      "TV",
+      "Vasca bagno",
+      "Fon",
+      "Accessibilità disabili",
+      "No fumatori",
+      "Moquette",
+      "Animali non ammessi"
+    ]
+  },
+  "alpineRoom": {
+    "name": "Camera tripla “Alpina”",
+    "occupancy": "2 - 3 persone | 14 m²",
+    "description": "Una camera con un letto a castello (2 posti letto) più un letto singolo, che adoreranno i bimbi.",
+    "services": [
+      "Balcone",
+      "Letto a castello",
+      "Wi-Fi",
+      "TV",
+      "Doccia",
+      "Fon",
+      "No fumatori",
+      "Moquette",
+      "Animali non ammessi"
+    ]
+  },
+  "apartment": {
+    "name": "Camera quadrupla “Famigliare”",
+    "occupancy": "3 - 4 persone | 29 m²",
+    "description": "La nostra camera più grande che consiste di due camere doppie communicanti. Perfetta per una famiglia più grande o per una compagnia.",
+    "services": [
+      "Balcone",
+      "Wi-Fi",
+      "TV",
+      "Doccia",
+      "Fon",
+      "No fumatori",
+      "Moquette",
+      "Animali non ammessi"
+    ]
+  },
+  "natureSection": {
+    "title": "Goditi la natura in tranquilità",
+    "description": "Noi a Monti Pallidi sappiamo quanto è importante ritrovarti da solo fra la bellezza di questi luoghi per apprezzare davvero le montagne, boschi, cascate e fiumi. Ed a Monti Pallidi essendo all'altezza di 1850m, poco fuori dal comune di Canazei, siamo in un posto perfetto per farti dimenticare per un istante delle città e godere la natura così com'è."
+  },
+  "restaurantSection": {
+    "title": "Ristorante",
+    "description": "Nel nostro ristorante della cucina tipica ladina troverai i deiliziosi piatti di questa zona e dolci fatti a casa e con la passione.",
+    "dishesTitle": "Alcuni dei nostri piatti tipici"
+  },
+  "dishes": [
+    {
+      "id": "spatzle",
+      "name": "Spätzle alla Tirolese",
+      "description": "Lo Spätzle alla tirolese è un comfort food perfetto per affrontare le rigide temperature alpine. La sua bontà e semplicità lo rendono un piatto amato da grandi e piccini. Sono una specie di pasta fresca, simile alle tagliatelle o agli gnocchi, ma con una forma irregolare e rustica. Nella versione alla tirolese, gli Spätzle vengono arricchiti con lo speck (prosciutto affumicato), panna e formaggio grana."
+    },
+    {
+      "id": "polenta",
+      "name": "Polenta con Funghi",
+      "description": "La polenta con funghi è un piatto tradizionale e gustoso che trova le sue radici nella cucina contadina delle regioni alpine italiane. Questa pietanza è molto amata in tutto il nord Italia, soprattutto nelle zone montane e prealpine dove crescono prelibati funghi."
+    },
+    {
+      "id": "tagliere",
+      "name": "Tagliere Tirolese",
+      "description": "Il tagliere di salumi è un delizioso e tradizionale piatto italiano che offre una selezione di salumi vari e gustosi. Nella nostra versione tirolese di questo piatto aggiungiamo lo speck (prosciutto affumicato), prosciutto cotto, salame e vari formaggi locali della zona."
+    },
+    {
+      "id": "strudel",
+      "name": "Strudel di Mele",
+      "description": "Originario dal cuore dell'Europa centrale e celebrato per la sua eredità austriaca, lo strudel incarna la perfetta fusione tra delicata pasta frolla e un ripieno squisitamente curato. L'essenza del nostro strudel risiede nel suo ripieno, dove fettine succose di mele si mescolano con la calda cannella, la dolcezza dello zucchero e l'abbraccio delicato dell'uvetta. Racchiuso nella sua croccante esterno dorato, ogni pezzettino è una sinfonia di consistenze e gusti."
+    },
+    {
+      "id": "kaiser",
+      "name": "Kaiserschmarren",
+      "description": "Il Kaiserschmarren è un delizioso e classico piatto austriaco che ha le sue radici nella cucina tirolese. Si tratta di una gustosa e soffice frittata dolce, arricchita con uvetta e servito con una generosa porzione di marmellata ai mirtilli rossi."
+    },
+    {
+      "id": "dolce",
+      "name": "Torta della Casa",
+      "description": "Nessuna torta comprata in negozio può eguagliare la genuinità e l'autenticità di una torta fatta in casa. È una vera e propria esperienza deliziosa che va ben oltre il semplice gusto. È una dimostrazione di amore, dedizione e arte culinaria che rende ogni fetta di torta fatta in casa unica e indimenticabile."
+    }
+  ],
+  "historySection": {
+    "title": "Dove tutto ebbe l'inizio",
+    "description": ""
+  },
+  "shuttleSection": {
+    "title": "Servizio Navetta",
+    "descriptionPart1": "Il nostro rifugio si trova in vicinanza dagli impianti sciistici. Tuttavia ai nostri clienti è offerto il servizio gratuito della navetta, che vi porterà agli impianti di risalita in località ",
+    "descriptionPart2": " oppure ",
+    "descriptionPart3": ". Tutto ciò che ti serve per prenotare una navetta è:",
+    "steps": [
+      "Dire al personale la tua intenzione di prendere la navetta.",
+      "Stabilire gli orari di andata e ritorno.",
+      "Essere pronto all’ora stabilita con gli sci."
+    ]
+  },
+  "activitiesSection": {
+    "title": "Attività Sportive",
+    "description": "Il Rifugio Monti Pallidi si trova in un posto strategico per partire con le tue attività sportive preferite sia in stagione estiva che invernale.",
+    "subTitle": "Potrai trovare da noi delle attività sportive sia della stagione estiva, che invernale.",
+    "discoverMore": "Scopri di più"
+  },
+  "seasonActivities": [
+    {
+      "id": "summer",
+      "name": "Estate",
+      "iconName": "fa-solid fa-temperature-high",
+      "description": "In estate non potrai mai annoiarti dalla vasta scelta di cose che si può fare nelle montagne. Goditi i numerosi percorsi di trekking o delle passeggiate estive semplici. Se sei appassionato di bici, ti aspettano i quattro passi dolomitici, o delle vie di mountain bike. Arrampicata, vie ferrate, paraplanerismo e molte altre cose potrai trovare in vicinanza al nostro rifugio in estate.",
+      "activities": [
+        {
+          "id": "trekking",
+          "name": "Trekking",
+          "description": "Numerosi percorsi nel Gruppo del Sella che puoi iniziare senza toccare neanche il volante della tua macchina partendo direttamente dal nostro rifugio. Raggiungi facilmente il Passo Sella o il Passo Pordoi e tutti i sentieri collegati.",
+          "url": "https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate"
+        },
+        {
+          "id": "ferrate",
+          "name": "Vie Ferrate",
+          "description": "Il Gruppo del Sella può sicuramente brillare con le sue vie ferrate. Vi consigliamo vivamente “Mèsules” e “Piazzetta”. La prima è una via ferrata abbastanza lunga però non tanto difficile, mentre la seconda è più corta ed impegnativa. Entrambe le vie ferrate sono molto popolari tra i turisti.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori"
+        },
+        {
+          "id": "cycling",
+          "name": "Bici",
+          "description": "Il rifugio si trova direttamente sulla strada che collega Canazei con il Passo Sella e il Passo Pordoi e gli altri due passi che insieme formano il famosissimo percordo di quattro passi. Questa strada è molto popolare tra i ciclisti professionisti e amatoriali. Inoltre, il rifugio si trova in vicinanza della salita al Passo Fedaia, che è una delle salite più popolari tra i ciclisti.",
+          "url": "https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-bici-da-corsa"
+        },
+        {
+          "id": "mountainBike",
+          "name": "Mountain Bike",
+          "description": "Il rifugio si trova in vicinanza di molti percorsi per mountain bike. Scopri i percorsi più famosi nelle nostre zone.",
+          "url": "https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-mountain-bike"
+        },
+        {
+          "id": "climbing",
+          "name": "Arrampicata",
+          "description": "La Val di Fassa è un paradiso per gli arrampicatori. Ci sono molti percorsi di arrampicata di diversi livelli di difficoltà. Inoltre, il rifugio si trova in vicinanza di una palestra di arrampicata a Campitello di Fassa.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori"
+        },
+        {
+          "id": "marmots",
+          "name": "Marmotte",
+          "description": "Dai da mangiare alle marmotte. Un’attività assolutamente valida raggiungibile in un quarto d’ora dal nostro rifugio. Resteranno tutti contenti: voi, i bimbi e certamente le marmotte.",
+          "url": "https://www.viaggiosenzascalo.it/dove-incontrare-le-marmotte-in-val-di-fassa-e-vivere-unesperienza-incredibile/"
+        },
+        {
+          "id": "walks",
+          "name": "Passeggiate",
+          "description": "Per chi vuole un’attività più tranquilla ma vuole stare attivo lo stesso ci sono numerosi sentieri e passaggiate fra i paesi di Val di Fassa e boschi di queste montagne.",
+          "url": "https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate/percorsi-a-piedi"
+        }
+      ]
+    },
+    {
+      "id": "winter",
+      "name": "Inverno",
+      "iconName": "fa-regular fa-snowflake",
+      "description": "L’inverno è altrettanto pieno delle attività sportive. I chilometri delle piste di sci si trovano in pochi minuti dal nostro rifugio. O se quelle non ti bastano, saremo felici di dare un alloggio agli sciatori esperti che potranno iniziare dal nostro rifugio una splendida giornata di sci alpinismo. Ma anche se non sai sciare, non dovresti perdere un’occasione di fare passeggiata con le ciaspole che è un’esperienza assolutamente unica di godere le montagne in inverno.",
+      "activities": [
+        {
+          "id": "ski",
+          "name": "Sci",
+          "description": "Il Dolomiti Superski è in immediata vicinanza dal rifugio. Puoi iniziare partendo dal Pian Frataces o Pecol. E non dimenticare la Marmolada, la cima più alta delle dolomiti, che è anche accessibile con soli sci.",
+          "url": "https://www.fassa.com/it/piste-e-impianti/skiarea"
+        },
+        {
+          "id": "ciaspole",
+          "name": "Ciaspole",
+          "description": "Anche se non sai sciare non è un motivo di perdere l’occasione di godere le montagne in inverno. Con le ciaspole hai anche una possibilità di scoprire i percorsi che non avresti fatto in estate. Ed in più dal nostro rifugio puoi noleggiare le ciaspole. Chiedi a noi per avere informazioni.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/ciaspole"
+        },
+        {
+          "id": "skiAlpinism",
+          "name": "Sci Alpinismo",
+          "description": "Se 200km di piste sciistiche non ti bastano e ti consideri uno sciatore esperto, non limitarti alle sole piste! Cogli l’occasione di restare da noi e ritrovarti la mattina immediatamente al punto di inizio di un percorso di sci alpinismo.",
+          "url": "https://www.fassa.com/it/servizi/guide-alpine-val-di-fassa-scuola-di-alpinismo-e-sci-alpinismo"
+        },
+        {
+          "id": "iceSkating",
+          "name": "Pattinaggio",
+          "description": "Ad Alba di Canazei, che è un paesino vicino al nostro rifugio, c’è il palazzo del ghiaccio, che in inverno è aperto per invitare i turisti a fare pattinaggio.",
+          "url": "https://www.fassa.com/it/servizi/palaghiaccio-gianmario-scola"
+        }
+      ]
+    }
+  ],
+  "contactUs": {
+    "title": "Contattaci",
+    "description": "Ci troviamo sulla strada che collega Canazei ed il Passo Sella. Siamo in un quarto d’ora sia dalla città che dal passo.",
+    "subTitle": "Manda la tua richiesta",
+    "name": "Nome",
+    "email": "Email",
+    "request": "Buongiorno! Volevo prenotare una stanza...",
+    "send": "Invia",
+    "sentSuccessfully": "La tua richiesta è stata mandata correttamente!",
+    "sendError": "Qualcosa è andato storto. Riprova.",
+    "privacyConsent": "Ho letto l''<privacyLink>Informativa sulla Privacy</privacyLink> e acconsento al trattamento dei miei dati personali ai fini della gestione della mia richiesta."
+  },
+  "footer": {
+    "title": "Ti aspettiamo da noi",
+    "address": "Strada del Sella, 2, Canazei (TN), 38032, Italia",
+    "privacyPolicy": "Informativa sulla Privacy",
+    "cookieSettings": "Impostazioni Cookie"
+  },
+  "dismiss": "Ignora",
+  "cookieBanner": {
+    "description": "Utilizziamo un servizio di terze parti (Google Maps) che potrebbe impostare cookie e trattare dati personali. Il tuo consenso è necessario prima che questo servizio venga caricato.",
+    "accept": "Accetta",
+    "reject": "Rifiuta",
+    "privacyLink": "Informativa sulla Privacy"
+  },
+  "consent": {
+    "mapAddress": "Strada del Sella 2, 38032 Canazei (TN), Italia",
+    "mapLoadButton": "Accetta i cookie e carica la mappa",
+    "manageCookies": "Gestisci impostazioni cookie"
+  },
+  "privacyPolicy": {
+    "title": "Informativa sulla Privacy",
+    "lastUpdated": "Ultimo aggiornamento: giugno 2026",
+    "dataController": {
+      "heading": "Titolare del trattamento",
+      "text": "Il titolare del trattamento è Rifugio Monti Pallidi, Strada del Sella 2, 38032 Canazei (TN), Italia. Email: rifugio@montipallidi.it, Telefono: +39 0462 602288."
+    },
+    "dataCollected": {
+      "heading": "Quali dati raccogliamo",
+      "intro": "Raccogliamo i seguenti dati personali:",
+      "contactForm": "Modulo di contatto: nome, indirizzo email e messaggio. Questi dati vengono raccolti solo quando invii volontariamente il modulo di contatto.",
+      "cookies": "Preferenza sui cookie: utilizziamo il localStorage del tuo browser per ricordare se hai accettato o rifiutato i cookie di terze parti. Questi dati rimangono sul tuo dispositivo.",
+      "thirdParty": "Cloudflare Turnstile (per la protezione antispam del modulo di contatto) funziona senza impostare cookie di tracciamento e non richiede il tuo consenso ai sensi del GDPR; potrebbe trattare il tuo indirizzo IP a scopo antifrode. Google Maps (per mostrare la nostra posizione) viene caricato solo con il tuo consenso e potrebbe raccogliere dati come il tuo indirizzo IP e informazioni sul browser."
+    },
+    "legalBasis": {
+      "heading": "Base giuridica del trattamento",
+      "consent": "Consenso (Art. 6(1)(a) GDPR): per il caricamento della mappa di Google Maps. Puoi revocare il consenso in qualsiasi momento tramite il link \"Impostazioni Cookie\" nel footer.",
+      "legitimateInterest": "Interesse legittimo (Art. 6(1)(f) GDPR): per il trattamento delle richieste inviate tramite il modulo di contatto e per la protezione antispam/antibot tramite Cloudflare Turnstile.",
+      "contract": "Misure precontrattuali (Art. 6(1)(b) GDPR): per il trattamento delle richieste di prenotazione inviate tramite il modulo di contatto."
+    },
+    "dataProcessors": {
+      "heading": "Responsabili del trattamento e terze parti",
+      "aws": "Amazon Web Services (AWS): utilizziamo servizi AWS (CloudFront, Lambda, SES) per ospitare il sito web e inviare le email del modulo di contatto. I dati vengono elaborati all'interno dell'UE (Francoforte, Germania).",
+      "cloudflare": "Cloudflare, Inc.: Cloudflare Turnstile viene utilizzato per la protezione antispam e antibot sul modulo di contatto. Non imposta cookie di tracciamento e funziona senza richiedere il tuo consenso. Informativa sulla privacy di Cloudflare: https://www.cloudflare.com/privacypolicy/",
+      "google": "Google LLC: Google Maps viene utilizzato per mostrare la nostra posizione. Questo servizio viene caricato solo con il tuo consenso. Informativa sulla privacy di Google: https://policies.google.com/privacy",
+      "iperbooking": "Iperbooking: il pulsante \"Prenota ora\" rimanda a una piattaforma di prenotazione esterna. La loro informativa sulla privacy si applica una volta lasciato il nostro sito."
+    },
+    "dataRetention": {
+      "heading": "Conservazione dei dati",
+      "text": "I dati del modulo di contatto vengono inviati come email alla nostra casella di posta e non vengono conservati in alcun database. Le email vengono conservate solo per il tempo necessario a gestire la tua richiesta. La tua preferenza sui cookie viene memorizzata nel localStorage del tuo browser a tempo indeterminato, oppure fino a quando cancelli i dati del browser o modifichi la tua preferenza."
+    },
+    "rights": {
+      "heading": "I tuoi diritti",
+      "intro": "Ai sensi del GDPR, hai i seguenti diritti relativi ai tuoi dati personali:",
+      "access": "Diritto di accesso (Art. 15 GDPR): puoi richiedere una copia dei dati personali in nostro possesso.",
+      "rectification": "Diritto di rettifica (Art. 16 GDPR): puoi richiedere la correzione di dati personali inesatti.",
+      "erasure": "Diritto alla cancellazione (Art. 17 GDPR): puoi richiedere la cancellazione dei tuoi dati personali.",
+      "restriction": "Diritto alla limitazione del trattamento (Art. 18 GDPR): puoi richiedere la limitazione del trattamento in determinate condizioni.",
+      "portability": "Diritto alla portabilità dei dati (Art. 20 GDPR): puoi richiedere i tuoi dati personali in un formato portabile e leggibile da una macchina.",
+      "objection": "Diritto di opposizione (Art. 21 GDPR): puoi opporti al trattamento basato sull'interesse legittimo.",
+      "withdrawConsent": "Diritto di revocare il consenso: puoi revocare il tuo consenso ai cookie in qualsiasi momento cliccando su \"Impostazioni Cookie\" nel footer.",
+      "complaint": "Diritto di reclamo: puoi presentare un reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it).",
+      "contact": "Per esercitare uno qualsiasi di questi diritti, contattaci a: rifugio@montipallidi.it"
+    },
+    "internationalTransfers": {
+      "heading": "Trasferimenti internazionali di dati",
+      "text": "I servizi Google possono trasferire dati negli Stati Uniti. Google aderisce al EU-U.S. Data Privacy Framework. I servizi AWS utilizzati da questo sito web si trovano nell'UE (Francoforte, Germania)."
+    },
+    "changes": {
+      "heading": "Modifiche a questa informativa",
+      "text": "Potremmo aggiornare questa informativa sulla privacy di volta in volta. La versione più recente è sempre disponibile su questa pagina."
+    }
+  },
+  "error": {
+    "title": "Pagina non trovata",
+    "headline": "404 - Pagina non trovata"
+  }
+}

@@ -1,0 +1,154 @@
+name: Deploy
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        required: true
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: eu-central-1
+  ARTIFACTS_BUCKET: monti-pallidi-ci-artifacts
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    env:
+      TF_VAR_environment: ${{ inputs.environment }}
+      TF_VAR_smtp_from: ${{ secrets.SMTP_FROM }}
+      TF_VAR_smtp_to: ${{ secrets.SMTP_TO }}
+      TF_VAR_allowed_origins: ${{ vars.ALLOWED_ORIGINS }}
+      TF_VAR_cloudflare_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Passed the same way as allowed_origins (literal env-block substitution, so the
+      # JSON list's quotes survive — a `run: echo` step would strip them). Falls back to
+      # an empty list when the env has no extra domains (prod: domain_name covers apex + www).
+      TF_VAR_turnstile_domains: ${{ vars.TURNSTILE_DOMAINS || '[]' }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      TF_VAR_vercel_team_id: ${{ vars.VERCEL_TEAM_ID }}
+      VERCEL_API_TOKEN: ${{ secrets.VERCEL_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            nextjs-site/scripts
+            vercel
+          sparse-checkout-cone-mode: false
+
+      - name: Set domain name
+        if: ${{ vars.DOMAIN_NAME != '' }}
+        run: echo "TF_VAR_domain_name=${{ vars.DOMAIN_NAME }}" >> "$GITHUB_ENV"
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_CI_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Download artifacts from S3
+        run: |
+          aws s3 cp s3://${{ env.ARTIFACTS_BUCKET }}/${{ github.sha }}/website.tar.gz /tmp/website.tar.gz
+          aws s3 cp s3://${{ env.ARTIFACTS_BUCKET }}/${{ github.sha }}/terraform.tar.gz /tmp/terraform.tar.gz
+          mkdir -p out terraform
+          tar xzf /tmp/website.tar.gz -C out
+          tar xzf /tmp/terraform.tar.gz -C terraform
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-chaining: true
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Terraform init
+        run: terraform init -reconfigure -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+        working-directory: terraform
+
+      - name: Terraform plan
+        run: terraform plan -out=tfplan
+        working-directory: terraform
+
+      - name: Terraform apply
+        run: terraform apply -auto-approve tfplan
+        working-directory: terraform
+
+      - name: Get Terraform outputs
+        id: tf
+        run: |
+          echo "bucket=$(terraform output -raw website_s3_bucket)" >> "$GITHUB_OUTPUT"
+          echo "distribution_id=$(terraform output -raw website_cloudfront_distribution_id)" >> "$GITHUB_OUTPUT"
+          echo "api_endpoint=$(terraform output -raw api_endpoint)" >> "$GITHUB_OUTPUT"
+          echo "website_url=$(terraform output -raw website_url)" >> "$GITHUB_OUTPUT"
+          echo "cloudfront_domain=$(terraform output -raw website_cloudfront_domain)" >> "$GITHUB_OUTPUT"
+          echo "turnstile_site_key=$(terraform output -raw turnstile_site_key)" >> "$GITHUB_OUTPUT"
+          echo "vercel_project_id=$(terraform output -raw vercel_project_id)" >> "$GITHUB_OUTPUT"
+        working-directory: terraform
+
+      - name: Replace environment tokens
+        run: |
+          node nextjs-site/scripts/replace-tokens.mjs out \
+            "__NEXT_PUBLIC_EMAIL_API_URL__=${{ steps.tf.outputs.api_endpoint }}" \
+            "__NEXT_PUBLIC_TURNSTILE_SITE_KEY__=${{ steps.tf.outputs.turnstile_site_key }}" \
+            "__NEXT_PUBLIC_GOOGLE_MAPS_KEY__=${{ secrets.NEXT_PUBLIC_GOOGLE_MAPS_KEY }}" \
+            "https://site-url-placeholder.invalid=${{ steps.tf.outputs.website_url }}" \
+            "__ASSET_PREFIX__=https://${{ steps.tf.outputs.cloudfront_domain }}"
+
+      # Keep non-prod environments out of search indexes. The committed robots.txt allows
+      # crawling (correct for prod); on stage we overwrite it so the CloudFront URL can't be
+      # indexed and create duplicate content competing with the real site.
+      - name: Block crawlers on non-prod
+        if: ${{ inputs.environment != 'prod' }}
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > out/robots.txt
+
+      - name: Upload static assets to S3
+        run: |
+          aws s3 sync out/_next/ s3://${{ steps.tf.outputs.bucket }}/_next/ --delete
+          aws s3 sync out/images/ s3://${{ steps.tf.outputs.bucket }}/images/ --delete
+
+      - name: Upload HTML and remaining files to S3
+        run: |
+          aws s3 sync out/ s3://${{ steps.tf.outputs.bucket }}/ --delete \
+            --exclude "_next/*" \
+            --exclude "images/*"
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ steps.tf.outputs.distribution_id }} \
+            --paths "/*"
+
+      # No Vercel project exists for an environment without a custom domain (terraform/vercel.tf
+      # is gated on domain_name) — vercel_project_id is empty in that case, so skip the deploy.
+      - uses: actions/setup-node@v4
+        if: ${{ steps.tf.outputs.vercel_project_id != '' }}
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vercel/package-lock.json
+
+      - name: Install Vercel CLI
+        if: ${{ steps.tf.outputs.vercel_project_id != '' }}
+        run: npm ci
+        working-directory: vercel
+
+      # Deployed after `terraform apply` so PROXY_ORIGIN (set by terraform/vercel.tf) is
+      # already current on the project before the middleware that reads it goes live.
+      # `vercel pull` fetches that project's settings (incl. env vars) for `build` to embed.
+      - name: Deploy proxy middleware to Vercel
+        if: ${{ steps.tf.outputs.vercel_project_id != '' }}
+        run: |
+          npx vercel pull --yes --environment=production --token="$VERCEL_API_TOKEN"
+          npx vercel build --prod --token="$VERCEL_API_TOKEN"
+          npx vercel deploy --prebuilt --prod --token="$VERCEL_API_TOKEN"
+        working-directory: vercel
+        env:
+          VERCEL_ORG_ID: ${{ vars.VERCEL_TEAM_ID }}
+          VERCEL_PROJECT_ID: ${{ steps.tf.outputs.vercel_project_id }}

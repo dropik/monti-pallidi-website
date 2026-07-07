@@ -120,3 +120,19 @@ _[Ss]cripts
 *.nupkg
 *.ncrunchsolution
 *.dot[Cc]over
+
+# Terraform
+terraform/.build/
+terraform/lambda-build/
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/**/*.tfvars
+terraform/.terraform.lock.hcl
+terraform/bootstrap/.terraform/
+terraform/bootstrap/*.tfstate
+terraform/bootstrap/*.tfstate.backup
+terraform/bootstrap/.terraform.lock.hcl
+
+# Next.js env
+nextjs-site/.env.local

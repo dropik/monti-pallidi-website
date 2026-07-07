@@ -1,0 +1,8 @@
+{
+  "name": "monti-pallidi-proxy",
+  "private": true,
+  "description": "Vercel Edge Middleware that proxies the apex domain to the CloudFront-hosted site (see middleware.js). Pins the Vercel CLI version used by CI to deploy it, matching this repo's pinning conventions (Playwright image, Trivy action SHA).",
+  "devDependencies": {
+    "vercel": "54.21.1"
+  }
+}

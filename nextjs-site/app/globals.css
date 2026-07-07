@@ -1,0 +1,469 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #A43944;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #FFDADA;
+  --color-secondary-container: #FFDADA;
+  --color-on-secondary-container: #2C1516;
+  --color-surface: #FFF8F7;
+  --color-on-surface: #201A1A;
+  --color-surface-container-highest: #ECE0DF;
+  --color-surface-container: #F8EBEA;
+  --color-surface-container-low: #FEF1F0;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-dim: #E4D7D7;
+  --color-surface-variant: #F8EBEA;
+  --color-on-surface-variant: #524343;
+  --color-inverse-surface: #362F2F;
+  --color-inverse-on-surface: #FBEEED;
+  --color-inverse-primary: #FFB3B5;
+  --color-inverse-on-primary: #4C1B1F;
+  --color-outline: #857373;
+  --color-success: #1B6D00;
+  --color-overlay: #414141;
+
+  --color-dark-primary: #FFB3B5;
+  --color-dark-on-primary: #65071A;
+  --color-dark-secondary-container: #5D3F40;
+  --color-dark-on-secondary-container: #FFDADA;
+  --color-dark-inverse-surface: #ECE0DF;
+
+  --color-warm-on-surface: #201A1A;
+  --color-warm-secondary-container: #FFDADA;
+  --color-warm-on-secondary-container: #2C1516;
+  --color-cold-on-surface: #1B1B1F;
+  --color-cold-secondary-container: #DBE2F9;
+  --color-cold-on-secondary-container: #141B2C;
+
+  --font-sans: var(--font-roboto), sans-serif;
+
+  --breakpoint-lg: 1100px;
+  --breakpoint-2xl: 1550px;
+
+  --ease-emphasized: cubic-bezier(0.61, -0.02, 0.11, 0.94);
+  --ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+:root {
+  --primary-hover: rgba(164, 57, 68, 0.08);
+  --primary-focus: rgba(164, 57, 68, 0.12);
+  --on-primary-hover: rgba(255, 255, 255, 0.08);
+  --on-primary-focus: rgba(255, 255, 255, 0.12);
+  --on-secondary-container-hover: rgba(44, 21, 22, 0.08);
+  --on-secondary-container-focus: rgba(44, 21, 22, 0.12);
+  --on-surface-hover: rgba(32, 26, 26, 0.08);
+  --on-surface-focus: rgba(32, 26, 26, 0.12);
+  --on-surface-disabled: rgba(32, 26, 26, 0.38);
+  --on-surface-variant-hover: rgba(82, 67, 67, 0.08);
+  --on-surface-variant-focus: rgba(82, 67, 67, 0.12);
+
+  --dark-primary-hover: rgba(255, 179, 181, 0.08);
+  --dark-primary-focus: rgba(255, 179, 181, 0.12);
+  --dark-on-primary-hover: rgba(101, 7, 26, 0.08);
+  --dark-on-primary-focus: rgba(101, 7, 26, 0.12);
+  --dark-on-secondary-container-hover: rgba(255, 218, 218, 0.08);
+  --dark-on-secondary-container-focus: rgba(255, 218, 218, 0.12);
+
+  --inverse-primary-hover: rgba(255, 179, 181, 0.08);
+  --inverse-primary-focus: rgba(255, 179, 181, 0.12);
+
+  --warm-primary-hover: rgba(164, 57, 68, 0.08);
+  --warm-primary-focus: rgba(164, 57, 68, 0.12);
+  --cold-primary-hover: rgba(43, 92, 173, 0.08);
+  --cold-primary-focus: rgba(43, 92, 173, 0.12);
+
+  --logo-filter: invert(34%) sepia(27%) saturate(1698%) hue-rotate(308deg) brightness(82%) contrast(94%);
+}
+
+@utility display-large {
+  font-size: 4rem;
+  font-weight: bold;
+  line-height: 5rem;
+  letter-spacing: -0.25px;
+}
+
+@utility display-medium {
+  font-size: 3.5625rem;
+  font-weight: normal;
+  line-height: 4rem;
+}
+
+@utility display-small {
+  font-size: 2.81rem;
+  font-weight: normal;
+  line-height: 3.25rem;
+}
+
+@utility headline-large {
+  font-size: 2rem;
+  font-weight: normal;
+  line-height: 2.5rem;
+}
+
+@utility headline-medium {
+  font-size: 1.75rem;
+  font-weight: normal;
+  line-height: 2.25rem;
+}
+
+@utility title-large {
+  font-size: 1.5rem;
+  font-weight: normal;
+  line-height: 2rem;
+}
+
+@utility body-small {
+  font-size: 0.875rem;
+  font-weight: normal;
+  line-height: 1.25rem;
+  letter-spacing: 0.25px;
+}
+
+@utility label-medium {
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.1px;
+}
+
+@utility label-large {
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+@utility section-base {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+}
+
+@utility bg-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+@utility mobile-container {
+  max-width: 400px;
+}
+
+@utility content-wrapper {
+  width: 100%;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  max-width: 1500px;
+  box-sizing: border-box;
+}
+
+.winter {
+  --color-primary: #2B5CAD;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #D8E2FF;
+  --color-secondary-container: #DBE2F9;
+  --color-on-secondary-container: #141B2C;
+  --color-surface: #FAF8FD;
+  --color-on-surface: #1B1B1F;
+  --color-surface-container-highest: #E3E2E6;
+  --color-surface-container: #EFEDF1;
+  --color-surface-container-low: #F5F3F7;
+  --color-surface-variant: #E1E2EC;
+  --color-on-surface-variant: #44474F;
+  --color-inverse-surface: #303033;
+  --color-inverse-on-surface: #F2F0F4;
+  --color-inverse-primary: #ADC6FF;
+  --color-inverse-on-primary: #13294C;
+  --color-outline: #75777F;
+  --color-dark-primary: #ADC6FF;
+  --color-dark-on-primary: #002E69;
+  --color-dark-secondary-container: #3F4759;
+  --color-dark-on-secondary-container: #DBE2F9;
+  --color-dark-inverse-surface: #E3E2E6;
+
+  --primary-hover: rgba(43, 92, 173, 0.08);
+  --primary-focus: rgba(43, 92, 173, 0.12);
+  --on-secondary-container-hover: rgba(20, 27, 44, 0.08);
+  --on-secondary-container-focus: rgba(20, 27, 44, 0.12);
+  --on-surface-hover: rgba(27, 27, 31, 0.08);
+  --on-surface-focus: rgba(27, 27, 31, 0.12);
+  --on-surface-disabled: rgba(27, 27, 31, 0.38);
+  --dark-primary-hover: rgba(173, 198, 255, 0.08);
+  --dark-primary-focus: rgba(173, 198, 255, 0.12);
+  --dark-on-primary-hover: rgba(0, 46, 105, 0.08);
+  --dark-on-primary-focus: rgba(0, 46, 105, 0.12);
+  --dark-on-secondary-container-hover: rgba(219, 226, 249, 0.08);
+  --dark-on-secondary-container-focus: rgba(219, 226, 249, 0.12);
+  --inverse-primary-hover: rgba(173, 198, 255, 0.08);
+  --inverse-primary-focus: rgba(173, 198, 255, 0.12);
+
+  --logo-filter: invert(27%) sepia(72%) saturate(1200%) hue-rotate(205deg) brightness(90%) contrast(90%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, fill 0.2s, stroke 0.2s;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-surface);
+  }
+
+  p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: 1.5rem;
+    letter-spacing: 0.5px;
+  }
+
+}
+
+::selection {
+  background-color: var(--color-surface-variant);
+}
+
+#main *::selection,
+#rifugio *::selection,
+#activities *::selection {
+  background-color: var(--color-dark-secondary-container);
+  color: var(--color-on-primary);
+}
+
+#restaurant h5::selection,
+#contacts span::selection {
+  background-color: var(--color-dark-primary);
+}
+
+#restaurant ::-webkit-scrollbar {
+  background-color: transparent;
+}
+
+#restaurant ::-webkit-scrollbar-thumb {
+  background-color: var(--color-outline);
+}
+
+#restaurant ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-on-surface-variant);
+}
+
+#restaurant ::-webkit-scrollbar-thumb:active {
+  background-color: var(--color-on-surface);
+}
+
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+  background-color: var(--color-inverse-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  border: 4px solid transparent;
+  background-clip: content-box;
+  background-color: var(--color-dark-inverse-surface);
+  transition: background-color 0.2s ease-in-out;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-surface-variant);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--color-secondary-container);
+}
+
+/* Card Expansion System
+   Classes are additive (like legacy):
+   expanding: .card-expanding
+   expanded:  .card-expanding .card-expanded
+   shrinking: .card-expanding .card-expanded .card-shrinking
+*/
+
+.card-expanding {
+  position: fixed;
+  top: 0;
+  left: 0;
+  cursor: default;
+  /* Only transition box-shadow/bg during initial positioning — NOT width/height/transform */
+  transition: box-shadow 0.3s, background-color 0.3s;
+}
+
+/* card-expanded adds transitions for the animated properties */
+.card-expanded {
+  transition:
+    box-shadow 0.5s var(--ease-emphasized),
+    background-color 0.5s var(--ease-emphasized),
+    transform 0.5s var(--ease-emphasized),
+    width 0.5s var(--ease-emphasized),
+    height 0.5s var(--ease-emphasized),
+    border-radius 0.5s var(--ease-emphasized);
+  box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.30), 0px 4px 8px 3px rgba(0, 0, 0, 0.15);
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+}
+
+/* card-shrinking overrides with faster duration */
+.card-shrinking {
+  transition:
+    box-shadow 0.4s var(--ease-emphasized),
+    background-color 0.4s var(--ease-emphasized),
+    transform 0.4s var(--ease-emphasized),
+    width 0.4s var(--ease-emphasized),
+    height 0.4s var(--ease-emphasized),
+    border-radius 0.4s var(--ease-emphasized);
+}
+
+/* Image container transitions */
+.card-expanded .card-image {
+  transition: height 0.5s var(--ease-emphasized), max-height 0.5s var(--ease-emphasized), border-radius 0.5s var(--ease-emphasized);
+}
+
+.card-shrinking .card-image {
+  transition: height 0.4s var(--ease-emphasized), max-height 0.4s var(--ease-emphasized), border-radius 0.4s var(--ease-emphasized);
+}
+
+/* More-container (services) */
+.card-more-container {
+  position: relative;
+  height: 0;
+  overflow: hidden;
+  transition: height 0.5s var(--ease-emphasized);
+}
+
+.card-shrinking .card-more-container {
+  transition: height 0.4s var(--ease-emphasized);
+}
+
+.card-more-container > * {
+  position: absolute;
+  width: 100%;
+}
+
+/* Go-back button */
+.card-go-back {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease-in-out;
+  z-index: 10;
+}
+
+.card-expanded .card-go-back {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.card-shrinking .card-go-back {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 0.4s;
+}
+
+/* Slideshow controls */
+.card-slideshow-controls {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-emphasized);
+}
+
+.card-expanded .card-slideshow-controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.card-shrinking .card-slideshow-controls {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 0.4s;
+}
+
+/* Booking button text */
+.card-book-text {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: width 0.5s var(--ease-emphasized);
+}
+
+.card-shrinking .card-book-text {
+  transition-duration: 0.4s;
+}
+
+/* Mobile: full-screen card, no rounded corners */
+@media (max-width: 1100px) {
+  .card-expanded,
+  .card-expanded .card-image {
+    border-radius: 0;
+  }
+
+  .card-expanded {
+    overflow-y: hidden;
+  }
+
+  .card-expanded:not(.card-shrinking) {
+    animation: card-enable-scroll 0s 0.55s forwards;
+  }
+
+  .card-shrinking,
+  .card-shrinking .card-image {
+    border-radius: 0.75rem;
+  }
+
+  .card-expanded .card-content-row {
+    flex: 1;
+  }
+
+  .card-expanded .card-book-button {
+    margin-top: auto;
+    align-self: flex-end;
+  }
+}
+
+@keyframes card-enable-scroll {
+  to { overflow-y: auto; }
+}
+
+/* ─── Dish Card Expansion ─── */
+
+.dish-more-container {
+  position: relative;
+  height: 0;
+  overflow: hidden;
+  transition: height 0.5s var(--ease-emphasized);
+}
+
+.dish-more-container > * {
+  position: absolute;
+  width: 100%;
+}
+
+.dish-shrinking .dish-more-container,
+.card-shrinking .dish-more-container {
+  transition: height 0.4s var(--ease-emphasized);
+}
+
+.dish-card.card-expanded {
+  max-width: none;
+}
+
+@media (max-width: 1100px) {
+  .dish-expanded .card-image {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    transition: border-radius 0.5s var(--ease-emphasized);
+  }
+
+  .dish-shrinking .card-image {
+    border-radius: 0.75rem;
+    transition: border-radius 0.4s var(--ease-emphasized);
+  }
+}

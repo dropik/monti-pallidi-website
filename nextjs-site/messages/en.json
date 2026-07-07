@@ -1,0 +1,336 @@
+{
+  "locale": "en",
+  "head": {
+    "title": "Chalet in the Alps at 1850 m",
+    "description": "Hiking chalet in Val di Fassa. It offers an excellent starting point for hiking, skiing, or climbing. And it's a peaceful place for a family vacation."
+  },
+  "header": {
+    "rooms": "Rooms",
+    "restaurant": "Restaurant",
+    "rifugio": "Chalet",
+    "activities": "Activities",
+    "bookNow": "Book now"
+  },
+  "mainSection": {
+    "title": "Your shelter in the Alps",
+    "description": "Hiking chalet in Val di Fassa. It offers an excellent starting point for hiking, skiing, or climbing. And it's a peaceful place for a family vacation."
+  },
+  "roomsSection": {
+    "title": "Rooms",
+    "headline": "Take your time for a miracle",
+    "description": "The ideal magical place to spend a vacation in the Alps together with your entire family. The rustic and traditional Ladin atmosphere of the Chalet will make yourself feel at home throughout your stay. And do not miss the opportunity to taste our tipical dishes of Val di Fassa and Trentino.",
+    "goToRooms": "Show rooms",
+    "bestSeller": "Best selling",
+    "services": "Available services"
+  },
+  "doubleRoom": {
+    "name": "Double room",
+    "occupancy": "1 - 2 persons | 13 m²",
+    "description": "A bright room with mountain view and a balcony. Ideal for a couple.",
+    "services": [
+      "Balcony",
+      "Wi-Fi",
+      "TV",
+      "Shower",
+      "Hairdryer",
+      "No smoking",
+      "Moquette",
+      "Animals not allowed"
+    ]
+  },
+  "economyRoom": {
+    "name": "Double economy",
+    "occupancy": "1 - 2 persons | 12 m²",
+    "description": "The variant of the double room without a balcony.",
+    "services": [
+      "Wi-Fi",
+      "TV",
+      "Shower",
+      "Hairdryer",
+      "No smoking",
+      "Moquette",
+      "Animals not allowed"
+    ]
+  },
+  "tripleRoom": {
+    "name": "Triple room “Panoramic”",
+    "occupancy": "2 - 3 persons | 19 m²",
+    "description": "A triple room with an additional bed and a view of the Sella Pass is perfect for a family.",
+    "services": [
+      "Balcony",
+      "Sofa Bed",
+      "Wi-Fi",
+      "TV",
+      "Bathtub",
+      "Hairdryer",
+      "Access for disabled people",
+      "No smoking",
+      "Moquette",
+      "Animals not allowed"
+    ]
+  },
+  "alpineRoom": {
+    "name": "Triple room “Alpine”",
+    "occupancy": "2 - 3 persons | 14 m²",
+    "description": "A room with a bunk bed (2 beds) plus a single bed, which kids will love.",
+    "services": [
+      "Balcony",
+      "Bunk Bed",
+      "Wi-Fi",
+      "TV",
+      "Shower",
+      "Hairdryer",
+      "No smoking",
+      "Moquette",
+      "Animals not allowed"
+    ]
+  },
+  "apartment": {
+    "name": "Quadruple room “Family”",
+    "occupancy": "3 - 4 persons | 29 m²",
+    "description": "Our largest room consisting of two interconnecting double rooms. Perfect for a larger family or group.",
+    "services": [
+      "Balcony",
+      "Wi-Fi",
+      "TV",
+      "Shower",
+      "Hairdryer",
+      "No smoking",
+      "Moquette",
+      "Animals not allowed"
+    ]
+  },
+  "natureSection": {
+    "title": "Enjoy the nature in peace",
+    "description": "We at Monti Pallidi do know how important it is to find yourself alone amidst the beauty of this places to truly appreciate the mountains, forests, waterfalls and rivers. And we at Monti Pallidi, located at an altitude of 1850m, just outside the town of Canazei, we are in a perfect place to momentarily forget about the cities and enjoy nature as it is."
+  },
+  "restaurantSection": {
+    "title": "Restaurant",
+    "description": "In our restaurant, which specializes in Ladin cuisine, you will find delicious dishes typical of this region, as well as homemade desserts made with passion.",
+    "dishesTitle": "Some of our typical dishes"
+  },
+  "dishes": [
+    {
+      "id": "spatzle",
+      "name": "Tyrolean Spätzle",
+      "description": "Tyrolean Spätzle is a perfect comfort food to face the harsh Alpine temperatures. Its goodness and simplicity make it a dish loved by both young and old. It is a kind of fresh pasta, similar to tagliatelle or gnocchi, but with an irregular and rustic shape. In the Tyrolean version, Spätzle is enriched with speck (smoked ham), cream, and grana cheese."
+    },
+    {
+      "id": "polenta",
+      "name": "Polenta with Mushrooms",
+      "description": "Polenta with mushrooms is a traditional and tasty dish that has its roots in the peasant cuisine of the Italian Alpine regions. This dish is beloved throughout northern Italy, especially in mountainous and pre-Alpine areas where delicious mushrooms grow."
+    },
+    {
+      "id": "tagliere",
+      "name": "Tyrolean Platter",
+      "description": "The cold cuts platter is a delightful and traditional Italian dish that offers a selection of various and tasty cured meats. In our Tyrolean version of this dish, we add speck (smoked ham), cooked ham, salami, and various local cheeses from the area."
+    },
+    {
+      "id": "strudel",
+      "name": "Apple Strudel",
+      "description": "Originating from the heart of Central Europe and celebrated for its Austrian heritage, strudel embodies the perfect fusion of delicate pastry dough and exquisitely curated filling. The essence of our strudel resides in its filling, where succulent apple slices mingle with warm cinnamon, the sweetness of sugar, and the gentle embrace of raisins. Encased in its crispy golden exterior, every bite is a symphony of textures and flavors."
+    },
+    {
+      "id": "kaiser",
+      "name": "Kaiserschmarren",
+      "description": "Kaiserschmarren is a delicious and classic Austrian dish that has its roots in Tyrolean cuisine. It is a tasty and fluffy sweet pancake, enriched with raisins and served with a generous portion of cranberry jam."
+    },
+    {
+      "id": "dolce",
+      "name": "Homemade Cake",
+      "description": "No store-bought cake can match the genuineness and authenticity of a homemade cake. It is a truly delightful experience that goes far beyond mere taste. It is a demonstration of love, dedication, and culinary art that makes each slice of homemade cake unique and unforgettable."
+    }
+  ],
+  "historySection": {
+    "title": "Where it all began",
+    "description": ""
+  },
+  "shuttleSection": {
+    "title": "Shuttle Service",
+    "descriptionPart1": "The refuge is located near the ski lifts. However, our customers are offered a free shuttle service, which will take you to the ski lifts in the ",
+    "descriptionPart2": " or ",
+    "descriptionPart3": " areas. All you need to book a shuttle is:",
+    "steps": [
+      "Let the staff know about your intention to take the shuttle.",
+      "Arrange the departure and return times.",
+      "Be ready at the agreed time with your skis."
+    ]
+  },
+  "activitiesSection": {
+    "title": "Sports Activities",
+    "description": "The Rifugio Monti Pallidi is located in a strategic place to start your favorite sports activities both in summer and winter.",
+    "subTitle": "You will find both summer and winter sports activities with us.",
+    "discoverMore": "Discover more"
+  },
+  "seasonActivities": [
+    {
+      "id": "summer",
+      "name": "Summer",
+      "iconName": "fa-solid fa-temperature-high",
+      "description": "In the summer, you will never be bored with the vast array of things you can do in the mountains. Enjoy numerous trekking paths or easy summer walks. If you are passionate about cycling, the four Dolomite passes and mountain bike trails are waiting for you. Climbing, via ferratas, paragliding, and many other activities can be found near our refuge in the summer.",
+      "activities": [
+        {
+          "id": "trekking",
+          "name": "Trekking",
+          "description": "Numerous paths in the Sella Group that you can start directly from our chalet without even touching your car's steering wheel. Easily reach Passo Sella or Passo Pordoi and all connected trails.",
+          "url": "https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate"
+        },
+        {
+          "id": "ferrate",
+          "name": "Via Ferratas",
+          "description": "The Sella Group can certainly boast of its via ferratas. We highly recommend 'Mèsules' and 'Piazzetta'. The former is quite long but not too difficult, while the latter is shorter and more challenging. Both via ferratas are very popular among tourists.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori"
+        },
+        {
+          "id": "cycling",
+          "name": "Cycling",
+          "description": "The chalet is located directly on the road that connects Canazei with Passo Sella and Passo Pordoi, and the other two passes that together form the famous 'quattro passi' route. This road is very popular among both professional and amateur cyclists. Additionally, the chalet is close to the ascent to Passo Fedaia, which is one of the most popular climbs among cyclists.",
+          "url": "https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-bici-da-corsa"
+        },
+        {
+          "id": "mountainBike",
+          "name": "Mountain Biking",
+          "description": "The chalet is in the vicinity of many mountain bike trails. Discover the most famous routes in our area.",
+          "url": "https://www.fassa.com/it/cosa-fare/bici-e-mountain-bike/percorsi-mountain-bike"
+        },
+        {
+          "id": "climbing",
+          "name": "Climbing",
+          "description": "Val di Fassa is a paradise for climbers. There are many climbing routes of various levels of difficulty. Additionally, the chalet is close to a climbing gym in Campitello di Fassa.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/guide-alpine-e-accompagnatori"
+        },
+        {
+          "id": "marmots",
+          "name": "Marmots",
+          "description": "Feed the marmots. An absolutely valid activity reachable in a quarter of an hour from our chalet. Everyone will be happy: you, the kids, and certainly the marmots.",
+          "url": "https://www.viaggiosenzascalo.it/dove-incontrare-le-marmotte-in-val-di-fassa-e-vivere-unesperienza-incredibile/"
+        },
+        {
+          "id": "walks",
+          "name": "Walks",
+          "description": "For those who want a more relaxed activity but still want to be active, there are numerous paths and walks between the villages of Val di Fassa and the woods of these mountains.",
+          "url": "https://www.fassa.com/it/cosa-fare/trekking-e-passeggiate/percorsi-a-piedi"
+        }
+      ]
+    },
+    {
+      "id": "winter",
+      "name": "Winter",
+      "iconName": "fa-regular fa-snowflake",
+      "description": "Winter is equally full of sports activities. The ski slopes are just minutes away from our chalet. And if those are not enough for you, we will be happy to accommodate experienced skiers who can start a splendid day of ski mountaineering from our refuge. But even if you don't know how to ski, you shouldn't miss the opportunity to go for a walk with snowshoes, which is a truly unique experience of enjoying the mountains in winter.",
+      "activities": [
+        {
+          "id": "ski",
+          "name": "Skiing",
+          "description": "Dolomiti Superski is in immediate proximity to the chalet. You can start from Pian Frataces or Pecol. And don't forget Marmolada, the highest peak in the Dolomites, which is also accessible by ski only.",
+          "url": "https://www.fassa.com/it/piste-e-impianti/skiarea"
+        },
+        {
+          "id": "ciaspole",
+          "name": "Snowshoeing",
+          "description": "Even if you don't know how to ski, it's not a reason to miss the opportunity to enjoy the mountains in winter. With snowshoes, you also have a chance to discover trails that you wouldn't have taken in the summer. Moreover, you can rent snowshoes from our refuge. Ask us for information.",
+          "url": "https://www.fassa.com/it/cosa-fare/attivita-e-sport/ciaspole"
+        },
+        {
+          "id": "skiAlpinism",
+          "name": "Ski Alpinism",
+          "description": "If 200km of ski slopes are not enough for you and you consider yourself an experienced skier, don't limit yourself to just the slopes! Take the opportunity to stay with us and find yourself in the morning right at the starting point of a ski mountaineering route.",
+          "url": "https://www.fassa.com/it/servizi/guide-alpine-val-di-fassa-scuola-di-alpinismo-e-sci-alpinismo"
+        },
+        {
+          "id": "iceSkating",
+          "name": "Ice Skating",
+          "description": "In Alba di Canazei, a village near our chalet, there is an ice rink that is open in winter to invite tourists to go ice skating.",
+          "url": "https://www.fassa.com/it/servizi/palaghiaccio-gianmario-scola"
+        }
+      ]
+    }
+  ],
+  "contactUs": {
+    "title": "Contact us",
+    "description": "We are located on the road that connects Canazei and Passo Sella. We are a fifteen-minute drive away from both the town and the pass.",
+    "subTitle": "Send your request",
+    "name": "Name",
+    "email": "Email",
+    "request": "Good morning! I would like to book a room...",
+    "send": "Send",
+    "sentSuccessfully": "Your request has been sent successfully!",
+    "sendError": "Something went wrong. Please try again.",
+    "privacyConsent": "I have read the <privacyLink>Privacy Policy</privacyLink> and consent to the processing of my personal data for the purpose of handling my request."
+  },
+  "footer": {
+    "title": "Whe are waiting for you",
+    "address": "Strada del Sella, 2, Canazei (TN), 38032, Italy",
+    "privacyPolicy": "Privacy Policy",
+    "cookieSettings": "Cookie Settings"
+  },
+  "dismiss": "Dismiss",
+  "cookieBanner": {
+    "description": "We use a third-party service (Google Maps) that may set cookies and process personal data. Your consent is required before this service is loaded.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "privacyLink": "Privacy Policy"
+  },
+  "consent": {
+    "mapAddress": "Strada del Sella 2, 38032 Canazei (TN), Italy",
+    "mapLoadButton": "Accept cookies and load map",
+    "manageCookies": "Manage cookie settings"
+  },
+  "privacyPolicy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: June 2026",
+    "dataController": {
+      "heading": "Data Controller",
+      "text": "The data controller is Rifugio Monti Pallidi, Strada del Sella 2, 38032 Canazei (TN), Italy. Email: rifugio@montipallidi.it, Phone: +39 0462 602288."
+    },
+    "dataCollected": {
+      "heading": "What Data We Collect",
+      "intro": "We collect the following personal data:",
+      "contactForm": "Contact form: your name, email address, and message. This data is collected only when you voluntarily submit the contact form.",
+      "cookies": "Cookie consent preference: we use your browser's localStorage to remember whether you accepted or rejected third-party cookies. This data stays on your device.",
+      "thirdParty": "Cloudflare Turnstile (for spam protection on the contact form) runs without setting tracking cookies and does not require your consent under GDPR; it may process your IP address for fraud prevention. Google Maps (to show our location) is only loaded with your consent and may collect data such as your IP address and browser information."
+    },
+    "legalBasis": {
+      "heading": "Legal Basis for Processing",
+      "consent": "Consent (Art. 6(1)(a) GDPR): for loading the Google Maps embed. You can withdraw your consent at any time via the \"Cookie Settings\" link in the footer.",
+      "legitimateInterest": "Legitimate interest (Art. 6(1)(f) GDPR): for processing contact form submissions to respond to your inquiries, and for spam/bot protection via Cloudflare Turnstile.",
+      "contract": "Pre-contractual measures (Art. 6(1)(b) GDPR): for processing booking-related inquiries submitted via the contact form."
+    },
+    "dataProcessors": {
+      "heading": "Data Processors and Third Parties",
+      "aws": "Amazon Web Services (AWS): we use AWS services (CloudFront, Lambda, SES) to host the website and deliver contact form emails. Data is processed within the EU (Frankfurt, Germany).",
+      "cloudflare": "Cloudflare, Inc.: Cloudflare Turnstile is used for spam and bot protection on the contact form. It does not set tracking cookies and runs without requiring your consent. Cloudflare's privacy policy: https://www.cloudflare.com/privacypolicy/",
+      "google": "Google LLC: Google Maps is used to display our location. This service is loaded only with your consent. Google's privacy policy: https://policies.google.com/privacy",
+      "iperbooking": "Iperbooking: the \"Book now\" button links to an external booking platform. Their own privacy policy applies once you leave our website."
+    },
+    "dataRetention": {
+      "heading": "Data Retention",
+      "text": "Contact form data is sent as an email to our inbox and is not stored in any database. We retain emails only as long as necessary to handle your inquiry. Your cookie consent preference is stored in your browser's localStorage indefinitely, or until you clear your browser data or change your preference."
+    },
+    "rights": {
+      "heading": "Your Rights",
+      "intro": "Under the GDPR, you have the following rights regarding your personal data:",
+      "access": "Right of access (Art. 15 GDPR): you may request a copy of any personal data we hold about you.",
+      "rectification": "Right to rectification (Art. 16 GDPR): you may request correction of inaccurate personal data.",
+      "erasure": "Right to erasure (Art. 17 GDPR): you may request deletion of your personal data.",
+      "restriction": "Right to restriction of processing (Art. 18 GDPR): you may request restriction of processing under certain conditions.",
+      "portability": "Right to data portability (Art. 20 GDPR): you may request your personal data in a portable, machine-readable format.",
+      "objection": "Right to object (Art. 21 GDPR): you may object to processing based on legitimate interest.",
+      "withdrawConsent": "Right to withdraw consent: you may withdraw your cookie consent at any time by clicking \"Cookie Settings\" in the footer.",
+      "complaint": "Right to lodge a complaint: you may lodge a complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali, www.garanteprivacy.it).",
+      "contact": "To exercise any of these rights, please contact us at: rifugio@montipallidi.it"
+    },
+    "internationalTransfers": {
+      "heading": "International Data Transfers",
+      "text": "Google services may transfer data to the United States. Google participates in the EU-U.S. Data Privacy Framework. AWS services used by this website are located in the EU (Frankfurt, Germany)."
+    },
+    "changes": {
+      "heading": "Changes to This Policy",
+      "text": "We may update this privacy policy from time to time. The most current version is always available on this page."
+    }
+  },
+  "error": {
+    "title": "Page not found",
+    "headline": "404 - Page not found"
+  }
+}
