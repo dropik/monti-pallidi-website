@@ -99,7 +99,11 @@ resource "aws_cloudfront_distribution" "website" {
   price_class         = "PriceClass_100"
   http_version        = "http2and3"
 
-  aliases = var.domain_name != null ? [var.domain_name, "www.${var.domain_name}"] : []
+  # No aliases and no ACM certificate: visitors never reach CloudFront by the custom domain.
+  # DNS sends the apex and www to Vercel, whose middleware fetches pages from this
+  # distribution's *.cloudfront.net name, and the asset prefix points browsers at that name
+  # too. A custom-domain cert here could not renew anyway: www is a CNAME to Vercel, whose CAA
+  # records don't allow Amazon to issue.
 
   origin {
     domain_name              = aws_s3_bucket.website.bucket_regional_domain_name
@@ -170,9 +174,6 @@ resource "aws_cloudfront_distribution" "website" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = var.domain_name == null
-    acm_certificate_arn            = var.domain_name != null ? aws_acm_certificate_validation.website[0].certificate_arn : null
-    ssl_support_method             = var.domain_name != null ? "sni-only" : null
-    minimum_protocol_version       = var.domain_name != null ? "TLSv1.2_2021" : null
+    cloudfront_default_certificate = true
   }
 }

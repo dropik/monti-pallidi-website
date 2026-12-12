@@ -179,7 +179,8 @@ AWS resources are managed with Terraform in the `terraform/` directory.
 
 - **CloudFront** distribution with S3 origin (static site hosting)
 - **Lambda + API Gateway** for the contact form email endpoint (sends via SMTP / nodemailer)
-- **ACM** certificates for HTTPS
+- **ACM** certificate for the `api.` custom domain (the website itself is served over HTTPS by Vercel and
+  CloudFront's default `*.cloudfront.net` certificate)
 
 ### Environments
 
@@ -315,13 +316,17 @@ manually in the Google Cloud console; Turnstile's allowed domains are already se
 (Terraform-managed, no dashboard step needed).
 
 **4. TLS + DNS (manual — no Route53 in Terraform).** The first prod `terraform apply` **blocks on the ACM
-certificate validation** until the validation records exist. Read the exact values from Terraform outputs and
+certificate validation** until the validation record exists. Read the exact values from Terraform outputs and
 add them at the registrar:
-- **ACM validation** — `terraform output acm_validation_records` yields the CNAMEs for both the website and
-  the `api.` certificates. Add them all; the apply unblocks once they resolve.
+- **ACM validation** — `terraform output acm_validation_records` yields the CNAME for the `api.` certificate
+  (the only ACM certificate; CloudFront carries no custom domain). The apply unblocks once it resolves.
 - **Website (Vercel-fronted):** `terraform output vercel_dns_records`. In practice: apex `montipallidi.it`
-  → **`A` 76.76.21.21** (Vercel anycast); `www` → **CNAME `cname.vercel-dns.com`**. `www` is 301-redirected
-  to the apex (by both the middleware and the CloudFront function).
+  → **`A`** to Vercel's anycast IP; `www` → **CNAME** to Vercel's target. Use the values the Vercel project's
+  Domains page shows (prod uses `A 216.198.79.1`). `www` is 301-redirected to the apex by the middleware.
+- **The domain itself must be an `A` record, never a CNAME** (relevant when `domain_name` is a subdomain, as on
+  stage). Vercel's CNAME targets publish CAA records that don't allow Amazon, and a CNAME there would put them
+  above `api.<domain>` in the CAA lookup, so the `api.` certificate could not renew. For the same reason, if
+  you ever add a CAA record to `montipallidi.it`, it must allow both `amazon.com` and `letsencrypt.org`.
 - **API:** `api.montipallidi.it` → **CNAME** to `terraform output api_domain_cname` (the API Gateway custom
   domain target).
 

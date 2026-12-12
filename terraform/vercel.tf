@@ -5,8 +5,8 @@
 # one there's nothing for Vercel to front.
 locals {
   vercel_enabled = var.domain_name != null
-  # Same [apex, www] shape CloudFront uses for its own `aliases` (cloudfront.tf) and the ACM
-  # cert's SANs (acm.tf) — one source of truth (var.domain_name) so these can't drift apart.
+  # The apex and www, both derived from var.domain_name. Vercel issues their certificates
+  # itself; CloudFront carries no custom domain (see cloudfront.tf).
   vercel_domains = local.vercel_enabled ? [var.domain_name, "www.${var.domain_name}"] : []
 }
 
