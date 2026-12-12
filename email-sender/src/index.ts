@@ -22,7 +22,7 @@ interface SmtpCredentials {
 // Promises are self-caching: awaiting a resolved Promise is synchronous.
 const secretPromise = getSsmParam(process.env.TURNSTILE_SECRET_SSM_PATH!);
 
-const transporterPromise: Promise<nodemailer.Transporter> = getSsmParam(
+const transporterPromise = getSsmParam(
   process.env.SMTP_CREDENTIALS_SSM_PATH!
 )
   .then((raw) => JSON.parse(raw) as SmtpCredentials)

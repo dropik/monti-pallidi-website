@@ -31,23 +31,14 @@ output "website_s3_bucket" {
 }
 
 output "acm_validation_records" {
-  description = "DNS CNAME records to add for ACM certificate validation"
-  value = var.domain_name != null ? merge(
-    {
-      for dvo in aws_acm_certificate.website[0].domain_validation_options : dvo.domain_name => {
-        name  = dvo.resource_record_name
-        type  = dvo.resource_record_type
-        value = dvo.resource_record_value
-      }
-    },
-    {
-      for dvo in aws_acm_certificate.api[0].domain_validation_options : dvo.domain_name => {
-        name  = dvo.resource_record_name
-        type  = dvo.resource_record_type
-        value = dvo.resource_record_value
-      }
+  description = "DNS CNAME records to add for ACM certificate validation (the api. certificate)"
+  value = var.domain_name != null ? {
+    for dvo in aws_acm_certificate.api[0].domain_validation_options : dvo.domain_name => {
+      name  = dvo.resource_record_name
+      type  = dvo.resource_record_type
+      value = dvo.resource_record_value
     }
-  ) : {}
+  } : {}
 }
 
 output "api_domain_cname" {
@@ -64,6 +55,6 @@ output "vercel_dns_records" {
   description = "DNS records the registrar must hold for the Vercel-proxied domain(s). The apex needs an A record (Vercel doesn't support a non-IP value there either, but it publishes a stable anycast IP); www/subdomains use Vercel's CNAME target."
   value = {
     for domain in local.vercel_domains :
-    domain => domain == var.domain_name ? { type = "A", value = "76.76.21.21" } : { type = "CNAME", value = "cname.vercel-dns.com" }
+    domain => domain == var.domain_name ? { type = "A", value = "216.198.79.1" } : { type = "CNAME", value = "cname.vercel-dns.com" }
   }
 }
