@@ -197,7 +197,7 @@ build  ──>  publish  ──>  deploy-stage
        ──>  email-sender-test (non-blocking)
        ──>  trivy (non-blocking)
 
-tag v* ──>  deploy-prod
+tag v* ──>  release-notes  ──>  deploy-prod  ──>  release
 ```
 
 - **build**: compiles the Next.js site with tokenized env vars, downloads Terraform providers
@@ -209,6 +209,8 @@ tag v* ──>  deploy-prod
   misconfigurations, and committed secrets; fails on `CRITICAL`/`HIGH` (with `--ignore-unfixed`). Like the
   other checks it shows a red check but does not block deploy — add `trivy` to a deploy job's `needs` to gate.
 - **deploy-stage/prod**: runs Terraform, replaces env placeholders with real values, syncs to S3, invalidates CloudFront
+- **release-notes** / **release**: on a tag, checks that `release-notes/<tag>.md` exists before prod is deployed,
+  then publishes it as the GitHub release body. See [`release-notes/README.md`](release-notes/README.md).
 
 The Playwright HTML report is uploaded as a workflow artifact on every run (including failures).
 

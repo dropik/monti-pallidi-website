@@ -211,7 +211,24 @@ jobs:
       environment: stage
     secrets: inherit
 
+  # Runs before the prod deploy so a release without notes fails before anything ships, not
+  # after. The file is release-notes/<tag>.md (see release-notes/README.md).
+  release-notes:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the release notes exist
+        run: |
+          file="release-notes/${GITHUB_REF_NAME}.md"
+          if [ ! -s "$file" ]; then
+            echo "::error file=$file::Missing $file. Copy release-notes/TEMPLATE.md, fill it in, and tag the commit that contains it."
+            exit 1
+          fi
+
   deploy-prod:
+    needs: release-notes
     if: startsWith(github.ref, 'refs/tags/v')
     uses: ./.github/workflows/deploy.yml
     with:
@@ -227,7 +244,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The notes file becomes the release body; --generate-notes appends GitHub's
+      # "Full Changelog" compare link after it.
       - name: Create GitHub release
-        run: gh release create "${{ github.ref_name }}" --generate-notes
+        run: |
+          gh release create "${{ github.ref_name }}" --verify-tag \
+            --title "${{ github.ref_name }}" \
+            --notes-file "release-notes/${{ github.ref_name }}.md" \
+            --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
