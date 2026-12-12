@@ -208,6 +208,8 @@ tag v* ──>  release-notes  ──>  deploy-prod  ──>  release
 - **trivy**: scans the repo with [Trivy](https://trivy.dev/) for dependency CVEs (npm), Terraform IaC
   misconfigurations, and committed secrets; fails on `CRITICAL`/`HIGH` (with `--ignore-unfixed`). Like the
   other checks it shows a red check but does not block deploy — add `trivy` to a deploy job's `needs` to gate.
+  The scan is defined in `.github/workflows/trivy.yml`, which also runs **every Monday on `master`** (and on
+  demand from the Actions tab), so new advisories show up without a push. A failed scheduled run is emailed.
 - **deploy-stage/prod**: runs Terraform, replaces env placeholders with real values, syncs to S3, invalidates CloudFront
 - **release-notes** / **release**: on a tag, checks that `release-notes/<tag>.md` exists before prod is deployed,
   then publishes it as the GitHub release body. See [`release-notes/README.md`](release-notes/README.md).

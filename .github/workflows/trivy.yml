@@ -1,0 +1,44 @@
+name: Trivy
+
+# One scan definition, run three ways:
+# - from ci.yml on every push (workflow_call), as before;
+# - every Monday on master (schedule), to catch advisories published since the last push.
+#   GitHub emails a failed scheduled run to whoever last changed the cron line below;
+# - by hand from the Actions tab (workflow_dispatch).
+# GitHub disables schedules in a public repo after 60 days without commits; re-enable it
+# from the Actions tab if that happens.
+on:
+  workflow_call:
+  schedule:
+    - cron: "0 5 * * 1" # Mondays 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # One filesystem pass covers all three: npm dependency CVEs (package-lock.json),
+      # Terraform IaC misconfigurations (terraform/*.tf), and committed secrets. Fails the
+      # check on CRITICAL/HIGH; `ignore-unfixed` skips vulns that have no patch available yet.
+      # Action pinned to a commit SHA (supply-chain hygiene for a security tool).
+      - name: Trivy scan (dependencies, IaC misconfig, secrets)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig,secret
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+          # Accepted findings, with AVD-AWS-0345 path-scoped to the one policy file (see file).
+          trivyignores: .trivyignore.yaml
+          # Skip dirs with nothing to find — secret-scanning the multi-MB committed PNG
+          # baselines (and .git) is slow and pointless; node_modules isn't installed here anyway.
+          # Accepted Terraform findings are suppressed in .trivyignore.yaml.
+          skip-dirs: "**/node_modules,**/visual.spec.ts-snapshots,**/.git"
